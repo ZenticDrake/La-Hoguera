@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Santuario de Ceniza — Comunidad Soulslike &amp; Pactos</title>
+  <!-- SDK de Supabase v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.SUPABASE_URL = 'https://birocwtkrmpvcwjwsvey.supabase.co';
+    window.SUPABASE_ANON_KEY = 'sb_publishable_2fECH6J7fnaQEeVE5m7Oyg_dr7twOox';
+  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cinzel para títulos épicos, Inter para lectura limpia -->
@@ -85,7 +91,6 @@
       vertical-align: middle;
     }
 
-    /* Bordes forjados y sutil brillo dorado */
     .forged-card {
       background: linear-gradient(165deg, rgba(28, 23, 19, 0.95) 0%, rgba(18, 15, 13, 0.98) 100%);
       border: 1px solid rgba(200, 169, 110, 0.2);
@@ -100,12 +105,6 @@
       border-color: rgba(224, 109, 43, 0.42);
     }
 
-    .forged-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(200, 169, 110, 0.35), transparent);
-    }
-
-    /* Animación de la Hoguera */
     @keyframes flameFlicker {
       0%, 100% {
         transform: scaleY(1) scaleX(1) translateY(0);
@@ -179,7 +178,6 @@
       animation: hearthPulse 3s ease-in-out infinite;
     }
 
-    /* Niebla de Spoiler interactiva */
     .spoiler-fog-wrap {
       position: relative;
       border-radius: 0.75rem;
@@ -222,7 +220,6 @@
         linear-gradient(125deg, rgba(22, 17, 14, 0.8) 0%, rgba(36, 27, 21, 0.75) 50%, rgba(16, 13, 11, 0.85) 100%);
     }
 
-    /* Scrollbar sutil */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -323,7 +320,6 @@
         <button type="button" onclick="closeSettingsModal()" class="rounded-lg px-2.5 py-1 text-sm text-ceniza-400 hover:bg-ceniza-800 hover:text-ceniza-100">✕</button>
       </div>
 
-      <!-- Resumen de cuenta, Almas y Rango -->
       <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div class="rounded-xl border border-oro-400/20 bg-ceniza-950/80 p-3">
           <div class="text-[11px] uppercase tracking-wider text-ceniza-400">No-Muerto</div>
@@ -342,10 +338,8 @@
         </div>
       </div>
 
-      <!-- Aviso de Silencio (Mute) si está activo -->
       <div id="settingsMuteAlert" class="mt-3 hidden rounded-xl border border-red-500/40 bg-red-500/15 p-3 text-xs text-red-200"></div>
 
-      <!-- Bloque de Canjear Código -->
       <div class="mt-5 rounded-xl border border-oro-400/25 bg-ceniza-950/75 p-4">
         <h3 class="font-cinzel text-sm font-bold text-oro-300 sm:text-base">Canjear Código</h3>
         <p class="mt-1 text-xs leading-relaxed text-ceniza-400">
@@ -371,7 +365,6 @@
         <p id="redeemCodeFeedback" class="mt-2 text-xs text-ceniza-400"></p>
       </div>
 
-      <!-- Ventana de Comandos en Tiempo Real (Solo visible para Admin o Moderador) -->
       <div id="staffCommandWindow" class="mt-5 hidden rounded-xl border border-brasa-400/40 bg-ceniza-950 p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-oro-400/20 pb-2.5">
           <div>
@@ -389,13 +382,11 @@
           </button>
         </div>
 
-        <!-- Registro de salida de la consola -->
         <div
           id="staffConsoleOutput"
           class="mt-3 max-h-56 space-y-2 overflow-y-auto rounded-xl border border-oro-400/15 bg-black/70 p-3 font-mono text-xs leading-relaxed text-ceniza-200"
         ></div>
 
-        <!-- Entrada de comando en tiempo real -->
         <form onsubmit="executeStaffCommand(event)" class="mt-3 flex gap-2">
           <input
             id="staffCommandInput"
@@ -421,7 +412,6 @@
   <!-- ======================================================================= -->
   <svg id="santuario-sprite-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
     <defs>
-      <!-- SPRITES DE SECCIONES Y SISTEMA -->
       <symbol id="sec-hoguera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 2c2.4 3.4 4.8 5.6 4.8 9.2a4.8 4.8 0 0 1-9.6 0c0-2.1 1.1-3.8 2.4-5.4-.3 1.7.5 2.9 1.7 3.4-.3-2.5.4-4.8.7-7.2Z" fill="currentColor" fill-opacity="0.22" />
         <path d="M7 20h10M9.5 17.5 12 20l2.5-2.5M12 14v6" />
@@ -611,7 +601,6 @@
   <!-- Barra superior de navegación y perfil rápido -->
   <header class="sticky top-0 z-40 border-b border-oro-400/20 bg-ceniza-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <!-- Marca / Título -->
       <button type="button" onclick="switchTab('hoguera')" class="group flex items-center gap-3 text-left focus:outline-none">
         <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-brasa-500/40 bg-brasa-500/10 text-brasa-400 transition group-hover:border-brasa-400 group-hover:bg-brasa-500/20">
           <svg class="sprite-icon h-5 w-5" aria-hidden="true">
@@ -628,9 +617,7 @@
         </div>
       </button>
 
-      <!-- Tarjeta de No-Muerto Activo, Moneda Almas y Botón de Configuración -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Contador de Almas -->
         <div
           class="flex items-center gap-1.5 rounded-xl border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-xs font-bold text-sky-200"
           title="Almas acumuladas (1 Brasa = 1 Alma, 1 Calificado = 1 Alma)"
@@ -672,7 +659,6 @@
           Chat de Pacto
         </button>
 
-        <!-- Pequeño icono de engranaje para Configuración -->
         <button
           type="button"
           onclick="openSettingsModal()"
@@ -687,10 +673,8 @@
       </div>
     </div>
 
-    <!-- Banner superior si el usuario actual está silenciado -->
     <div id="activeMuteBanner" class="hidden border-t border-red-500/35 bg-red-950/80 px-4 py-1.5 text-center text-xs font-medium text-red-200"></div>
 
-    <!-- Navegación principal por pestañas con sprites -->
     <nav class="mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 pb-2.5 sm:px-6" aria-label="Secciones principales">
       <button data-nav="hoguera" onclick="switchTab('hoguera')" class="nav-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:text-sm">
         <svg class="sprite-icon h-4 w-4" aria-hidden="true"><use href="#sec-hoguera"></use></svg>
@@ -727,7 +711,6 @@
     </nav>
   </header>
 
-  <!-- Banner de notificación / aviso no intrusivo -->
   <div id="toastBanner" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm">
     <div class="pointer-events-auto flex items-start gap-3 rounded-xl border border-oro-400/40 bg-ceniza-900/95 px-4 py-3 text-sm text-ceniza-100 shadow-2xl backdrop-blur-md">
       <span class="mt-0.5 text-brasa-400">✦</span>
@@ -736,38 +719,31 @@
     </div>
   </div>
 
-  <!-- Contenedor principal -->
   <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
 
     <!-- ===================================================================== -->
     <!-- SECCIÓN 1: LA HOGUERA (PUNTO DE ENCUENTRO & MENSAJES EN EL SUELO)    -->
     <!-- ===================================================================== -->
     <section id="section-hoguera" class="space-y-6">
-      <!-- Cabecera de Hoguera Animada + Código de Camaradería -->
       <div class="forged-card hearth-glow-active overflow-hidden p-5 sm:p-7">
         <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-          <!-- Hoguera SVG Animada -->
           <div class="flex flex-col items-center justify-center lg:col-span-4">
             <div class="relative flex h-44 w-44 items-center justify-center rounded-full border border-brasa-500/25 bg-gradient-to-t from-brasa-600/15 via-ceniza-900/60 to-transparent">
-              <!-- Chispas ascendentes -->
               <span class="ember-particle h-1.5 w-1.5 left-[42%] bottom-11" style="--drift:-10px;--dur:2.4s;--delay:0.1s;"></span>
               <span class="ember-particle h-2 w-2 left-[52%] bottom-12" style="--drift:12px;--dur:3.1s;--delay:0.7s;"></span>
               <span class="ember-particle h-1 w-1 left-[47%] bottom-10" style="--drift:-6px;--dur:2.1s;--delay:1.3s;"></span>
               <span class="ember-particle h-1.5 w-1.5 left-[56%] bottom-11" style="--drift:9px;--dur:2.7s;--delay:1.8s;"></span>
 
               <svg class="h-36 w-36 overflow-visible" viewBox="0 0 140 140" fill="none">
-                <!-- Espada clavada en el centro -->
                 <rect x="68" y="34" width="4" height="58" rx="1.5" fill="#9c9288" />
                 <rect x="60" y="54" width="20" height="3.5" rx="1.5" fill="#c8a96e" />
                 <circle cx="70" cy="31" r="4" fill="#c8a96e" />
 
-                <!-- Leños cruzados -->
                 <path d="M36 106 L104 94" stroke="#3c2a1e" stroke-width="8" stroke-linecap="round" />
                 <path d="M40 93 L100 107" stroke="#4d3525" stroke-width="7" stroke-linecap="round" />
                 <circle cx="52" cy="101" r="3" fill="#ff7b29" opacity="0.85" />
                 <circle cx="88" cy="100" r="3.5" fill="#ff9e44" opacity="0.9" />
 
-                <!-- Llama exterior -->
                 <g class="flame-main">
                   <path
                     d="M70 24 C84 44, 96 60, 93 80 C91 93, 81 101, 70 101 C59 101, 49 93, 47 80 C44 62, 56 45, 70 24 Z"
@@ -775,7 +751,6 @@
                   />
                 </g>
 
-                <!-- Llama interior -->
                 <g class="flame-inner">
                   <path
                     d="M70 48 C79 61, 84 71, 82 83 C81 91, 76 96, 70 96 C64 96, 59 91, 58 83 C56 72, 61 61, 70 48 Z"
@@ -812,7 +787,6 @@
             </p>
           </div>
 
-          <!-- Texto de bienvenida y reglas de camaradería -->
           <div class="space-y-4 lg:col-span-8">
             <div class="inline-flex items-center gap-2 rounded-full border border-oro-400/30 bg-oro-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-oro-300">
               Punto de Encuentro · Lordran, Drangleic, Lothric y más allá
@@ -824,7 +798,7 @@
               Este espacio no busca el ruido de un muro infinito, sino la pausa de una hoguera encendida.
               Aquí dejamos <span class="text-oro-300 font-medium">mensajes crípticos en el suelo</span>, compartimos hallazgos con
               <span class="text-brasa-400 font-medium">niebla de spoiler interactiva</span> por juego y zona, y ganamos
-              <span class="text-sky-300 font-medium">Almas</span> cuando la comunidad califica o entrega brasas a nuestros aportes.
+              <span class="text-sky-300 font-medium">Almas</span> cuando la comunidad califica (1 por usuario) o entrega brasas a nuestros aportes.
             </p>
 
             <div class="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-3">
@@ -833,7 +807,7 @@
                   <svg class="sprite-icon h-4 w-4" aria-hidden="true"><use href="#sec-almas"></use></svg>
                   <span>Economía de Almas</span>
                 </div>
-                <p class="mt-1 text-xs text-ceniza-400">Cada <strong class="text-ceniza-200">1 Brasa = 1 Alma</strong> y cada <strong class="text-ceniza-200">1 Calificado = 1 Alma</strong> para el autor.</p>
+                <p class="mt-1 text-xs text-ceniza-400">Cada <strong class="text-ceniza-200">1 Brasa = 1 Alma</strong> y cada <strong class="text-ceniza-200">1 Calificado = 1 Alma</strong> (máx. 1 calificado por usuario).</p>
               </div>
               <div class="rounded-xl border border-oro-400/15 bg-ceniza-950/65 p-3">
                 <div class="flex items-center gap-1.5 text-xs font-semibold text-brasa-400">
@@ -854,7 +828,6 @@
         </div>
       </div>
 
-      <!-- Dos columnas principales: Mensajes en el Suelo (izq) + Crónicas/Hallazgos en la Hoguera (der) -->
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <!-- Columna Izquierda: Mensajes en el Suelo -->
         <div class="space-y-4 lg:col-span-5">
@@ -864,7 +837,7 @@
                 <svg class="sprite-icon h-5 w-5" aria-hidden="true"><use href="#sec-lore"></use></svg>
                 <span>Dejar mensaje en el suelo</span>
               </h2>
-              <span class="text-[11px] text-ceniza-400">1 Calificado = 1 Alma</span>
+              <span class="text-[11px] text-ceniza-400">1 Calificado/usuario = 1 Alma</span>
             </div>
 
             <form id="floorMessageForm" onsubmit="addFloorMessage(event)" class="space-y-3">
@@ -930,7 +903,6 @@
             </form>
           </div>
 
-          <!-- Lista de Mensajes en el Suelo -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
               <h3 class="font-cinzel text-sm font-bold uppercase tracking-wider text-ceniza-200">
@@ -944,7 +916,6 @@
 
         <!-- Columna Derecha: Crónicas / Hallazgos en la Hoguera -->
         <div class="space-y-4 lg:col-span-7">
-          <!-- Formulario de nueva publicación en la hoguera -->
           <div class="forged-card p-5">
             <div class="mb-3 flex items-center justify-between gap-2">
               <h2 class="font-cinzel flex items-center gap-2 text-lg font-bold text-brasa-400">
@@ -1020,7 +991,6 @@
             </form>
           </div>
 
-          <!-- Filtros de la Hoguera -->
           <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-oro-400/15 bg-ceniza-900/70 px-4 py-3">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-semibold text-oro-300">Filtrar:</span>
@@ -1039,14 +1009,13 @@
             <span id="bonfirePostsCount" class="text-xs text-ceniza-400">0 crónicas</span>
           </div>
 
-          <!-- Lista de publicaciones en la Hoguera -->
           <div id="bonfirePostsList" class="space-y-4"></div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECCIÓN: TABLA DE ANUNCIOS OFICIALES (SOLO ADMIN PUBLICA; USERS BRASA)-->
+    <!-- SECCIÓN: TABLA DE ANUNCIOS OFICIALES                                  -->
     <!-- ===================================================================== -->
     <section id="section-anuncios" class="hidden space-y-6">
       <div class="forged-card p-5 sm:p-6">
@@ -1075,7 +1044,6 @@
           </div>
         </div>
 
-        <!-- Formulario exclusivo para Administrador -->
         <div id="announcementFormBox" class="mt-5 hidden border-t border-oro-400/20 pt-5">
           <form id="announcementForm" onsubmit="addAnnouncementPost(event)" class="space-y-3">
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -1123,7 +1091,6 @@
         </div>
       </div>
 
-      <!-- Lista de Anuncios -->
       <div id="announcementsList" class="space-y-4"></div>
     </section>
 
@@ -1153,7 +1120,6 @@
         </div>
       </div>
 
-      <!-- Sala de Chat Privado del Pacto Seleccionado -->
       <div class="forged-card overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-oro-400/20 bg-ceniza-950/80 px-5 py-4">
           <div class="flex items-center gap-3">
@@ -1182,11 +1148,9 @@
           </div>
         </div>
 
-        <!-- Cuerpo del Chat Privado: Bloqueado si no eres miembro, abierto si perteneces -->
         <div id="covenantChatBody" class="p-5"></div>
       </div>
 
-      <!-- Filtros y búsqueda de todos los pactos -->
       <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-oro-400/15 bg-ceniza-900/75 p-4">
         <div class="flex flex-wrap gap-2">
           <button type="button" data-cov-filter="ALL" onclick="setCovenantGameFilter('ALL')" class="cov-filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">
@@ -1212,7 +1176,6 @@
         />
       </div>
 
-      <!-- Grid de Pactos -->
       <div id="covenantsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
     </section>
 
@@ -1240,7 +1203,6 @@
           </button>
         </div>
 
-        <!-- Formulario desplegable de Lore -->
         <div id="loreFormBox" class="mt-5 hidden border-t border-oro-400/20 pt-5">
           <form id="loreForm" onsubmit="addLoreEntry(event)" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -1287,7 +1249,6 @@
         </div>
       </div>
 
-      <!-- Filtros de Lore -->
       <div class="flex flex-wrap items-center gap-3 rounded-xl border border-oro-400/15 bg-ceniza-900/75 p-4">
         <select id="filterLoreGame" onchange="renderLoreList()" class="rounded-lg border border-oro-400/25 bg-ceniza-950 px-3 py-1.5 text-xs text-ceniza-100">
           <option value="ALL">Todos los juegos</option>
@@ -1331,7 +1292,6 @@
           </button>
         </div>
 
-        <!-- Formulario nueva Build -->
         <div id="buildFormBox" class="mt-5 hidden border-t border-oro-400/20 pt-5">
           <form id="buildForm" onsubmit="addBuildItem(event)" class="space-y-4">
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -1375,7 +1335,6 @@
               </div>
             </div>
 
-            <!-- Atributos -->
             <div>
               <label class="mb-1.5 block text-xs font-medium text-ceniza-200">Reparto de Atributos</label>
               <div class="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -1421,7 +1380,6 @@
         </div>
       </div>
 
-      <!-- Filtro de desafío -->
       <div class="flex flex-wrap items-center gap-3 rounded-xl border border-oro-400/15 bg-ceniza-900/75 p-4">
         <span class="text-xs font-semibold text-oro-300">Desafío:</span>
         <select id="filterBuildChallenge" onchange="renderBuildsList()" class="rounded-lg border border-oro-400/25 bg-ceniza-950 px-3 py-1.5 text-xs text-ceniza-100">
@@ -1587,7 +1545,6 @@
     <!-- ===================================================================== -->
     <section id="section-perfil" class="hidden space-y-6">
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <!-- Vista previa en vivo del perfil -->
         <div class="forged-card p-6 lg:col-span-5">
           <h2 class="font-cinzel flex items-center gap-2 mb-4 text-lg font-bold text-oro-300">
             <svg class="sprite-icon h-5 w-5" aria-hidden="true"><use href="#sec-perfil"></use></svg>
@@ -1633,7 +1590,6 @@
           </div>
         </div>
 
-        <!-- Formulario de edición de perfil -->
         <div class="forged-card p-6 lg:col-span-7">
           <h1 class="font-cinzel text-2xl font-bold text-ceniza-100">Configurar Perfil</h1>
           <p class="mt-1 text-sm text-ceniza-400">
@@ -1740,7 +1696,6 @@
     </section>
   </main>
 
-  <!-- Modal para ver obra de galería en detalle -->
   <div id="galleryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onclick="closeGalleryModal(event)">
     <div class="forged-card max-w-2xl w-full overflow-hidden p-5 sm:p-6" onclick="event.stopPropagation()">
       <div class="mb-3 flex items-center justify-between">
@@ -1754,7 +1709,6 @@
     </div>
   </div>
 
-  <!-- Pie de página con créditos obligatorios -->
   <footer class="mt-14 border-t border-oro-400/20 bg-ceniza-950/95 py-6">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-center text-xs text-ceniza-400 sm:flex-row sm:px-6 sm:text-left">
       <div>
@@ -1788,10 +1742,8 @@
       ADMIN_MODE: 'santuario_ceniza_admin_mode_v1',
     };
 
-    // Único código fijo integrado en la app para activar el modo administrador
     const MASTER_ADMIN_CODE = 'admin0407loan';
 
-    // NPCs y jefes icónicos de la saga Souls para el generador aleatorio
     const SOULS_CHARACTERS = [
       'Solaire', 'Siegmeyer', 'Sieglinde', 'Lautrec', 'Griggs', 'Laurentius',
       'Quelana', 'Gwynevere', 'Gwyndolin', 'Frampt', 'Kaathe', 'Oswald',
@@ -2098,6 +2050,7 @@
           authorAvatar: DEFAULT_AVATAR_SVG,
           authorCovenant: 'Guerreros de la Luz Solar (Warriors of Sunlight)',
           appreciations: 14,
+          appreciatedBy: [],
           createdAt: 'Hace 25 min'
         },
         {
@@ -2111,6 +2064,7 @@
           authorAvatar: DEFAULT_AVATAR_SVG,
           authorCovenant: 'Herederos del Sol (Heirs of the Sun)',
           appreciations: 9,
+          appreciatedBy: [],
           createdAt: 'Hace 1 h'
         },
         {
@@ -2124,6 +2078,7 @@
           authorAvatar: DEFAULT_AVATAR_SVG,
           authorCovenant: 'Peregrinos de la Oscuridad (Pilgrims of Dark)',
           appreciations: 11,
+          appreciatedBy: [],
           createdAt: 'Hace 2 h'
         }
       ];
@@ -2177,7 +2132,7 @@
           id: 'ann-1',
           category: 'Notas de Parche',
           title: 'Bienvenida al Santuario de Ceniza — Economía de Almas y Pactos',
-          content: 'Ya está activa la moneda oficial del Santuario: Almas. Cada vez que una de tus publicaciones recibe una Brasa o tus mensajes en el suelo reciben un Calificado, obtienes 1 Alma. Mantente atento a esta tabla para futuros eventos y códigos de recompensa.',
+          content: 'Ya está activa la moneda oficial del Santuario: Almas. Cada vez que una de tus publicaciones recibe una Brasa o tus mensajes en el suelo reciben un Calificado (1 por usuario), obtienes 1 Alma. Mantente atento a esta tabla para futuros eventos y códigos de recompensa.',
           authorName: 'Heraldo del Santuario',
           authorAvatar: DEFAULT_AVATAR_SVG,
           likes: 12,
@@ -2401,7 +2356,10 @@
       return keys;
     }
 
-    let floorMessages = safeLoad(STORAGE_KEYS.FLOOR, getDefaultFloorMessages);
+    let floorMessages = safeLoad(STORAGE_KEYS.FLOOR, getDefaultFloorMessages).map((m) => ({
+      ...m,
+      appreciatedBy: Array.isArray(m.appreciatedBy) ? m.appreciatedBy : []
+    }));
     let bonfirePosts = safeLoad(STORAGE_KEYS.POSTS, getDefaultBonfirePosts).map((p) => ({
       ...p,
       likedBy: Array.isArray(p.likedBy) ? p.likedBy : []
@@ -2416,7 +2374,6 @@
     let galleryList = safeLoad(STORAGE_KEYS.GALLERY, getDefaultGallery);
     let covenantChats = safeLoad(STORAGE_KEYS.COVENANT_CHATS, getDefaultCovenantChats);
 
-    // Estado de Almas, Códigos creados por admin, Moderadores, Silenciados y Modo Admin
     let soulsBalances = safeLoad(STORAGE_KEYS.SOULS_BALANCES, () => ({}));
     let promoCodes = safeLoad(STORAGE_KEYS.PROMO_CODES, () => ({}));
     let modUsers = safeLoad(STORAGE_KEYS.MOD_USERS, () => []);
@@ -2507,6 +2464,25 @@
       safeSave(STORAGE_KEYS.PROFILE, userProfile);
     }
 
+    function isOwnAuthor(authorName) {
+      const a = normalizeUsernameKey(authorName);
+      const b = normalizeUsernameKey(userProfile.name);
+      return Boolean(a && b && a === b);
+    }
+
+    function renderDeleteButtonHtml(onClickCode, titleText = 'Eliminar publicación') {
+      return `
+        <button
+          type="button"
+          onclick="${onClickCode}"
+          title="${escapeHtml(titleText)}"
+          class="inline-flex items-center gap-1 rounded-lg border border-red-500/35 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-300 transition hover:border-red-400 hover:bg-red-500/20"
+        >
+          <span>✕ Eliminar</span>
+        </button>
+      `;
+    }
+
     // =========================================================================
     // 3A. SISTEMA DE ALMAS (1 BRASA = 1 ALMA, 1 CALIFICADO = 1 ALMA)
     // =========================================================================
@@ -2573,10 +2549,6 @@
       const k = normalizeUsernameKey(username);
       if (!k) return false;
       return modUsers.includes(k);
-    }
-
-    function hasStaffAccess() {
-      return isAdminActive || isUserModerator(userProfile.name);
     }
 
     function getUserMuteInfo(username = userProfile.name) {
@@ -2795,6 +2767,7 @@
 
       refreshHeaderAndProfilePreview();
       syncCovenantUI();
+      renderFloorMessages();
       renderBonfirePosts();
       renderAnnouncementsList();
       showToast(`Bienvenido, ${userProfile.name}. Tu nombre quedó sellado de forma permanente.`);
@@ -2890,7 +2863,6 @@
       const rawCode = (inputEl?.value || '').trim();
       if (!rawCode) return;
 
-      // 1. Código maestro fijo que activa el modo administrador
       if (rawCode === MASTER_ADMIN_CODE) {
         isAdminActive = true;
         safeSave(STORAGE_KEYS.ADMIN_MODE, true);
@@ -2906,7 +2878,6 @@
         return;
       }
 
-      // 2. Códigos temporales creados por el administrador con /ac cod [nombre] [almas]
       const codeKey = rawCode.toLowerCase();
       const promo = promoCodes[codeKey];
 
@@ -3017,18 +2988,15 @@
       return tokens;
     }
 
-    // Extrae [nombre con posibles espacios] + [número final] de una cadena restante
     function splitNameAndTrailingNumber(restText) {
       const trimmed = String(restText || '').trim();
       if (!trimmed) return { name: '', num: NaN };
 
-      // Si empieza con comillas ("Nombre con espacios" 50)
       const quotedMatch = trimmed.match(/^["']([^"']+)["']\s+(-?\d+(?:\.\d+)?)$/);
       if (quotedMatch) {
         return { name: quotedMatch[1].trim(), num: Number(quotedMatch[2]) };
       }
 
-      // Sin comillas: toma el último token numérico como cantidad/minutos y todo lo anterior como nombre
       const lastSpaceIdx = trimmed.lastIndexOf(' ');
       if (lastSpaceIdx === -1) {
         return { name: '', num: NaN };
@@ -3066,9 +3034,6 @@
       const sub = (tokens[1] || '').toLowerCase();
       const afterSubRaw = raw.replace(/^\S+\s+\S+\s*/, '').trim();
 
-      // =====================================================================
-      // COMANDOS DE ADMINISTRADOR (/ac)
-      // =====================================================================
       if (prefix === '/ac') {
         if (!isAdminActive) {
           appendConsoleLog('Solo el Administrador puede ejecutar comandos /ac.', 'error');
@@ -3094,7 +3059,6 @@
               '• /ac mod [usuario] — Nombra moderador a un usuario.',
               '• /ac unmod [usuario] — Retira el rango de moderador.',
               '• /ac anuncio — Abre la Tabla de Anuncios para publicar.',
-              'Tip: puedes escribir nombres o códigos con espacios (ej. /ac soulsgive Solaire del Sol 25).',
               'Códigos activos:',
               codesSummary
             ].join('\n'),
@@ -3229,9 +3193,6 @@
         return;
       }
 
-      // =====================================================================
-      // COMANDOS DE MODERADOR (/mc)
-      // =====================================================================
       if (prefix === '/mc') {
         if (!isMod && !isAdminActive) {
           appendConsoleLog('Solo los Moderadores pueden ejecutar comandos /mc.', 'error');
@@ -3580,6 +3541,7 @@
 
       refreshHeaderAndProfilePreview();
       syncCovenantUI();
+      renderFloorMessages();
       renderBonfirePosts();
       showToast(`Perfil actualizado (${userProfile.name} · ${getCovenantById(userProfile.covenantId).name}).`);
     }
@@ -3692,6 +3654,7 @@
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
         authorCovenant: cov.name,
         appreciations: 0,
+        appreciatedBy: [],
         createdAt: 'Ahora mismo'
       };
 
@@ -3700,12 +3663,25 @@
       document.getElementById('floorMessageForm')?.reset();
       renderFloorMessages();
       refreshHeaderAndProfilePreview();
-      showToast('Mensaje grabado en el suelo. Cada calificación te dará 1 Alma.');
+      showToast('Mensaje grabado en el suelo. Cada calificación (1 por usuario) dará 1 Alma.');
     }
 
+    // CORRECCIÓN 1: Solo 1 Calificado por usuario en cada mensaje en el suelo
     function appreciateFloorMessage(id) {
       const item = floorMessages.find((m) => m.id === id);
       if (!item) return;
+
+      const userKey = getCurrentUserKey();
+      if (!Array.isArray(item.appreciatedBy)) {
+        item.appreciatedBy = [];
+      }
+
+      if (item.appreciatedBy.includes(userKey)) {
+        showToast('Ya calificaste este mensaje. Solo se permite 1 calificado por usuario.');
+        return;
+      }
+
+      item.appreciatedBy.push(userKey);
       item.appreciations = (item.appreciations || 0) + 1;
       safeSave(STORAGE_KEYS.FLOOR, floorMessages);
       adjustUserSouls(item.authorName, 1);
@@ -3713,11 +3689,29 @@
       showToast(`Calificado registrado (+1 Alma para ${item.authorName}).`);
     }
 
+    // CORRECCIÓN 2: Eliminar mensaje propio en el suelo
+    function deleteFloorMessage(id) {
+      const idx = floorMessages.findIndex((m) => m.id === id);
+      if (idx === -1) return;
+      const item = floorMessages[idx];
+      if (!isOwnAuthor(item.authorName)) {
+        showToast('Solo puedes eliminar los mensajes que tú hayas grabado.');
+        return;
+      }
+
+      floorMessages.splice(idx, 1);
+      safeSave(STORAGE_KEYS.FLOOR, floorMessages);
+      renderFloorMessages();
+      refreshHeaderAndProfilePreview();
+      showToast('Mensaje en el suelo eliminado.');
+    }
+
     function renderFloorMessages() {
       const listEl = document.getElementById('floorMessagesList');
       const badgeEl = document.getElementById('floorCountBadge');
       if (!listEl) return;
 
+      const userKey = getCurrentUserKey();
       if (badgeEl) badgeEl.textContent = `${floorMessages.length} notas`;
 
       if (!floorMessages.length) {
@@ -3727,6 +3721,9 @@
 
       listEl.innerHTML = floorMessages
         .map((m) => {
+          const hasAppreciated = Array.isArray(m.appreciatedBy) && m.appreciatedBy.includes(userKey);
+          const canDelete = isOwnAuthor(m.authorName);
+
           const bodyHtml = renderSpoilerFogContent({
             itemId: m.id,
             hasSpoiler: Boolean(m.spoiler),
@@ -3734,6 +3731,10 @@
             textClass: 'my-2 text-sm italic leading-relaxed text-ceniza-100',
             contentHtml: `"${escapeHtml(m.text)}"`
           });
+
+          const appreciateBtnClass = hasAppreciated
+            ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300 cursor-default'
+            : 'border-oro-400/25 bg-ceniza-950 text-oro-300 hover:border-brasa-400/50 hover:text-brasa-400';
 
           return `
             <article class="forged-card p-4">
@@ -3748,9 +3749,12 @@
                       : ''
                   }
                 </div>
-                <span class="text-[11px] text-ceniza-400">
-                  ${escapeHtml(m.game)} · <strong class="text-ceniza-200">${escapeHtml(m.zone)}</strong>
-                </span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-ceniza-400">
+                    ${escapeHtml(m.game)} · <strong class="text-ceniza-200">${escapeHtml(m.zone)}</strong>
+                  </span>
+                  ${canDelete ? renderDeleteButtonHtml(`deleteFloorMessage('${escapeHtml(m.id)}')`, 'Eliminar este mensaje') : ''}
+                </div>
               </div>
 
               ${bodyHtml}
@@ -3772,9 +3776,10 @@
                 <button
                   type="button"
                   onclick="appreciateFloorMessage('${escapeHtml(m.id)}')"
-                  class="shrink-0 rounded-lg border border-oro-400/25 bg-ceniza-950 px-2.5 py-1 text-xs font-medium text-oro-300 transition hover:border-brasa-400/50 hover:text-brasa-400"
+                  aria-pressed="${hasAppreciated ? 'true' : 'false'}"
+                  class="shrink-0 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${appreciateBtnClass}"
                 >
-                  ✦ Calificar (${m.appreciations || 0})
+                  ${hasAppreciated ? '✓ Calificado' : '✦ Calificar'} (${m.appreciations || 0})
                 </button>
               </div>
             </article>
@@ -3783,7 +3788,7 @@
         .join('');
     }
 
-    function addBonfirePost(event) {
+    async function addBonfirePost(event) {
       event.preventDefault();
       if (guardIfMuted()) return;
 
@@ -3814,10 +3819,38 @@
 
       bonfirePosts.unshift(post);
       safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
-      document.getElementById('bonfirePostForm')?.reset();
       renderBonfirePosts();
       refreshHeaderAndProfilePreview();
+
+      const { data, error } = await hogueraInsert(post);
+      if (!error && Array.isArray(data) && data[0]) {
+        const syncedPost = mapRowToBonfirePost(data[0]);
+        bonfirePosts = [syncedPost, ...bonfirePosts.filter((p) => p.id !== post.id && p.id !== syncedPost.id)];
+        safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
+        renderBonfirePosts();
+      }
+
+      document.getElementById('bonfirePostForm')?.reset();
       showToast('Crónica publicada en La Hoguera. Cada Brasa recibida te dará 1 Alma.');
+    }
+
+    // CORRECCIÓN 2: Eliminar publicación propia en La Hoguera (y en Supabase si aplica)
+    async function deleteBonfirePost(postId) {
+      const idx = bonfirePosts.findIndex((p) => p.id === postId);
+      if (idx === -1) return;
+      const post = bonfirePosts[idx];
+      if (!isOwnAuthor(post.authorName)) {
+        showToast('Solo puedes eliminar tus propias publicaciones.');
+        return;
+      }
+
+      bonfirePosts.splice(idx, 1);
+      safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
+      renderBonfirePosts();
+      refreshHeaderAndProfilePreview();
+
+      await hogueraDelete(postId);
+      showToast('Publicación eliminada.');
     }
 
     function likeBonfirePost(postId) {
@@ -3836,6 +3869,10 @@
         adjustUserSouls(post.authorName, -1);
         safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
         renderBonfirePosts();
+        hogueraUpdate(post.id, {
+          likes: post.likes,
+          liked_by: post.likedBy
+        });
         showToast('Retiraste tu brasa de apoyo (-1 Alma).');
         return;
       }
@@ -3845,6 +3882,10 @@
       adjustUserSouls(post.authorName, 1);
       safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
       renderBonfirePosts();
+      hogueraUpdate(post.id, {
+        likes: post.likes,
+        liked_by: post.likedBy
+      });
       showToast(`Entregaste tu brasa de apoyo (+1 Alma para ${post.authorName}).`);
     }
 
@@ -3869,6 +3910,9 @@
 
       safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
       renderBonfirePosts();
+      hogueraUpdate(post.id, {
+        comments: post.comments
+      });
       showToast('Respuesta añadida con tu nombre y foto.');
     }
 
@@ -3903,6 +3947,7 @@
         .map((p) => {
           const hasSpoiler = p.spoilerLevel !== 'none';
           const hasUserLiked = Array.isArray(p.likedBy) && p.likedBy.includes(userKey);
+          const canDelete = isOwnAuthor(p.authorName);
           const spoilerBadgeClass =
             p.spoilerLevel === 'boss_story'
               ? 'border-red-500/40 bg-red-500/15 text-red-300'
@@ -3949,6 +3994,7 @@
                   <span class="rounded-md border px-2.5 py-0.5 text-xs font-semibold ${spoilerBadgeClass}">
                     ${escapeHtml(getSpoilerBadgeText(p.spoilerLevel))}
                   </span>
+                  ${canDelete ? renderDeleteButtonHtml(`deleteBonfirePost('${escapeHtml(p.id)}')`, 'Eliminar esta publicación') : ''}
                 </div>
               </div>
 
@@ -3969,7 +4015,6 @@
                 <span class="text-xs text-ceniza-400">${(p.comments || []).length} respuestas</span>
               </div>
 
-              <!-- Comentarios -->
               <div class="mt-3 space-y-2 border-t border-oro-400/10 pt-3">
                 ${(p.comments || [])
                   .map(
@@ -4013,7 +4058,7 @@
     }
 
     // =========================================================================
-    // 5B. TABLA DE ANUNCIOS (SOLO ADMIN PUBLICA; USUARIOS REACCIONAN CON BRASA)
+    // 5B. TABLA DE ANUNCIOS
     // =========================================================================
     function addAnnouncementPost(event) {
       event.preventDefault();
@@ -4044,6 +4089,20 @@
       toggleFormBox('announcementFormBox');
       renderAnnouncementsList();
       showToast('Anuncio oficial publicado en la Tabla de Anuncios.');
+    }
+
+    function deleteAnnouncementPost(annId) {
+      const idx = announcementsList.findIndex((a) => a.id === annId);
+      if (idx === -1) return;
+      const ann = announcementsList[idx];
+      if (!isOwnAuthor(ann.authorName) && !isAdminActive) {
+        showToast('Solo el autor del anuncio o un administrador puede eliminarlo.');
+        return;
+      }
+      announcementsList.splice(idx, 1);
+      safeSave(STORAGE_KEYS.ANNOUNCEMENTS, announcementsList);
+      renderAnnouncementsList();
+      showToast('Anuncio eliminado.');
     }
 
     function reactAnnouncementBrasa(annId) {
@@ -4098,6 +4157,7 @@
       listEl.innerHTML = announcementsList
         .map((a) => {
           const hasUserLiked = Array.isArray(a.likedBy) && a.likedBy.includes(userKey);
+          const canDelete = isOwnAuthor(a.authorName) || isAdminActive;
           const likeBtnClass = hasUserLiked
             ? 'border-brasa-400 bg-brasa-500/25 text-ceniza-100 ring-1 ring-brasa-400/50'
             : 'border-brasa-400/35 bg-brasa-500/10 text-brasa-400 hover:bg-brasa-500/20';
@@ -4121,9 +4181,12 @@
                   </div>
                 </div>
 
-                <span class="rounded-full border border-oro-400/40 bg-oro-400/15 px-3 py-1 text-xs font-semibold text-oro-300">
-                  ${escapeHtml(a.category)}
-                </span>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full border border-oro-400/40 bg-oro-400/15 px-3 py-1 text-xs font-semibold text-oro-300">
+                    ${escapeHtml(a.category)}
+                  </span>
+                  ${canDelete ? renderDeleteButtonHtml(`deleteAnnouncementPost('${escapeHtml(a.id)}')`, 'Eliminar este anuncio') : ''}
+                </div>
               </div>
 
               <h3 class="font-cinzel mt-3.5 text-lg font-bold text-oro-300 sm:text-xl">${escapeHtml(a.title)}</h3>
@@ -4307,7 +4370,6 @@
       const text = input.value.trim();
       if (!text) return;
 
-      // Interceptar comandos /ac y /mc en tiempo real desde el chat
       if (text.startsWith('/ac') || text.startsWith('/mc')) {
         input.value = '';
         openSettingsModal();
@@ -4387,34 +4449,34 @@
                 <div class="mt-2.5 text-xs font-medium text-ceniza-300">
                   Rol: <span class="text-oro-300">${escapeHtml(c.role)}</span>
                 </div>
+
                 <p class="mt-2 text-xs leading-relaxed text-ceniza-400">${escapeHtml(c.description)}</p>
               </div>
 
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/15 pt-3.5">
-                <button
-                  type="button"
-                  onclick="joinCovenant('${escapeHtml(c.id)}')"
-                  class="rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-                    isJoined
-                      ? 'border border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                      : 'border border-brasa-400/45 bg-brasa-500/15 text-brasa-400 hover:bg-brasa-500/25'
-                  }"
-                >
-                  ${isJoined ? '✓ Pacto Jurado' : 'Unirse al pacto'}
-                </button>
-
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/15 pt-3">
                 <button
                   type="button"
                   onclick="selectCovenantChat('${escapeHtml(c.id)}')"
-                  class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                  class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                     isViewingChat
-                      ? 'border-oro-400 bg-oro-400/20 text-oro-300'
-                      : 'border-oro-400/25 bg-ceniza-950 text-ceniza-200 hover:border-oro-400/50'
+                      ? 'border-oro-300 bg-oro-400/20 text-oro-300'
+                      : 'border-oro-400/25 bg-ceniza-950 text-ceniza-200 hover:bg-ceniza-800'
                   }"
                 >
-                  ${spriteIcon('sec-pactos', 'h-3.5 w-3.5')}
-                  <span>${isJoined ? 'Chat privado' : 'Ver chat'} (${msgCount})</span>
+                  ${isJoined ? 'Abrir chat privado' : 'Ver sala'} (${msgCount})
                 </button>
+
+                ${
+                  isJoined
+                    ? `<span class="rounded-lg border border-brasa-400/50 bg-brasa-500/20 px-3 py-1.5 text-xs font-bold text-brasa-400">Jurado ✓</span>`
+                    : `<button
+                        type="button"
+                        onclick="joinCovenant('${escapeHtml(c.id)}')"
+                        class="rounded-lg border border-brasa-400/45 bg-brasa-500/15 px-3 py-1.5 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/25"
+                      >
+                        Unirse al pacto
+                      </button>`
+                }
               </div>
             </article>
           `;
@@ -4455,7 +4517,21 @@
       document.getElementById('loreForm')?.reset();
       toggleFormBox('loreFormBox');
       renderLoreList();
-      showToast('Registro añadido al Archivo de Lore.');
+      showToast('Entrada registrada en el Archivo de Lore.');
+    }
+
+    // CORRECCIÓN 2: Eliminar entrada propia de Lore
+    function deleteLoreEntry(loreId) {
+      const idx = loreEntries.findIndex((l) => l.id === loreId);
+      if (idx === -1) return;
+      if (!isOwnAuthor(loreEntries[idx].authorName)) {
+        showToast('Solo puedes eliminar las entradas de Lore que tú creaste.');
+        return;
+      }
+      loreEntries.splice(idx, 1);
+      safeSave(STORAGE_KEYS.LORE, loreEntries);
+      renderLoreList();
+      showToast('Entrada de Lore eliminada.');
     }
 
     function renderLoreList() {
@@ -4464,49 +4540,58 @@
       const kindFilter = document.getElementById('filterLoreKind')?.value || 'ALL';
       if (!listEl) return;
 
-      const items = loreEntries.filter((item) => {
-        if (gameFilter !== 'ALL' && item.game !== gameFilter) return false;
-        if (kindFilter !== 'ALL' && item.kind !== kindFilter) return false;
+      const items = loreEntries.filter((l) => {
+        if (gameFilter !== 'ALL' && l.game !== gameFilter) return false;
+        if (kindFilter !== 'ALL' && l.kind !== kindFilter) return false;
         return true;
       });
 
       if (!items.length) {
-        listEl.innerHTML = `<div class="forged-card p-6 text-sm text-ceniza-400">No hay entradas de lore con estos filtros.</div>`;
+        listEl.innerHTML = `<div class="forged-card p-6 text-center text-sm text-ceniza-400 col-span-full">No hay entradas de lore con esos filtros.</div>`;
         return;
       }
 
       listEl.innerHTML = items
-        .map((item) => {
-          const isFact = item.kind === 'HECHO';
-          const badgeStyle = isFact
-            ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-            : 'border-amber-500/40 bg-amber-500/15 text-amber-300';
+        .map((l) => {
+          const isFact = l.kind === 'HECHO';
+          const canDelete = isOwnAuthor(l.authorName);
+          const tagClass = isFact
+            ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
+            : 'border-amber-500/45 bg-amber-500/15 text-amber-300';
 
           return `
             <article class="forged-card flex flex-col justify-between p-5">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="rounded-md border px-2.5 py-0.5 text-xs font-bold tracking-wider ${badgeStyle}">
-                    [${escapeHtml(item.kind)}]
+                  <span class="rounded-md border px-2.5 py-0.5 text-xs font-bold tracking-wide ${tagClass}">
+                    [${escapeHtml(l.kind)}]
                   </span>
-                  <span class="text-xs font-medium text-oro-300">${escapeHtml(item.game)} · ${escapeHtml(item.subject)}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs text-oro-300">${escapeHtml(l.game)}</span>
+                    ${canDelete ? renderDeleteButtonHtml(`deleteLoreEntry('${escapeHtml(l.id)}')`, 'Eliminar entrada de Lore') : ''}
+                  </div>
                 </div>
 
-                <h3 class="font-cinzel mt-3 text-lg font-bold text-ceniza-100">${escapeHtml(item.title)}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ceniza-200/90">${escapeHtml(item.body)}</p>
+                <h3 class="font-cinzel mt-3 text-lg font-bold text-ceniza-100">${escapeHtml(l.title)}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ceniza-200/90">${escapeHtml(l.body)}</p>
+
+                <div class="mt-3 rounded-xl border border-oro-400/15 bg-ceniza-950/75 px-3.5 py-2.5 text-xs text-ceniza-300">
+                  <div><strong class="text-oro-300">Tema / Región:</strong> ${escapeHtml(l.subject)}</div>
+                  <div class="mt-0.5"><strong class="text-oro-300">Fuente / Objeto:</strong> ${escapeHtml(l.source)}</div>
+                </div>
               </div>
 
-              <div class="mt-4 border-t border-oro-400/15 pt-3 text-xs text-ceniza-400">
-                <div>Fuente / Evidencia: <strong class="text-oro-300">${escapeHtml(item.source)}</strong></div>
-                <div class="mt-1.5 flex items-center gap-2">
+              <div class="mt-4 flex items-center justify-between border-t border-oro-400/10 pt-3 text-xs text-ceniza-400">
+                <div class="flex items-center gap-2">
                   <img
-                    src="${escapeHtml(item.authorAvatar || DEFAULT_AVATAR_SVG)}"
-                    alt="${escapeHtml(item.authorName)}"
+                    src="${escapeHtml(l.authorAvatar || DEFAULT_AVATAR_SVG)}"
+                    alt="${escapeHtml(l.authorName)}"
                     onerror="handleAvatarError(this)"
-                    class="h-5 w-5 rounded object-cover"
+                    class="h-6 w-6 rounded object-cover"
                   />
-                  <span>Archivado por <strong class="text-ceniza-200">${escapeHtml(item.authorName)}</strong> · ${escapeHtml(item.createdAt)}</span>
+                  <span class="font-medium text-ceniza-200">${escapeHtml(l.authorName)}</span>
                 </div>
+                <span>${escapeHtml(l.createdAt)}</span>
               </div>
             </article>
           `;
@@ -4538,7 +4623,7 @@
         fai: Number(document.getElementById('statFai')?.value || 10)
       };
 
-      if (!name || !weapon || !notes) return;
+      if (!name || !weapon || !spells || !notes) return;
 
       buildsList.unshift({
         id: 'b-' + Date.now(),
@@ -4559,7 +4644,21 @@
       document.getElementById('buildForm')?.reset();
       toggleFormBox('buildFormBox');
       renderBuildsList();
-      showToast('Ficha de build / desafío publicada.');
+      showToast('Ficha de Build / Desafío publicada.');
+    }
+
+    // CORRECCIÓN 2: Eliminar build propia
+    function deleteBuildItem(buildId) {
+      const idx = buildsList.findIndex((b) => b.id === buildId);
+      if (idx === -1) return;
+      if (!isOwnAuthor(buildsList[idx].authorName)) {
+        showToast('Solo puedes eliminar las builds que tú creaste.');
+        return;
+      }
+      buildsList.splice(idx, 1);
+      safeSave(STORAGE_KEYS.BUILDS, buildsList);
+      renderBuildsList();
+      showToast('Build eliminada.');
     }
 
     function addBuildVariant(event, buildId) {
@@ -4571,38 +4670,35 @@
       const text = input.value.trim();
       if (!text) return;
 
-      const item = buildsList.find((b) => b.id === buildId);
-      if (!item) return;
+      const build = buildsList.find((b) => b.id === buildId);
+      if (!build) return;
 
-      item.variants.push(`${userProfile.name}: ${text}`);
+      build.variants.push(`${userProfile.name}: ${text}`);
       safeSave(STORAGE_KEYS.BUILDS, buildsList);
       renderBuildsList();
-      showToast('Variante o sugerencia añadida a la build.');
+      showToast('Variante o comentario añadido a la build.');
     }
 
     function renderBuildsList() {
       const listEl = document.getElementById('buildsList');
-      const challengeFilter = document.getElementById('filterBuildChallenge')?.value || 'ALL';
+      const chFilter = document.getElementById('filterBuildChallenge')?.value || 'ALL';
       if (!listEl) return;
 
-      const items = buildsList.filter((b) => {
-        if (challengeFilter !== 'ALL' && b.challenge !== challengeFilter) return false;
-        return true;
-      });
+      const items = buildsList.filter((b) => chFilter === 'ALL' || b.challenge === chFilter);
 
       if (!items.length) {
-        listEl.innerHTML = `<div class="forged-card p-6 text-sm text-ceniza-400">No hay builds registradas para este desafío.</div>`;
+        listEl.innerHTML = `<div class="forged-card p-6 text-center text-sm text-ceniza-400 col-span-full">No hay builds para este tipo de desafío.</div>`;
         return;
       }
 
       listEl.innerHTML = items
         .map((b) => {
-          const st = b.stats || { vig: 20, end: 20, str: 20, dex: 20, int: 10, fai: 10 };
+          const canDelete = isOwnAuthor(b.authorName);
           return `
             <article class="forged-card flex flex-col justify-between p-5">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <span class="rounded-md border border-brasa-400/45 bg-brasa-500/15 px-2.5 py-0.5 text-xs font-bold text-brasa-400">
                       ${escapeHtml(b.challenge)}
                     </span>
@@ -4610,62 +4706,57 @@
                       SL ${escapeHtml(b.sl)}
                     </span>
                   </div>
-                  <span class="text-xs text-ceniza-400">${escapeHtml(b.game)}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs text-ceniza-400">${escapeHtml(b.game)}</span>
+                    ${canDelete ? renderDeleteButtonHtml(`deleteBuildItem('${escapeHtml(b.id)}')`, 'Eliminar esta build') : ''}
+                  </div>
                 </div>
 
                 <h3 class="font-cinzel mt-3 text-lg font-bold text-ceniza-100">${escapeHtml(b.name)}</h3>
                 <p class="mt-1.5 text-xs leading-relaxed text-ceniza-300 sm:text-sm">${escapeHtml(b.notes)}</p>
 
-                <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-oro-400/15 bg-ceniza-950/80 p-3 text-center sm:grid-cols-6">
-                  <div><div class="text-[10px] text-ceniza-400">VIG</div><div class="text-xs font-bold text-oro-300">${st.vig}</div></div>
-                  <div><div class="text-[10px] text-ceniza-400">END</div><div class="text-xs font-bold text-oro-300">${st.end}</div></div>
-                  <div><div class="text-[10px] text-ceniza-400">FUE</div><div class="text-xs font-bold text-oro-300">${st.str}</div></div>
-                  <div><div class="text-[10px] text-ceniza-400">DES</div><div class="text-xs font-bold text-oro-300">${st.dex}</div></div>
-                  <div><div class="text-[10px] text-ceniza-400">INT</div><div class="text-xs font-bold text-oro-300">${st.int}</div></div>
-                  <div><div class="text-[10px] text-ceniza-400">FE</div><div class="text-xs font-bold text-oro-300">${st.fai}</div></div>
+                <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-oro-400/15 bg-ceniza-950/80 p-3 text-center text-xs sm:grid-cols-6">
+                  <div><span class="block text-[10px] text-ceniza-400">VIG</span><strong class="text-oro-300">${b.stats.vig}</strong></div>
+                  <div><span class="block text-[10px] text-ceniza-400">AGU</span><strong class="text-oro-300">${b.stats.end}</strong></div>
+                  <div><span class="block text-[10px] text-ceniza-400">FUE</span><strong class="text-oro-300">${b.stats.str}</strong></div>
+                  <div><span class="block text-[10px] text-ceniza-400">DES</span><strong class="text-oro-300">${b.stats.dex}</strong></div>
+                  <div><span class="block text-[10px] text-ceniza-400">INT</span><strong class="text-oro-300">${b.stats.int}</strong></div>
+                  <div><span class="block text-[10px] text-ceniza-400">FE</span><strong class="text-oro-300">${b.stats.fai}</strong></div>
                 </div>
 
-                <div class="mt-3 space-y-1 text-xs text-ceniza-300">
-                  <div><strong class="text-oro-300">Armamento:</strong> ${escapeHtml(b.weapon)}</div>
+                <div class="mt-3 space-y-1 text-xs text-ceniza-200">
+                  <div><strong class="text-oro-300">Equipo:</strong> ${escapeHtml(b.weapon)}</div>
                   <div><strong class="text-oro-300">Hechizos / Anillos:</strong> ${escapeHtml(b.spells)}</div>
+                </div>
+
+                <div class="mt-3 space-y-1.5 border-t border-oro-400/10 pt-3">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-ceniza-400">Variantes y notas de otros jugadores</div>
+                  ${(b.variants || [])
+                    .map((v) => `<div class="rounded-lg bg-ceniza-950/75 px-3 py-1.5 text-xs text-ceniza-300">• ${escapeHtml(v)}</div>`)
+                    .join('')}
+                  <form onsubmit="addBuildVariant(event, '${escapeHtml(b.id)}')" class="flex gap-2 pt-1">
+                    <input
+                      id="variant-input-${escapeHtml(b.id)}"
+                      type="text"
+                      required
+                      placeholder="Sugerir variante o comentario..."
+                      class="flex-1 rounded-lg border border-oro-400/20 bg-ceniza-950 px-3 py-1.5 text-xs text-ceniza-100 placeholder-ceniza-400/60 focus:border-brasa-400 focus:outline-none"
+                    />
+                    <button type="submit" class="rounded-lg border border-oro-400/30 bg-oro-400/10 px-3 py-1.5 text-xs font-semibold text-oro-300 hover:bg-oro-400/20">
+                      Añadir
+                    </button>
+                  </form>
                 </div>
               </div>
 
-              <div class="mt-4 border-t border-oro-400/15 pt-3">
-                <div class="mb-2 flex items-center gap-2 text-xs text-ceniza-400">
-                  <img
-                    src="${escapeHtml(b.authorAvatar || DEFAULT_AVATAR_SVG)}"
-                    alt="${escapeHtml(b.authorName)}"
-                    onerror="handleAvatarError(this)"
-                    class="h-5 w-5 rounded object-cover"
-                  />
-                  <span>Por <strong class="text-ceniza-200">${escapeHtml(b.authorName)}</strong></span>
-                </div>
-
-                ${
-                  (b.variants || []).length
-                    ? `<div class="mb-2.5 space-y-1.5">
-                        ${b.variants
-                          .map(
-                            (v) => `<div class="rounded-lg bg-ceniza-950/70 px-3 py-1.5 text-xs text-ceniza-200">✦ ${escapeHtml(v)}</div>`
-                          )
-                          .join('')}
-                      </div>`
-                    : ''
-                }
-
-                <form onsubmit="addBuildVariant(event, '${escapeHtml(b.id)}')" class="flex gap-2">
-                  <input
-                    id="variant-input-${escapeHtml(b.id)}"
-                    type="text"
-                    required
-                    placeholder="Sugerir variante de arma, anillo o reto..."
-                    class="flex-1 rounded-lg border border-oro-400/20 bg-ceniza-950 px-3 py-1.5 text-xs text-ceniza-100 placeholder-ceniza-400/60 focus:border-brasa-400 focus:outline-none"
-                  />
-                  <button type="submit" class="rounded-lg border border-oro-400/30 bg-oro-400/10 px-3 py-1.5 text-xs font-semibold text-oro-300 hover:bg-oro-400/20">
-                    Aportar
-                  </button>
-                </form>
+              <div class="mt-4 flex items-center gap-2 border-t border-oro-400/10 pt-3 text-xs text-ceniza-400">
+                <img
+                  src="${escapeHtml(b.authorAvatar || DEFAULT_AVATAR_SVG)}"
+                  alt="${escapeHtml(b.authorName)}"
+                  onerror="handleAvatarError(this)"
+                  class="h-6 w-6 rounded object-cover"
+                />
+                <span>Forjada por <strong class="text-ceniza-200">${escapeHtml(b.authorName)}</strong></span>
               </div>
             </article>
           `;
@@ -4704,14 +4795,27 @@
       document.getElementById('coopForm')?.reset();
       toggleFormBox('coopFormBox');
       renderCoopList();
-      showToast('Señal de cooperación / duelo publicada en el tablón.');
+      showToast('Señal de cooperación / duelo colocada en el tablón.');
+    }
+
+    // CORRECCIÓN 2: Eliminar convocatoria propia de Co-op / Duelos
+    function deleteCoopRequest(coopId) {
+      const idx = coopList.findIndex((c) => c.id === coopId);
+      if (idx === -1) return;
+      if (!isOwnAuthor(coopList[idx].authorName)) {
+        showToast('Solo puedes eliminar las convocatorias que tú publicaste.');
+        return;
+      }
+      coopList.splice(idx, 1);
+      safeSave(STORAGE_KEYS.COOP, coopList);
+      renderCoopList();
+      showToast('Convocatoria eliminada.');
     }
 
     function respondCoopSignal(coopId) {
-      if (guardIfMuted()) return;
       const item = coopList.find((c) => c.id === coopId);
       if (!item) return;
-      showToast(`Señal enviada a ${item.authorName} para "${item.target}" como ${userProfile.name}.`);
+      showToast(`Respondiste a la señal de ${item.authorName} (${item.target}) como ${userProfile.name}.`);
     }
 
     function renderCoopList() {
@@ -4719,49 +4823,49 @@
       if (!listEl) return;
 
       if (!coopList.length) {
-        listEl.innerHTML = `<div class="forged-card p-6 text-sm text-ceniza-400">No hay señales activas en este momento.</div>`;
+        listEl.innerHTML = `<div class="forged-card p-6 text-center text-sm text-ceniza-400 col-span-full">No hay señales activas en este momento.</div>`;
         return;
       }
 
       listEl.innerHTML = coopList
         .map((c) => {
-          const isDuel = c.mode === 'Duelo Amistoso';
-          const modeBadge = isDuel
-            ? 'border-red-500/40 bg-red-500/15 text-red-300'
-            : 'border-oro-400/40 bg-oro-400/15 text-oro-300';
-
+          const canDelete = isOwnAuthor(c.authorName);
           return `
             <article class="forged-card flex flex-col justify-between p-5">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="rounded-md border px-2.5 py-0.5 text-xs font-semibold ${modeBadge}">
+                  <span class="rounded-md border border-oro-400/35 bg-oro-400/10 px-2.5 py-0.5 text-xs font-semibold text-oro-300">
                     ${escapeHtml(c.mode)}
                   </span>
-                  <span class="text-xs text-ceniza-400">${escapeHtml(c.game)} · ${escapeHtml(c.createdAt)}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs text-ceniza-400">${escapeHtml(c.game)} · ${escapeHtml(c.createdAt)}</span>
+                    ${canDelete ? renderDeleteButtonHtml(`deleteCoopRequest('${escapeHtml(c.id)}')`, 'Eliminar esta convocatoria') : ''}
+                  </div>
                 </div>
 
                 <h3 class="font-cinzel mt-3 text-lg font-bold text-ceniza-100">${escapeHtml(c.target)}</h3>
-                <div class="mt-1 text-xs font-semibold text-brasa-400">${escapeHtml(c.meta)}</div>
-                <p class="mt-2 text-xs leading-relaxed text-ceniza-300 sm:text-sm">${escapeHtml(c.notes)}</p>
+                <div class="mt-1 inline-block rounded-lg border border-brasa-400/30 bg-brasa-500/10 px-2.5 py-1 text-xs font-medium text-brasa-400">
+                  ${escapeHtml(c.meta)}
+                </div>
+                <p class="mt-2.5 text-xs leading-relaxed text-ceniza-300 sm:text-sm">${escapeHtml(c.notes)}</p>
               </div>
 
-              <div class="mt-4 flex items-center justify-between border-t border-oro-400/15 pt-3">
+              <div class="mt-4 flex items-center justify-between border-t border-oro-400/10 pt-3">
                 <div class="flex items-center gap-2 text-xs text-ceniza-300">
                   <img
                     src="${escapeHtml(c.authorAvatar || DEFAULT_AVATAR_SVG)}"
                     alt="${escapeHtml(c.authorName)}"
                     onerror="handleAvatarError(this)"
-                    class="h-6 w-6 rounded-md object-cover"
+                    class="h-6 w-6 rounded object-cover"
                   />
                   <span>${escapeHtml(c.authorName)}</span>
                 </div>
-
                 <button
                   type="button"
                   onclick="respondCoopSignal('${escapeHtml(c.id)}')"
-                  class="rounded-xl border border-brasa-400/45 bg-brasa-500/15 px-3.5 py-1.5 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/25"
+                  class="rounded-lg border border-brasa-400/45 bg-brasa-500/15 px-3 py-1.5 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/25"
                 >
-                  ${isDuel ? 'Aceptar duelo' : 'Responder señal'}
+                  Responder a la señal
                 </button>
               </div>
             </article>
@@ -4773,37 +4877,37 @@
     // =========================================================================
     // 10. GALERÍA DE ARTE Y FASHION SOULS
     // =========================================================================
-    function buildGalleryArtworkHtml(item, tall = true) {
-      if (item.imageUrl && item.imageUrl.trim()) {
+    function buildGalleryArtPlateHtml(item, heightClass = 'h-44') {
+      if (item.imageUrl) {
         return `
           <img
-            src="${escapeHtml(item.imageUrl.trim())}"
+            src="${escapeHtml(item.imageUrl)}"
             alt="${escapeHtml(item.title)}"
-            onerror="handleAvatarError(this)"
-            class="${tall ? 'h-48' : 'h-64'} w-full object-cover"
+            onerror="this.style.display='none';"
+            class="${heightClass} w-full object-cover"
           />
         `;
       }
 
-      const palettes = {
-        ember: { bg1: '#2a160d', bg2: '#120e0c', accent: '#ff9e44', ring: 'rgba(255,158,68,0.35)' },
-        gold: { bg1: '#2b2210', bg2: '#12100b', accent: '#e3c78d', ring: 'rgba(227,199,141,0.35)' },
-        abyss: { bg1: '#171326', bg2: '#0d0c12', accent: '#9d8df1', ring: 'rgba(157,141,241,0.35)' }
-      };
-      const pal = palettes[item.theme] || palettes.ember;
+      const palette =
+        item.theme === 'gold'
+          ? { from: '#382c14', to: '#141009', accent: '#e3c78d', ring: 'rgba(227, 199, 141, 0.35)' }
+          : item.theme === 'abyss'
+          ? { from: '#1d162e', to: '#0c0a12', accent: '#9c78d9', ring: 'rgba(156, 120, 217, 0.35)' }
+          : { from: '#3b1d0e', to: '#120d0a', accent: '#ff9e44', ring: 'rgba(255, 158, 68, 0.35)' };
 
       return `
         <div
-          class="${tall ? 'h-48' : 'h-64'} relative flex flex-col items-center justify-center overflow-hidden px-4 text-center"
-          style="background: radial-gradient(circle at 50% 35%, ${pal.bg1} 0%, ${pal.bg2} 100%);"
+          class="${heightClass} relative flex w-full flex-col items-center justify-center overflow-hidden p-4 text-center"
+          style="background: radial-gradient(circle at 50% 35%, ${palette.from} 0%, ${palette.to} 78%);"
         >
-          <div class="flex h-16 w-16 items-center justify-center rounded-2xl border" style="border-color:${pal.ring}; color:${pal.accent}; background: rgba(0,0,0,0.35);">
-            ${spriteIcon('sec-galeria', 'h-8 w-8')}
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl border" style="border-color:${palette.ring}; color:${palette.accent}; background: rgba(0,0,0,0.28);">
+            ${spriteIcon('sec-galeria', 'h-7 w-7', palette.accent)}
           </div>
-          <span class="font-cinzel mt-3 text-xs font-bold uppercase tracking-widest" style="color:${pal.accent};">
+          <span class="font-cinzel mt-2.5 text-xs font-bold tracking-wider" style="color:${palette.accent};">
             ${escapeHtml(item.category)}
           </span>
-          <span class="mt-0.5 text-[11px] text-ceniza-400">${escapeHtml(item.game)}</span>
+          <span class="mt-0.5 text-[11px] text-ceniza-300/80">${escapeHtml(item.game)}</span>
         </div>
       `;
     }
@@ -4837,7 +4941,21 @@
       document.getElementById('galleryForm')?.reset();
       toggleFormBox('galleryFormBox');
       renderGalleryGrid();
-      showToast('Obra añadida a la Galería de Arte y Fashion Souls.');
+      showToast('Pieza expuesta en la Galería.');
+    }
+
+    // CORRECCIÓN 2: Eliminar pieza propia de la Galería
+    function deleteGalleryItem(galleryId) {
+      const idx = galleryList.findIndex((g) => g.id === galleryId);
+      if (idx === -1) return;
+      if (!isOwnAuthor(galleryList[idx].authorName)) {
+        showToast('Solo puedes eliminar las piezas de la galería que tú publicaste.');
+        return;
+      }
+      galleryList.splice(idx, 1);
+      safeSave(STORAGE_KEYS.GALLERY, galleryList);
+      renderGalleryGrid();
+      showToast('Pieza eliminada de la galería.');
     }
 
     function openGalleryModal(id) {
@@ -4845,32 +4963,17 @@
       if (!item) return;
 
       const modal = document.getElementById('galleryModal');
-      const badge = document.getElementById('modalGalleryBadge');
-      const visual = document.getElementById('modalGalleryVisual');
-      const title = document.getElementById('modalGalleryTitle');
-      const desc = document.getElementById('modalGalleryDesc');
-      const author = document.getElementById('modalGalleryAuthor');
+      document.getElementById('modalGalleryBadge').textContent = `${item.category} · ${item.game}`;
+      document.getElementById('modalGalleryTitle').textContent = item.title;
+      document.getElementById('modalGalleryDesc').textContent = item.desc;
+      document.getElementById('modalGalleryVisual').innerHTML = buildGalleryArtPlateHtml(item, 'h-64');
+      document.getElementById('modalGalleryAuthor').innerHTML = `
+        <img src="${escapeHtml(item.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(item.authorName)}" onerror="handleAvatarError(this)" class="h-7 w-7 rounded-lg object-cover" />
+        <span>Publicado por <strong class="text-ceniza-200">${escapeHtml(item.authorName)}</strong></span>
+      `;
 
-      if (badge) badge.textContent = `${item.category} · ${item.game}`;
-      if (visual) visual.innerHTML = buildGalleryArtworkHtml(item, false);
-      if (title) title.textContent = item.title;
-      if (desc) desc.textContent = item.desc;
-      if (author) {
-        author.innerHTML = `
-          <img
-            src="${escapeHtml(item.authorAvatar || DEFAULT_AVATAR_SVG)}"
-            alt="${escapeHtml(item.authorName)}"
-            onerror="handleAvatarError(this)"
-            class="h-6 w-6 rounded object-cover"
-          />
-          <span>Creado por <strong class="text-ceniza-200">${escapeHtml(item.authorName)}</strong></span>
-        `;
-      }
-
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function hideGalleryModal() {
@@ -4891,56 +4994,205 @@
       const gridEl = document.getElementById('galleryGrid');
       if (!gridEl) return;
 
-      if (!galleryList.length) {
-        gridEl.innerHTML = `<div class="forged-card p-6 text-sm text-ceniza-400">Aún no hay piezas expuestas en la galería.</div>`;
-        return;
-      }
-
       gridEl.innerHTML = galleryList
-        .map(
-          (item) => `
-          <article onclick="openGalleryModal('${escapeHtml(item.id)}')" class="forged-card cursor-pointer overflow-hidden transition hover:-translate-y-0.5">
-            ${buildGalleryArtworkHtml(item, true)}
-            <div class="p-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded bg-oro-400/10 px-2 py-0.5 text-[11px] font-semibold text-oro-300">${escapeHtml(item.category)}</span>
-                <span class="text-[11px] text-ceniza-400">${escapeHtml(item.game)}</span>
+        .map((g) => {
+          const canDelete = isOwnAuthor(g.authorName);
+          return `
+            <article class="forged-card flex flex-col justify-between overflow-hidden">
+              <div>
+                <div onclick="openGalleryModal('${escapeHtml(g.id)}')" class="cursor-pointer">
+                  ${buildGalleryArtPlateHtml(g, 'h-44')}
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-oro-400">${escapeHtml(g.category)}</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] text-ceniza-400">${escapeHtml(g.game)}</span>
+                      ${canDelete ? renderDeleteButtonHtml(`deleteGalleryItem('${escapeHtml(g.id)}')`, 'Eliminar pieza') : ''}
+                    </div>
+                  </div>
+                  <h3 onclick="openGalleryModal('${escapeHtml(g.id)}')" class="font-cinzel mt-1 cursor-pointer text-base font-bold text-ceniza-100 hover:text-brasa-400">
+                    ${escapeHtml(g.title)}
+                  </h3>
+                  <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ceniza-300">${escapeHtml(g.desc)}</p>
+                </div>
               </div>
-              <h3 class="font-cinzel mt-2 text-base font-bold text-ceniza-100">${escapeHtml(item.title)}</h3>
-              <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-ceniza-300">${escapeHtml(item.desc)}</p>
-              <div class="mt-3 flex items-center gap-2 border-t border-oro-400/10 pt-2.5 text-xs text-ceniza-400">
-                <img
-                  src="${escapeHtml(item.authorAvatar || DEFAULT_AVATAR_SVG)}"
-                  alt="${escapeHtml(item.authorName)}"
-                  onerror="handleAvatarError(this)"
-                  class="h-5 w-5 rounded object-cover"
-                />
-                <span>${escapeHtml(item.authorName)}</span>
+
+              <div class="flex items-center justify-between border-t border-oro-400/10 px-4 py-3 text-xs text-ceniza-400">
+                <div class="flex items-center gap-2">
+                  <img
+                    src="${escapeHtml(g.authorAvatar || DEFAULT_AVATAR_SVG)}"
+                    alt="${escapeHtml(g.authorName)}"
+                    onerror="handleAvatarError(this)"
+                    class="h-6 w-6 rounded object-cover"
+                  />
+                  <span class="text-ceniza-200">${escapeHtml(g.authorName)}</span>
+                </div>
+                <button type="button" onclick="openGalleryModal('${escapeHtml(g.id)}')" class="font-semibold text-oro-300 hover:text-brasa-400">
+                  Ampliar →
+                </button>
               </div>
-            </div>
-          </article>
-        `
-        )
+            </article>
+          `;
+        })
         .join('');
     }
 
     // =========================================================================
-    // 11. ARRANQUE INICIAL DE LA APLICACIÓN
+    // 11. CONEXIÓN EN TIEMPO REAL CON SUPABASE (TABLA public."Hoguera")
     // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
-      initRealtimeCommandEngine();
+    const SUPABASE_URL = window.SUPABASE_URL;
+    const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY;
+
+    const supabaseClient =
+      window.supabase && typeof window.supabase.createClient === 'function'
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+    function mapRowToBonfirePost(row) {
+      const existing = bonfirePosts.find((p) => String(p.id) === String(row.id));
+      return {
+        id: String(row.id),
+        game: row.game || 'Dark Souls I',
+        zone: row.zone || 'Santuario de Enlace',
+        spoilerLevel: row.spoiler_level || 'none',
+        title: row.title || 'Crónica sin título',
+        content: row.content || '',
+        authorName: row.author_name || 'No-Muerto',
+        authorAvatar: row.author_avatar || DEFAULT_AVATAR_SVG,
+        authorCovenant: row.author_covenant || '',
+        likes: typeof row.likes === 'number' ? row.likes : 0,
+        likedBy: Array.isArray(row.liked_by) ? row.liked_by : (existing?.likedBy || []),
+        createdAt: row.created_at
+          ? new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          : 'Ahora mismo',
+        comments: Array.isArray(row.comments) ? row.comments : []
+      };
+    }
+
+    function mapBonfirePostToRow(post) {
+      return {
+        game: post.game,
+        zone: post.zone,
+        spoiler_level: post.spoilerLevel,
+        title: post.title,
+        content: post.content,
+        author_name: post.authorName,
+        author_avatar: post.authorAvatar,
+        author_covenant: post.authorCovenant,
+        likes: post.likes || 0,
+        liked_by: post.likedBy || [],
+        comments: post.comments || []
+      };
+    }
+
+    async function hogueraInsert(post) {
+      if (!supabaseClient) return { data: null, error: new Error('Supabase no inicializado') };
+      const payload = mapBonfirePostToRow(post);
+      return await supabaseClient.from('Hoguera').insert([payload]).select();
+    }
+
+    async function hogueraUpdate(id, patch) {
+      if (!supabaseClient) return { data: null, error: new Error('Supabase no inicializado') };
+      return await supabaseClient.from('Hoguera').update(patch).eq('id', id).select();
+    }
+
+    async function hogueraDelete(id) {
+      if (!supabaseClient) return { data: null, error: new Error('Supabase no inicializado') };
+      return await supabaseClient.from('Hoguera').delete().eq('id', id);
+    }
+
+    async function loadInitialHogueraFromSupabase() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient
+        .from('Hoguera')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(50);
+
+      if (error) {
+        console.warn('No se pudo cargar Hoguera desde Supabase:', error.message);
+        return;
+      }
+
+      if (Array.isArray(data) && data.length > 0) {
+        const remotePosts = data.map(mapRowToBonfirePost);
+        const remoteIds = new Set(remotePosts.map((p) => String(p.id)));
+        const localOnly = bonfirePosts.filter((p) => !remoteIds.has(String(p.id)));
+        bonfirePosts = [...remotePosts, ...localOnly];
+        safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
+        renderBonfirePosts();
+        refreshHeaderAndProfilePreview();
+      }
+    }
+
+    function subscribeHogueraRealtime() {
+      if (!supabaseClient) return;
+
+      supabaseClient
+        .channel('hoguera-realtime-channel')
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'Hoguera' },
+          (payload) => {
+            if (!payload?.new) return;
+            const incoming = mapRowToBonfirePost(payload.new);
+            const exists = bonfirePosts.some((p) => String(p.id) === String(incoming.id));
+            if (!exists) {
+              bonfirePosts = [incoming, ...bonfirePosts];
+              safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
+              renderBonfirePosts();
+              refreshHeaderAndProfilePreview();
+            }
+          }
+        )
+        .on(
+          'postgres_changes',
+          { event: 'UPDATE', schema: 'public', table: 'Hoguera' },
+          (payload) => {
+            if (!payload?.new) return;
+            const updated = mapRowToBonfirePost(payload.new);
+            bonfirePosts = bonfirePosts.map((p) => (String(p.id) === String(updated.id) ? updated : p));
+            safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
+            renderBonfirePosts();
+          }
+        )
+        .on(
+          'postgres_changes',
+          { event: 'DELETE', schema: 'public', table: 'Hoguera' },
+          (payload) => {
+            const deletedId = payload?.old?.id;
+            if (!deletedId) return;
+            bonfirePosts = bonfirePosts.filter((p) => String(p.id) !== String(deletedId));
+            safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
+            renderBonfirePosts();
+            refreshHeaderAndProfilePreview();
+          }
+        )
+        .subscribe();
+    }
+
+    // =========================================================================
+    // 12. ARRANQUE DE LA APLICACIÓN
+    // =========================================================================
+    function initApp() {
       refreshHeaderAndProfilePreview();
       switchTab('hoguera');
       renderFloorMessages();
       renderBonfirePosts();
       renderAnnouncementsList();
-      syncCovenantUI();
       renderLoreList();
       renderBuildsList();
       renderCoopList();
       renderGalleryGrid();
+      syncCovenantUI();
+      initRealtimeCommandEngine();
       openOnboardingModalIfNeeded();
-    });
+      loadInitialHogueraFromSupabase();
+      subscribeHogueraRealtime();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
