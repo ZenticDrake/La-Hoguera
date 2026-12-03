@@ -239,6 +239,92 @@
 <body class="antialiased selection:bg-brasa-500/30 selection:text-brasa-400">
 
   <!-- ======================================================================= -->
+  <!-- MODAL DE POLÍTICAS DE PRIVACIDAD Y SOPORTE (OBLIGATORIO AL ENTRAR / INFO)-->
+  <!-- ======================================================================= -->
+  <div id="privacyPolicyModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 p-4 backdrop-blur-md" onclick="closePrivacyModalOnBackdrop(event)" aria-modal="true" role="dialog">
+    <div class="forged-card max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6 sm:p-7" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3 border-b border-oro-400/20 pb-3.5">
+        <div>
+          <span id="privacyModalBadge" class="inline-flex items-center gap-1.5 rounded-full border border-brasa-400/40 bg-brasa-500/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brasa-400">
+            Políticas de Privacidad · Lectura Obligatoria
+          </span>
+          <h2 class="font-cinzel mt-2 text-xl font-bold text-oro-300 sm:text-2xl">
+            Políticas de Privacidad y Normas del Santuario
+          </h2>
+        </div>
+        <button
+          id="privacyCloseBtn"
+          type="button"
+          onclick="closePrivacyPolicyModal()"
+          class="hidden rounded-lg px-2.5 py-1 text-sm text-ceniza-400 hover:bg-ceniza-800 hover:text-ceniza-100"
+          aria-label="Cerrar"
+        >✕</button>
+      </div>
+
+      <div class="mt-4 space-y-3.5 text-xs leading-relaxed text-ceniza-200 sm:text-sm">
+        <div class="rounded-xl border border-oro-400/20 bg-ceniza-950/80 p-3.5">
+          <h3 class="font-cinzel text-sm font-bold text-oro-300">1. Datos Recopilados y Almacenamiento</h3>
+          <p class="mt-1 text-ceniza-300">
+            El Santuario de Ceniza almacena únicamente el nombre de no-muerto permanente que elijas, tu pacto seleccionado, avatar, biografía, saldo de Almas, amistades y las publicaciones o mensajes que decidas compartir en la comunidad mediante almacenamiento local y sincronización en tiempo real.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-oro-400/20 bg-ceniza-950/80 p-3.5">
+          <h3 class="font-cinzel text-sm font-bold text-oro-300">2. Uso de la Información y Convivencia</h3>
+          <p class="mt-1 text-ceniza-300">
+            Tus datos se emplean exclusivamente para identificar tus aportes dentro de La Hoguera, los chats privados de cada pacto y el sistema de Almas. No vendemos ni cedemos información personal a terceros. Se prohíbe el acoso, la suplantación y el envío de contenido ofensivo.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-oro-400/20 bg-ceniza-950/80 p-3.5">
+          <h3 class="font-cinzel text-sm font-bold text-oro-300">3. Moderación y Seguridad</h3>
+          <p class="mt-1 text-ceniza-300">
+            El equipo de administración y moderación puede aplicar silenciamientos temporales o marcar nombres de usuario que incumplan las normas para preservar un entorno respetuoso y libre de spoilers no deseados.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-brasa-400/35 bg-brasa-500/10 p-3.5">
+          <h3 class="font-cinzel text-sm font-bold text-brasa-400">4. Contacto de Soporte</h3>
+          <p class="mt-1 text-ceniza-200">
+            Si tienes dudas sobre tus datos, reportes o asistencia técnica, puedes escribir directamente al correo oficial de soporte:
+            <a href="mailto:ZenticDrake@gmail.com" class="font-bold text-oro-300 underline hover:text-brasa-400">ZenticDrake@gmail.com</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Botones obligatorios cuando aún no se han aceptado las políticas -->
+      <div id="privacyConsentActions" class="mt-6 flex flex-col-reverse gap-3 border-t border-oro-400/20 pt-4 sm:flex-row sm:justify-end">
+        <button
+          type="button"
+          onclick="rejectPrivacyPolicies()"
+          class="rounded-xl border border-red-500/50 bg-red-500/15 px-5 py-2.5 text-xs font-bold text-red-300 transition hover:bg-red-500/25 sm:text-sm"
+        >
+          Rechazar y Salir
+        </button>
+        <button
+          type="button"
+          onclick="acceptPrivacyPolicies()"
+          class="rounded-xl border border-brasa-400/60 bg-gradient-to-r from-brasa-500/35 to-oro-400/25 px-6 py-2.5 text-xs font-bold text-ceniza-100 shadow-lg transition hover:border-brasa-400 hover:from-brasa-500/45 sm:text-sm"
+        >
+          Aceptar Políticas de Privacidad
+        </button>
+      </div>
+
+      <!-- Botón de cierre cuando ya fueron aceptadas y el usuario abre la ventana desde la barra -->
+      <div id="privacyAcceptedFooter" class="mt-5 hidden items-center justify-between gap-3 border-t border-oro-400/20 pt-4">
+        <span class="text-xs font-semibold text-emerald-300">✓ Políticas de Privacidad aceptadas</span>
+        <button
+          type="button"
+          onclick="closePrivacyPolicyModal()"
+          class="rounded-xl border border-oro-400/35 bg-oro-400/15 px-4 py-2 text-xs font-semibold text-oro-300 transition hover:bg-oro-400/25"
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
   <!-- MODAL INICIAL OBLIGATORIO: REGISTRO DE NOMBRE DE NO-MUERTO             -->
   <!-- ======================================================================= -->
   <div id="onboardingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-md" aria-modal="true" role="dialog">
@@ -733,6 +819,19 @@
           class="hidden rounded-xl border border-brasa-500/40 bg-brasa-500/15 px-3 py-2 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/25 md:inline-block"
         >
           Chat de Pacto
+        </button>
+
+        <!-- BOTÓN DE POLÍTICAS DE PRIVACIDAD Y SOPORTE (JUSTO AL LADO DE NOTIFICACIONES) -->
+        <button
+          type="button"
+          onclick="openPrivacyPolicyModal(false)"
+          aria-label="Políticas de Privacidad y Soporte"
+          title="Políticas de Privacidad y Soporte (ZenticDrake@gmail.com)"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-oro-400/30 bg-ceniza-900/95 text-oro-300 transition hover:border-brasa-400 hover:bg-ceniza-800 hover:text-brasa-400"
+        >
+          <svg class="sprite-icon h-4 w-4" aria-hidden="true">
+            <use href="#sec-pactos"></use>
+          </svg>
         </button>
 
         <!-- BOTÓN DE NOTIFICACIONES -->
@@ -1882,6 +1981,7 @@
     // 1. CONSTANTES, SPRITE HELPER, AVATAR POR DEFECTO Y PACTOS (DS1-DS3)
     // =========================================================================
     const STORAGE_KEYS = {
+      PRIVACY_ACCEPTED: 'santuario_ceniza_privacy_accepted_v1',
       PROFILE: 'santuario_ceniza_profile_v1',
       USED_USERNAMES: 'santuario_ceniza_used_usernames_v1',
       FLOOR: 'santuario_ceniza_floor_v1',
@@ -2459,7 +2559,7 @@
     }
 
     // =========================================================================
-    // 3. CARGA, PERSISTENCIA, UNICIDAD DE USUARIO, ALMAS, ROLES Y MUTE
+    // 3. CARGA, PERSISTENCIA, POLÍTICAS DE PRIVACIDAD, ALMAS, ROLES Y MUTE
     // =========================================================================
     function safeLoad(key, fallbackFactory) {
       try {
@@ -2480,6 +2580,93 @@
         console.warn('Error guardando en localStorage en', key, err);
         showToast('Aviso: el almacenamiento local está lleno o restringido.');
       }
+    }
+
+    // -------------------------------------------------------------------------
+    // GESTIÓN DE POLÍTICAS DE PRIVACIDAD (ACEPTAR / RECHAZAR AL ENTRAR)
+    // -------------------------------------------------------------------------
+    function hasAcceptedPrivacyPolicies() {
+      return safeLoad(STORAGE_KEYS.PRIVACY_ACCEPTED, () => false) === true;
+    }
+
+    function openPrivacyPolicyModal(forceMandatory = false) {
+      const modal = document.getElementById('privacyPolicyModal');
+      if (!modal) return;
+
+      const accepted = hasAcceptedPrivacyPolicies() && !forceMandatory;
+      const badgeEl = document.getElementById('privacyModalBadge');
+      const closeBtn = document.getElementById('privacyCloseBtn');
+      const consentActions = document.getElementById('privacyConsentActions');
+      const acceptedFooter = document.getElementById('privacyAcceptedFooter');
+
+      if (accepted) {
+        if (badgeEl) badgeEl.textContent = 'Políticas de Privacidad · Soporte Oficial';
+        if (closeBtn) closeBtn.classList.remove('hidden');
+        if (consentActions) {
+          consentActions.classList.add('hidden');
+          consentActions.classList.remove('flex');
+        }
+        if (acceptedFooter) {
+          acceptedFooter.classList.remove('hidden');
+          acceptedFooter.classList.add('flex');
+        }
+      } else {
+        if (badgeEl) badgeEl.textContent = 'Políticas de Privacidad · Lectura Obligatoria';
+        if (closeBtn) closeBtn.classList.add('hidden');
+        if (consentActions) {
+          consentActions.classList.remove('hidden');
+          consentActions.classList.add('flex');
+        }
+        if (acceptedFooter) {
+          acceptedFooter.classList.add('hidden');
+          acceptedFooter.classList.remove('flex');
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePrivacyPolicyModal() {
+      if (!hasAcceptedPrivacyPolicies()) return;
+      const modal = document.getElementById('privacyPolicyModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function closePrivacyModalOnBackdrop(event) {
+      if (!hasAcceptedPrivacyPolicies()) return;
+      if (event.target === event.currentTarget) {
+        closePrivacyPolicyModal();
+      }
+    }
+
+    function acceptPrivacyPolicies() {
+      safeSave(STORAGE_KEYS.PRIVACY_ACCEPTED, true);
+      const modal = document.getElementById('privacyPolicyModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      showToast('Políticas de Privacidad aceptadas. Bienvenido al Santuario de Ceniza.');
+      if (!enforceFlaggedUsernameCheck()) {
+        openOnboardingModalIfNeeded();
+      }
+    }
+
+    function rejectPrivacyPolicies() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.PRIVACY_ACCEPTED);
+      } catch (_) {}
+
+      try {
+        window.open('', '_self', '');
+        window.close();
+      } catch (_) {}
+
+      window.location.replace('about:blank');
     }
 
     function normalizeUsernameKey(name) {
@@ -2996,9 +3183,11 @@
       safeSave(STORAGE_KEYS.PROFILE, userProfile);
 
       refreshHeaderAndProfilePreview();
-      openOnboardingModalIfNeeded(
-        `Tu nombre "${flaggedName}" fue marcado por el Administrador. Debes elegir un nuevo nombre de inmediato para continuar.`
-      );
+      if (hasAcceptedPrivacyPolicies()) {
+        openOnboardingModalIfNeeded(
+          `Tu nombre "${flaggedName}" fue marcado por el Administrador. Debes elegir un nuevo nombre de inmediato para continuar.`
+        );
+      }
       pushNotification('Nombre Marcado', `Tu nombre "${flaggedName}" fue marcado por el Administrador.`);
       showToast(`Tu nombre "${flaggedName}" ha sido marcado. Elige uno nuevo ahora.`);
       return true;
@@ -3170,6 +3359,8 @@
     }
 
     function openOnboardingModalIfNeeded(customWarningText = '') {
+      if (!hasAcceptedPrivacyPolicies()) return;
+
       const modal = document.getElementById('onboardingModal');
       if (!modal) return;
 
@@ -4212,8 +4403,8 @@
         `;
       } else if (status === 'outgoing') {
         actionButtonsHtml = `
-          <span class="inline-flex items-center gap-1 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-semibold text-amber-300">
-            ⏳ Solicitud enviada
+          <span class="inline-flex items-center gap-1 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3.5 py-2 text-xs font-semibold text-amber-300">
+            Solicitud enviada
           </span>
           <button
             type="button"
@@ -4228,14 +4419,14 @@
           <button
             type="button"
             onclick="acceptFriendRequest(decodeDataAttr('${encodedName}'))"
-            class="rounded-xl border border-emerald-400/55 bg-emerald-500/20 px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/30"
+            class="rounded-xl border border-emerald-500/50 bg-emerald-500/20 px-4 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/30"
           >
-            ✓ Aceptar amistad
+            ✓ Aceptar solicitud
           </button>
           <button
             type="button"
             onclick="declineOrCancelFriendRequest(decodeDataAttr('${encodedName}'))"
-            class="rounded-xl border border-red-500/35 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/20"
+            class="rounded-xl border border-red-500/35 bg-red-500/10 px-3 py-2 text-xs text-red-300 hover:bg-red-500/20"
           >
             Rechazar
           </button>
@@ -4245,41 +4436,38 @@
           <button
             type="button"
             onclick="sendFriendRequest(decodeDataAttr('${encodedName}'))"
-            class="rounded-xl border border-brasa-400/55 bg-brasa-500/20 px-4 py-2 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/30"
+            class="rounded-xl border border-brasa-400/60 bg-brasa-500/20 px-4 py-2 text-xs font-bold text-brasa-400 transition hover:bg-brasa-500/30"
           >
-            + Añadir como amigo
+            + Enviar solicitud de amistad
           </button>
         `;
       }
 
-      const recentActivityHtml = [
-        ...userPosts.map((p) => ({ type: 'Crónica en Hoguera', title: p.title, meta: `${p.game} · ${p.zone}` })),
-        ...userFloors.map((f) => ({ type: 'Mensaje en el Suelo', title: f.text, meta: `${f.game} · ${f.zone}` })),
-        ...userBuilds.map((b) => ({ type: 'Build / Desafío', title: b.name, meta: `${b.game} · SL ${b.sl}` })),
-        ...userGallery.map((g) => ({ type: g.category, title: g.title, meta: g.game }))
+      const recentActivity = [
+        ...userPosts.map((p) => ({ kind: 'Crónica en Hoguera', title: p.title, meta: `${p.game} · ${p.zone}` })),
+        ...userFloors.map((f) => ({ kind: 'Mensaje en el Suelo', title: f.tag, meta: `${f.game} · ${f.zone} — "${f.text}"` })),
+        ...userBuilds.map((b) => ({ kind: 'Build / Desafío', title: b.name, meta: `${b.game} · SL ${b.sl}` })),
+        ...userGallery.map((g) => ({ kind: 'Galería', title: g.title, meta: `${g.category} · ${g.game}` }))
       ].slice(0, 6);
 
       bodyEl.innerHTML = `
-        <div class="flex flex-col items-center rounded-2xl border border-oro-400/20 bg-ceniza-950/80 p-5 text-center sm:flex-row sm:items-start sm:text-left">
+        <div class="flex flex-col items-center gap-4 rounded-2xl border border-oro-400/20 bg-ceniza-950/85 p-5 text-center sm:flex-row sm:text-left">
           <img
             src="${escapeHtml(data.avatar)}"
             alt="${escapeHtml(data.name)}"
             onerror="handleAvatarError(this)"
-            class="h-20 w-20 shrink-0 rounded-2xl border-2 border-oro-400/50 object-cover shadow-lg"
+            class="h-20 w-20 shrink-0 rounded-2xl border-2 border-oro-400/45 object-cover shadow-lg"
           />
-          <div class="mt-3 flex-1 sm:ml-4 sm:mt-0">
+          <div class="min-w-0 flex-1 space-y-1.5">
             <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <h3 class="font-cinzel text-xl font-bold text-ceniza-100">${escapeHtml(data.name)}</h3>
-              ${isMod ? `<span class="rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">MOD</span>` : ''}
+              ${isMod ? '<span class="rounded-full border border-emerald-400/45 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">MOD</span>' : ''}
             </div>
-            <div class="mt-1 inline-flex items-center gap-1.5 rounded-full border border-brasa-400/35 bg-brasa-500/15 px-3 py-0.5 text-xs font-semibold text-brasa-400">
+            <div class="inline-flex items-center gap-1.5 rounded-full border border-brasa-400/35 bg-brasa-500/15 px-3 py-0.5 text-xs font-semibold text-brasa-400">
               ${spriteIcon(cov.spriteId, 'h-3.5 w-3.5', cov.color)}
               <span>${escapeHtml(cov.name)}</span>
             </div>
-            <p class="mt-2.5 text-xs leading-relaxed text-ceniza-300">${escapeHtml(data.bio)}</p>
-            <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-              ${actionButtonsHtml}
-            </div>
+            <p class="text-xs leading-relaxed text-ceniza-300">${escapeHtml(data.bio)}</p>
           </div>
         </div>
 
@@ -4288,34 +4476,41 @@
             <div class="font-cinzel text-lg font-bold text-sky-300">${soulsCount}</div>
             <div class="text-[11px] text-sky-200/80">Almas</div>
           </div>
-          <div class="rounded-xl border border-oro-400/15 bg-ceniza-950/70 p-3">
+          <div class="rounded-xl border border-oro-400/20 bg-ceniza-950/75 p-3">
             <div class="font-cinzel text-lg font-bold text-oro-300">${totalAportes}</div>
-            <div class="text-[11px] text-ceniza-400">Aportes Totales</div>
+            <div class="text-[11px] text-ceniza-400">Aportes</div>
           </div>
-          <div class="rounded-xl border border-oro-400/15 bg-ceniza-950/70 p-3">
-            <div class="font-cinzel text-lg font-bold text-brasa-400">${userGallery.length}</div>
-            <div class="text-[11px] text-ceniza-400">Galería / Fashion</div>
+          <div class="rounded-xl border border-oro-400/20 bg-ceniza-950/75 p-3">
+            <div class="font-cinzel text-lg font-bold text-brasa-400">${userFloors.length}</div>
+            <div class="text-[11px] text-ceniza-400">Notas Suelo</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-oro-400/15 bg-ceniza-900/70 p-3.5">
+          <span class="text-xs text-ceniza-400">Vínculo de invocación y camaradería:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            ${actionButtonsHtml}
           </div>
         </div>
 
         <div class="space-y-2">
-          <h4 class="font-cinzel text-sm font-bold uppercase tracking-wider text-oro-300">Actividad Reciente en el Santuario</h4>
+          <h4 class="font-cinzel text-xs font-bold uppercase tracking-wider text-oro-300">Actividad reciente de ${escapeHtml(data.name)}</h4>
           ${
-            recentActivityHtml.length
-              ? recentActivityHtml
-                  .map(
-                    (act) => `
-                <div class="rounded-xl border border-oro-400/15 bg-ceniza-950/70 px-3.5 py-2.5 text-xs">
-                  <div class="flex items-center justify-between gap-2 text-[11px] text-oro-400">
-                    <span class="font-semibold">${escapeHtml(act.type)}</span>
-                    <span class="text-ceniza-400">${escapeHtml(act.meta)}</span>
-                  </div>
-                  <div class="mt-1 font-medium text-ceniza-100">${escapeHtml(act.title)}</div>
-                </div>
-              `
-                  )
-                  .join('')
-              : `<div class="rounded-xl border border-oro-400/15 bg-ceniza-950/60 p-3.5 text-xs text-ceniza-400">Este viajero aún no ha dejado registros públicos visibles.</div>`
+            recentActivity.length
+              ? `<div class="space-y-2">
+                  ${recentActivity
+                    .map(
+                      (act) => `
+                        <div class="rounded-xl border border-oro-400/15 bg-ceniza-950/70 px-3.5 py-2.5 text-xs">
+                          <span class="font-semibold text-brasa-400">[${escapeHtml(act.kind)}]</span>
+                          <span class="font-semibold text-ceniza-100"> ${escapeHtml(act.title)}</span>
+                          <p class="mt-0.5 text-[11px] text-ceniza-400">${escapeHtml(act.meta)}</p>
+                        </div>
+                      `
+                    )
+                    .join('')}
+                </div>`
+              : '<p class="rounded-xl border border-oro-400/15 bg-ceniza-950/60 p-3 text-xs text-ceniza-400">Este viajero aún no ha dejado rastros públicos en el santuario.</p>'
           }
         </div>
       `;
@@ -4323,22 +4518,22 @@
 
     function searchAndOpenUserProfile(event) {
       event.preventDefault();
-      const input = document.getElementById('searchTravelerInput');
-      const query = (input?.value || '').trim();
+      const inputEl = document.getElementById('searchTravelerInput');
+      const query = (inputEl?.value || '').trim();
       if (!query) return;
 
-      const qKey = normalizeUsernameKey(query);
-      const exactMatch = usedUsernames.find((k) => k === qKey);
-      const partialMatch = usedUsernames.find((k) => k.includes(qKey));
-      const matchedKey = exactMatch || partialMatch;
+      const allKeys = Array.from(collectAllKnownUsernameKeys(usedUsernames));
+      const qNorm = normalizeUsernameKey(query);
+      const exactKey = allKeys.find((k) => k === qNorm);
+      const partialKey = allKeys.find((k) => k.includes(qNorm));
+      const matchedKey = exactKey || partialKey;
 
       if (!matchedKey) {
-        showToast(`No se encontró ningún viajero con el nombre "${query}".`);
+        openUserProfileModal(query);
         return;
       }
 
       const resolved = resolveUserProfileData(matchedKey);
-      if (input) input.value = '';
       openUserProfileModal(resolved ? resolved.name : query);
     }
 
@@ -4357,39 +4552,36 @@
       }
 
       const countEl = document.getElementById('friendsTotalCount');
-      if (countEl) countEl.textContent = `${myRec.friends.length} amigos`;
+      if (countEl) {
+        countEl.textContent = `${myRec.friends.length} amigo(s)`;
+      }
 
-      const reqBox = document.getElementById('incomingFriendRequestsBox');
-      const reqList = document.getElementById('incomingFriendRequestsList');
-      if (reqBox && reqList) {
+      const incomingBox = document.getElementById('incomingFriendRequestsBox');
+      const incomingList = document.getElementById('incomingFriendRequestsList');
+      if (incomingBox && incomingList) {
         if (myRec.incoming.length > 0) {
-          reqBox.classList.remove('hidden');
-          reqList.innerHTML = myRec.incoming
-            .map((senderKey) => {
-              const sender = resolveUserProfileData(senderKey);
-              const sName = sender?.name || senderKey;
-              const enc = encodeDataAttr(sName);
+          incomingBox.classList.remove('hidden');
+          incomingList.innerHTML = myRec.incoming
+            .map((reqKey) => {
+              const p = resolveUserProfileData(reqKey);
+              const enc = encodeDataAttr(p.name);
               return `
-                <div class="flex items-center justify-between gap-2 rounded-lg border border-oro-400/20 bg-ceniza-950/85 px-3 py-2 text-xs">
-                  <button type="button" onclick="openUserProfileModalByEncoded('${enc}')" class="flex items-center gap-2 text-left hover:text-oro-300">
-                    <img src="${escapeHtml(sender?.avatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(sName)}" onerror="handleAvatarError(this)" class="h-6 w-6 rounded object-cover" />
-                    <span class="font-semibold text-ceniza-100">${escapeHtml(sName)}</span>
+                <div class="flex items-center justify-between gap-2 rounded-lg border border-oro-400/20 bg-ceniza-950/90 px-3 py-2 text-xs">
+                  <button type="button" onclick="openUserProfileModalByEncoded('${enc}')" class="flex items-center gap-2 text-left hover:underline">
+                    <img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}" onerror="handleAvatarError(this)" class="h-6 w-6 rounded-full border border-oro-400/35 object-cover" />
+                    <span class="font-semibold text-ceniza-100">${escapeHtml(p.name)}</span>
                   </button>
                   <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="acceptFriendRequest(decodeDataAttr('${enc}'))" class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/30">
-                      Aceptar
-                    </button>
-                    <button type="button" onclick="declineOrCancelFriendRequest(decodeDataAttr('${enc}'))" class="rounded-md border border-red-500/35 bg-red-500/10 px-2 py-1 text-[11px] text-red-300 hover:bg-red-500/20">
-                      Rechazar
-                    </button>
+                    <button type="button" onclick="acceptFriendRequest(decodeDataAttr('${enc}'))" class="rounded-md bg-emerald-500/25 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/35">Aceptar</button>
+                    <button type="button" onclick="declineOrCancelFriendRequest(decodeDataAttr('${enc}'))" class="rounded-md bg-red-500/15 px-2 py-1 text-[11px] text-red-300 hover:bg-red-500/25">✕</button>
                   </div>
                 </div>
               `;
             })
             .join('');
         } else {
-          reqBox.classList.add('hidden');
-          reqList.innerHTML = '';
+          incomingBox.classList.add('hidden');
+          incomingList.innerHTML = '';
         }
       }
 
@@ -4397,32 +4589,31 @@
       if (friendsContainer) {
         if (!myRec.friends.length) {
           friendsContainer.innerHTML = `
-            <div class="rounded-xl border border-oro-400/15 bg-ceniza-950/60 p-3 text-xs text-ceniza-400">
-              Aún no tienes compañeros añadidos. Haz clic en el nombre de cualquier viajero en publicaciones, mensajes o chats para visitar su perfil y añadirlo.
-            </div>
+            <p class="rounded-xl border border-oro-400/15 bg-ceniza-950/60 p-3 text-xs text-ceniza-400">
+              Aún no tienes amigos agregados. Haz clic en el nombre de cualquier viajero en La Hoguera o en los Pactos para visitar su perfil y enviar solicitud.
+            </p>
           `;
         } else {
           friendsContainer.innerHTML = myRec.friends
             .map((fKey) => {
-              const friend = resolveUserProfileData(fKey);
-              const fName = friend?.name || fKey;
-              const cov = getCovenantById(friend?.covenantId || '');
-              const enc = encodeDataAttr(fName);
+              const p = resolveUserProfileData(fKey);
+              const cov = getCovenantById(p.covenantId);
+              const enc = encodeDataAttr(p.name);
               return `
-                <div class="flex items-center justify-between gap-2 rounded-xl border border-oro-400/20 bg-ceniza-950/80 px-3 py-2.5 text-xs transition hover:border-oro-400/45">
-                  <button type="button" onclick="openUserProfileModalByEncoded('${enc}')" class="flex min-w-0 flex-1 items-center gap-2.5 text-left">
-                    <img src="${escapeHtml(friend?.avatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(fName)}" onerror="handleAvatarError(this)" class="h-8 w-8 shrink-0 rounded-lg border border-oro-400/35 object-cover" />
+                <div class="flex items-center justify-between gap-2 rounded-xl border border-oro-400/20 bg-ceniza-950/80 px-3 py-2 text-xs">
+                  <button type="button" onclick="openUserProfileModalByEncoded('${enc}')" class="flex min-w-0 flex-1 items-center gap-2.5 text-left group">
+                    <img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}" onerror="handleAvatarError(this)" class="h-8 w-8 shrink-0 rounded-lg border border-oro-400/35 object-cover" />
                     <div class="min-w-0">
-                      <div class="truncate font-bold text-ceniza-100 hover:text-oro-300">${escapeHtml(fName)}</div>
-                      <div class="truncate text-[11px] text-oro-400">${escapeHtml(cov.name)}</div>
+                      <div class="truncate font-semibold text-ceniza-100 group-hover:text-oro-300">${escapeHtml(p.name)}</div>
+                      <div class="truncate text-[11px] text-ceniza-400">${escapeHtml(cov.name.split('(')[0].trim())} · ${getUserSouls(p.name)} Almas</div>
                     </div>
                   </button>
                   <button
                     type="button"
                     onclick="openUserProfileModalByEncoded('${enc}')"
-                    class="shrink-0 rounded-lg border border-oro-400/25 bg-ceniza-900 px-2.5 py-1 text-[11px] font-semibold text-oro-300 hover:bg-ceniza-800"
+                    class="shrink-0 rounded-lg border border-oro-400/30 bg-ceniza-900 px-2.5 py-1 text-[11px] font-semibold text-oro-300 hover:bg-ceniza-800"
                   >
-                    Ver perfil
+                    Visitar
                   </button>
                 </div>
               `;
@@ -4433,36 +4624,48 @@
 
       const quickList = document.getElementById('knownTravelersQuickList');
       if (quickList) {
-        const otherKeys = usedUsernames.filter((k) => k && k !== myKey).slice(0, 12);
-        if (!otherKeys.length) {
-          quickList.innerHTML = `<span class="text-xs text-ceniza-400">No hay otros viajeros registrados aún.</span>`;
-        } else {
-          quickList.innerHTML = otherKeys
-            .map((k) => {
-              const info = resolveUserProfileData(k);
-              const displayName = info?.name || k;
-              const enc = encodeDataAttr(displayName);
-              return `
-                <button
-                  type="button"
-                  onclick="openUserProfileModalByEncoded('${enc}')"
-                  class="rounded-lg border border-oro-400/20 bg-ceniza-950/90 px-2.5 py-1 text-[11px] font-medium text-ceniza-200 transition hover:border-brasa-400/50 hover:text-brasa-400"
-                >
-                  ${escapeHtml(displayName)}
-                </button>
-              `;
-            })
-            .join('');
-        }
+        const allKeys = Array.from(collectAllKnownUsernameKeys(usedUsernames)).filter((k) => k && k !== myKey);
+        quickList.innerHTML = allKeys
+          .slice(0, 14)
+          .map((k) => {
+            const p = resolveUserProfileData(k);
+            const enc = encodeDataAttr(p.name);
+            return `
+              <button
+                type="button"
+                onclick="openUserProfileModalByEncoded('${enc}')"
+                class="inline-flex items-center gap-1.5 rounded-full border border-oro-400/25 bg-ceniza-950 px-2.5 py-1 text-[11px] text-ceniza-200 transition hover:border-brasa-400 hover:text-brasa-400"
+              >
+                <span>${escapeHtml(p.name)}</span>
+              </button>
+            `;
+          })
+          .join('');
       }
     }
 
+    function renderAuthorTriggerHtml(authorName, avatarUrl, extraClass = '') {
+      const safeName = String(authorName || 'No-Muerto');
+      const safeAvatar = avatarUrl || DEFAULT_AVATAR_SVG;
+      const enc = encodeDataAttr(safeName);
+      return `
+        <button
+          type="button"
+          onclick="openUserProfileModalByEncoded('${enc}')"
+          title="Visitar perfil de ${escapeHtml(safeName)}"
+          class="inline-flex items-center gap-2 text-left transition hover:text-oro-300 ${extraClass}"
+        >
+          <img src="${escapeHtml(safeAvatar)}" alt="${escapeHtml(safeName)}" onerror="handleAvatarError(this)" class="h-6 w-6 rounded-full border border-oro-400/40 object-cover" />
+          <span class="font-semibold text-ceniza-100 underline decoration-oro-400/35 underline-offset-2 hover:text-oro-300">${escapeHtml(safeName)}</span>
+        </button>
+      `;
+    }
+
     // =========================================================================
-    // 4. NAVEGACIÓN ENTRE SECCIONES
+    // 4. NAVEGACIÓN ENTRE SECCIONES Y FORMULARIOS DESPLEGABLES
     // =========================================================================
     function switchTab(tabName) {
       currentTab = tabName;
-
       const sections = ['hoguera', 'anuncios', 'pactos', 'lore', 'builds', 'coop', 'galeria', 'perfil'];
       sections.forEach((sec) => {
         const el = document.getElementById(`section-${sec}`);
@@ -4472,216 +4675,175 @@
       });
 
       document.querySelectorAll('.nav-tab').forEach((btn) => {
-        const isActive = btn.getAttribute('data-nav') === tabName;
-        if (isActive) {
-          btn.className =
-            'nav-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-brasa-400/60 bg-gradient-to-b from-brasa-500/25 to-brasa-600/15 px-3.5 py-2 text-xs font-semibold tracking-wide text-brasa-400 shadow-sm transition sm:text-sm';
-        } else {
-          btn.className =
-            'nav-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold tracking-wide text-ceniza-300 transition hover:border-oro-400/25 hover:bg-ceniza-900/80 hover:text-oro-300 sm:text-sm';
-        }
+        const isActive = btn.dataset.nav === tabName;
+        btn.className = isActive
+          ? 'nav-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-brasa-400/50 bg-brasa-500/20 px-3.5 py-2 text-xs font-semibold tracking-wide text-brasa-400 shadow-sm sm:text-sm'
+          : 'nav-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold tracking-wide text-ceniza-400 transition hover:bg-ceniza-900 hover:text-ceniza-100 sm:text-sm';
       });
 
       if (tabName === 'pactos') {
-        syncCovenantUI();
+        renderCovenantsGrid();
+        renderCovenantChatRoom();
+      } else if (tabName === 'anuncios') {
+        renderAnnouncementsList();
       } else if (tabName === 'perfil') {
         refreshHeaderAndProfilePreview();
         renderFriendsSection();
-      } else if (tabName === 'anuncios') {
-        renderAnnouncementsList();
-      } else if (tabName === 'galeria') {
-        renderGalleryGrid();
       }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleFormBox(boxId) {
-      if (guardIfMuted()) return;
-      const el = document.getElementById(boxId);
-      if (el) el.classList.toggle('hidden');
+      const box = document.getElementById(boxId);
+      if (box) box.classList.toggle('hidden');
     }
 
     // =========================================================================
-    // 5. PERFIL DE USUARIO (NOMBRE PERMANENTE + ALMAS + ROLES)
+    // 5. PERFIL DE USUARIO (NOMBRE BLOQUEADO TRAS REGISTRO + ALMAS + ROLES)
     // =========================================================================
-    function populateCovenantSelects() {
-      const profileSelect = document.getElementById('profileCovenantSelect');
-      const onboardingSelect = document.getElementById('onboardingCovenantSelect');
-      const optionsHtml = COVENANTS.map(
+    function populateCovenantSelect() {
+      const select = document.getElementById('profileCovenantSelect');
+      if (!select) return;
+      select.innerHTML = COVENANTS.map(
         (c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.game)} — ${escapeHtml(c.name)}</option>`
       ).join('');
-
-      if (profileSelect) {
-        profileSelect.innerHTML = optionsHtml;
-        profileSelect.value = userProfile.covenantId;
-      }
-      if (onboardingSelect) {
-        onboardingSelect.innerHTML = optionsHtml;
-        onboardingSelect.value = userProfile.covenantId;
-      }
+      select.value = userProfile.covenantId;
     }
 
     function refreshHeaderAndProfilePreview() {
       const cov = getCovenantById(userProfile.covenantId);
-      const displayName = userProfile.name || 'No-Muerto';
       const avatarSrc = userProfile.avatar || DEFAULT_AVATAR_SVG;
-      const mySouls = getUserSouls(userProfile.name);
-      const isMod = isUserModerator(userProfile.name);
+      const displayName = userProfile.name || 'No-Muerto';
+      const mySouls = getUserSouls(displayName);
+      const isMod = isUserModerator(displayName);
 
-      const hName = document.getElementById('headerUserName');
-      const hCov = document.getElementById('headerUserCovenant');
-      const hAvatar = document.getElementById('headerUserAvatar');
-      const hSouls = document.getElementById('headerUserSouls');
-      const hRoleTag = document.getElementById('headerRoleTag');
+      const headerSouls = document.getElementById('headerUserSouls');
+      if (headerSouls) headerSouls.textContent = String(mySouls);
 
-      if (hName) hName.textContent = displayName;
-      if (hCov) {
-        hCov.innerHTML = `${spriteIcon(cov.spriteId, 'h-3.5 w-3.5', cov.color)}<span>${escapeHtml(cov.name.split('(')[0].trim())}</span>`;
+      const headerAvatar = document.getElementById('headerUserAvatar');
+      if (headerAvatar) {
+        headerAvatar.dataset.fallbackApplied = '0';
+        headerAvatar.src = avatarSrc;
       }
-      if (hAvatar) {
-        hAvatar.dataset.fallbackApplied = '0';
-        hAvatar.src = avatarSrc;
-      }
-      if (hSouls) hSouls.textContent = String(mySouls);
+      const headerName = document.getElementById('headerUserName');
+      if (headerName) headerName.textContent = displayName;
 
-      if (hRoleTag) {
+      const headerRoleTag = document.getElementById('headerRoleTag');
+      if (headerRoleTag) {
         if (isAdminActive) {
-          hRoleTag.textContent = 'ADMIN';
-          hRoleTag.className = 'rounded bg-brasa-500/25 border border-brasa-400/50 px-1.5 py-0.2 text-[10px] font-bold text-brasa-400';
-          hRoleTag.classList.remove('hidden');
+          headerRoleTag.textContent = 'ADMIN';
+          headerRoleTag.className = 'rounded border border-brasa-400/50 bg-brasa-500/20 px-1.5 py-0.2 text-[10px] font-bold text-brasa-400';
         } else if (isMod) {
-          hRoleTag.textContent = 'MOD';
-          hRoleTag.className = 'rounded bg-emerald-500/20 border border-emerald-400/50 px-1.5 py-0.2 text-[10px] font-bold text-emerald-300';
-          hRoleTag.classList.remove('hidden');
+          headerRoleTag.textContent = 'MOD';
+          headerRoleTag.className = 'rounded border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.2 text-[10px] font-bold text-emerald-300';
         } else {
-          hRoleTag.classList.add('hidden');
+          headerRoleTag.className = 'hidden';
         }
       }
 
-      const adminAnnBox = document.getElementById('adminAnnouncementControls');
-      if (adminAnnBox) {
-        adminAnnBox.classList.toggle('hidden', !isAdminActive);
+      const headerCov = document.getElementById('headerUserCovenant');
+      if (headerCov) {
+        headerCov.innerHTML = `${spriteIcon(cov.spriteId, 'h-3.5 w-3.5', cov.color)} <span class="truncate max-w-[175px]">${escapeHtml(cov.name.split('(')[0].trim())}</span>`;
       }
 
-      const pNameInput = document.getElementById('profileNameInput');
-      const pCovSelect = document.getElementById('profileCovenantSelect');
-      const pUrlInput = document.getElementById('profileAvatarUrl');
-      const pBioInput = document.getElementById('profileBioInput');
+      const previewAvatar = document.getElementById('previewAvatar');
+      if (previewAvatar) {
+        previewAvatar.dataset.fallbackApplied = '0';
+        previewAvatar.src = avatarSrc;
+      }
+      const previewName = document.getElementById('previewName');
+      if (previewName) previewName.textContent = displayName;
 
-      if (pNameInput) pNameInput.value = userProfile.name || '';
-      if (pCovSelect) pCovSelect.value = userProfile.covenantId;
-      if (pUrlInput) {
-        pUrlInput.value = userProfile.avatar && !userProfile.avatar.startsWith('data:') ? userProfile.avatar : '';
-      }
-      if (pBioInput) pBioInput.value = userProfile.bio || '';
-
-      const prevAvatar = document.getElementById('previewAvatar');
-      const prevName = document.getElementById('previewName');
-      const prevCov = document.getElementById('previewCovenant');
-      const prevBio = document.getElementById('previewBio');
-      const prevRole = document.getElementById('previewRoleBadge');
-
-      if (prevAvatar) {
-        prevAvatar.dataset.fallbackApplied = '0';
-        prevAvatar.src = avatarSrc;
-      }
-      if (prevName) prevName.textContent = displayName;
-      if (prevCov) {
-        prevCov.innerHTML = `${spriteIcon(cov.spriteId, 'h-3.5 w-3.5', cov.color)}<span>${escapeHtml(cov.name)}</span>`;
-      }
-      if (prevBio) {
-        prevBio.textContent = userProfile.bio || 'Sin descripción aún.';
-      }
-      if (prevRole) {
+      const previewRoleBadge = document.getElementById('previewRoleBadge');
+      if (previewRoleBadge) {
         if (isAdminActive) {
-          prevRole.textContent = 'Administrador';
-          prevRole.className = 'rounded-full border border-brasa-400/50 bg-brasa-500/20 px-2.5 py-0.5 text-[11px] font-bold text-brasa-400';
-          prevRole.classList.remove('hidden');
+          previewRoleBadge.textContent = 'Administrador';
+          previewRoleBadge.className = 'rounded-full border border-brasa-400/50 bg-brasa-500/20 px-2.5 py-0.5 text-[11px] font-bold text-brasa-400';
         } else if (isMod) {
-          prevRole.textContent = 'Moderador';
-          prevRole.className = 'rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300';
-          prevRole.classList.remove('hidden');
+          previewRoleBadge.textContent = 'Moderador';
+          previewRoleBadge.className = 'rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300';
         } else {
-          prevRole.classList.add('hidden');
+          previewRoleBadge.className = 'hidden';
         }
       }
 
-      const myKey = normalizeUsernameKey(userProfile.name);
-      const myPostsCount = bonfirePosts.filter((p) => normalizeUsernameKey(p.authorName) === myKey).length;
-      const myFloorCount = floorMessages.filter((f) => normalizeUsernameKey(f.authorName) === myKey).length;
-      const myBuildsCount = buildsList.filter((b) => normalizeUsernameKey(b.authorName) === myKey).length;
-      const myGalleryCount = galleryList.filter((g) => normalizeUsernameKey(g.authorName) === myKey).length;
-      let myChatCount = 0;
-      Object.values(covenantChats).forEach((arr) => {
-        myChatCount += (arr || []).filter((m) => !m.isSystemHerald && normalizeUsernameKey(m.authorName) === myKey).length;
-      });
+      const previewCov = document.getElementById('previewCovenant');
+      if (previewCov) {
+        previewCov.innerHTML = `${spriteIcon(cov.spriteId, 'h-3.5 w-3.5', cov.color)} <span>${escapeHtml(cov.name)}</span>`;
+      }
+      const previewBio = document.getElementById('previewBio');
+      if (previewBio) previewBio.textContent = userProfile.bio || 'Sin descripción aún.';
 
-      const sSouls = document.getElementById('statSoulsCount');
-      const sPosts = document.getElementById('statPostsCount');
-      const sFloor = document.getElementById('statFloorCount');
-      const sChat = document.getElementById('statChatCount');
+      const nameInput = document.getElementById('profileNameInput');
+      const covSelect = document.getElementById('profileCovenantSelect');
+      const urlInput = document.getElementById('profileAvatarUrl');
+      const bioInput = document.getElementById('profileBioInput');
 
-      if (sSouls) sSouls.textContent = String(mySouls);
-      if (sPosts) sPosts.textContent = String(myPostsCount + myBuildsCount + myGalleryCount);
-      if (sFloor) sFloor.textContent = String(myFloorCount);
-      if (sChat) sChat.textContent = String(myChatCount);
+      if (nameInput) nameInput.value = displayName;
+      if (covSelect) covSelect.value = userProfile.covenantId;
+      if (urlInput) {
+        urlInput.value = userProfile.avatar && !userProfile.avatar.startsWith('data:') ? userProfile.avatar : '';
+      }
+      if (bioInput) bioInput.value = userProfile.bio || '';
+
+      const myPosts =
+        bonfirePosts.filter((p) => p.authorName === displayName).length +
+        loreEntries.filter((l) => l.authorName === displayName).length +
+        buildsList.filter((b) => b.authorName === displayName).length +
+        coopList.filter((c) => c.authorName === displayName).length +
+        galleryList.filter((g) => g.authorName === displayName).length;
+      const myFloor = floorMessages.filter((f) => f.authorName === displayName).length;
+      const myChat = Object.values(covenantChats)
+        .flat()
+        .filter((m) => !m.isSystemHerald && m.authorName === displayName).length;
+
+      const statSouls = document.getElementById('statSoulsCount');
+      const statPosts = document.getElementById('statPostsCount');
+      const statFloor = document.getElementById('statFloorCount');
+      const statChat = document.getElementById('statChatCount');
+      if (statSouls) statSouls.textContent = String(mySouls);
+      if (statPosts) statPosts.textContent = String(myPosts);
+      if (statFloor) statFloor.textContent = String(myFloor);
+      if (statChat) statChat.textContent = String(myChat);
+
+      const adminAnnCtrl = document.getElementById('adminAnnouncementControls');
+      if (adminAnnCtrl) {
+        adminAnnCtrl.classList.toggle('hidden', !isAdminActive);
+      }
 
       updateMuteUI();
-      renderFriendsSection();
-    }
-
-    function handleAvatarUrlChange(url) {
-      const trimmed = (url || '').trim();
-      const prevAvatar = document.getElementById('previewAvatar');
-      if (!trimmed) {
-        if (prevAvatar) {
-          prevAvatar.dataset.fallbackApplied = '0';
-          prevAvatar.src = DEFAULT_AVATAR_SVG;
-        }
-        return;
-      }
-      if (prevAvatar) {
-        prevAvatar.dataset.fallbackApplied = '0';
-        prevAvatar.src = trimmed;
-      }
+      renderNotificationBadge();
     }
 
     function handleProfileFileUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      if (file.size > 1.5 * 1024 * 1024) {
-        showToast('Elige una imagen de menos de 1.5 MB o usa una URL.');
-        return;
-      }
       const reader = new FileReader();
-      reader.onload = () => {
-        const prevAvatar = document.getElementById('previewAvatar');
-        if (prevAvatar && typeof reader.result === 'string') {
-          prevAvatar.dataset.fallbackApplied = '0';
-          prevAvatar.src = reader.result;
-          prevAvatar.dataset.uploadedDataUrl = reader.result;
-        }
+      reader.onload = function (e) {
+        userProfile.avatar = e.target.result;
+        document.getElementById('profileAvatarUrl').value = '';
+        refreshHeaderAndProfilePreview();
       };
       reader.readAsDataURL(file);
     }
 
-    function clearProfileAvatar() {
-      const urlInput = document.getElementById('profileAvatarUrl');
-      const fileInput = document.getElementById('profileAvatarFile');
-      const prevAvatar = document.getElementById('previewAvatar');
-      if (urlInput) urlInput.value = '';
-      if (fileInput) fileInput.value = '';
-      if (prevAvatar) {
-        delete prevAvatar.dataset.uploadedDataUrl;
-        prevAvatar.dataset.fallbackApplied = '0';
-        prevAvatar.src = DEFAULT_AVATAR_SVG;
+    function handleAvatarUrlChange(url) {
+      const trimmed = url.trim();
+      if (trimmed) {
+        userProfile.avatar = trimmed;
+      } else {
+        userProfile.avatar = DEFAULT_AVATAR_SVG;
       }
-      userProfile.avatar = DEFAULT_AVATAR_SVG;
-      safeSave(STORAGE_KEYS.PROFILE, userProfile);
-      syncCurrentUserPublicProfile();
       refreshHeaderAndProfilePreview();
-      showToast('Se restauró el avatar por defecto.');
+    }
+
+    function clearProfileAvatar() {
+      userProfile.avatar = DEFAULT_AVATAR_SVG;
+      const fileInput = document.getElementById('profileAvatarFile');
+      const urlInput = document.getElementById('profileAvatarUrl');
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      refreshHeaderAndProfilePreview();
+      showToast('Avatar restaurado al emblema por defecto.');
     }
 
     function saveUserProfile(event) {
@@ -4689,55 +4851,33 @@
       if (enforceFlaggedUsernameCheck()) return;
 
       const covSelect = document.getElementById('profileCovenantSelect');
-      const urlInput = document.getElementById('profileAvatarUrl');
       const bioInput = document.getElementById('profileBioInput');
-      const prevAvatar = document.getElementById('previewAvatar');
 
-      const covenantId = covSelect ? covSelect.value : userProfile.covenantId;
-      const bio = bioInput ? bioInput.value.trim() : '';
-      const typedUrl = urlInput ? urlInput.value.trim() : '';
+      userProfile.covenantId = covSelect.value;
+      userProfile.bio = bioInput.value.trim();
 
-      let avatar = DEFAULT_AVATAR_SVG;
-      if (prevAvatar && prevAvatar.dataset.uploadedDataUrl) {
-        avatar = prevAvatar.dataset.uploadedDataUrl;
-      } else if (typedUrl) {
-        avatar = typedUrl;
-      } else if (userProfile.avatar && userProfile.avatar.startsWith('data:image/')) {
-        avatar = userProfile.avatar;
+      if (!userProfile.avatar) {
+        userProfile.avatar = DEFAULT_AVATAR_SVG;
       }
-
-      userProfile = {
-        ...userProfile,
-        covenantId,
-        avatar,
-        bio
-      };
 
       safeSave(STORAGE_KEYS.PROFILE, userProfile);
       syncCurrentUserPublicProfile();
+      selectedChatCovenantId = userProfile.covenantId;
       refreshHeaderAndProfilePreview();
       syncCovenantUI();
-      pushNotification('Perfil Actualizado', 'Guardaste tus cambios de pacto, avatar y biografía.');
-      showToast('Perfil guardado. Tu nombre de usuario permanece intacto.');
+      renderFriendsSection();
+      showToast('Perfil de no-muerto guardado.');
     }
 
     // =========================================================================
-    // 6. LA HOGUERA: DESCANSO, MENSAJES EN EL SUELO Y CRÓNICAS
+    // 6. LA HOGUERA: DESCANSO, MENSAJES EN EL SUELO Y CRÓNICAS CON NIEBLA
     // =========================================================================
     function restAtBonfire() {
       const statusEl = document.getElementById('bonfireRestStatus');
-      const card = document.querySelector('.hearth-glow-active');
-      if (card) {
-        card.style.transform = 'scale(1.006)';
-        setTimeout(() => {
-          card.style.transform = '';
-        }, 260);
-      }
       if (statusEl) {
-        statusEl.textContent = 'Estus restaurados · Respira hondo, viajero';
+        statusEl.textContent = 'Has descansado junto a la hoguera · Frascos de Estus y calma restaurados';
       }
-      pushNotification('Descanso en la Hoguera', 'Te detuviste junto a la llama y restauraste el ánimo.');
-      showToast('Has descansado junto a la hoguera. La llama arde en calma.');
+      showToast('Has descansado en la hoguera. Tómate el tiempo que necesites.');
     }
 
     function addFloorMessage(event) {
@@ -4745,207 +4885,130 @@
       if (enforceFlaggedUsernameCheck()) return;
       if (guardIfMuted()) return;
 
-      const tag = document.getElementById('floorTemplate').value;
+      const template = document.getElementById('floorTemplate').value;
       const game = document.getElementById('floorGame').value;
       const zone = document.getElementById('floorZone').value.trim();
       const text = document.getElementById('floorText').value.trim();
       const spoiler = document.getElementById('floorSpoiler').checked;
       if (!zone || !text) return;
 
+      const cov = getCovenantById(userProfile.covenantId);
       const newMsg = {
         id: 'fm-' + Date.now(),
-        tag,
+        tag: template,
         game,
         zone,
         text,
         spoiler,
-        authorName: userProfile.name || 'No-Muerto',
+        authorName: userProfile.name,
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
-        authorCovenant: getCovenantById(userProfile.covenantId).name,
-        appreciations: 0,
+        authorCovenant: cov.name,
+        appreciations: 1,
         appreciatedBy: [],
-        createdAt: 'Ahora mismo'
+        createdAt: 'Justo ahora'
       };
 
       floorMessages.unshift(newMsg);
       safeSave(STORAGE_KEYS.FLOOR, floorMessages);
       syncCurrentUserPublicProfile();
-
-      document.getElementById('floorZone').value = '';
-      document.getElementById('floorText').value = '';
-      document.getElementById('floorSpoiler').checked = false;
-
+      document.getElementById('floorMessageForm').reset();
       renderFloorMessages();
       refreshHeaderAndProfilePreview();
-      pushNotification('Mensaje en el Suelo', `Grabaste una nota en ${zone} (${game}).`);
       showToast('Mensaje grabado en el suelo.');
     }
 
-    function toggleFloorAppreciation(msgId) {
-      const msg = floorMessages.find((m) => m.id === msgId);
-      if (!msg) return;
+    function toggleAppreciateFloorMessage(id) {
+      const item = floorMessages.find((m) => m.id === id);
+      if (!item) return;
+      if (!Array.isArray(item.appreciatedBy)) item.appreciatedBy = [];
+
       const userKey = getCurrentUserKey();
-      if (!Array.isArray(msg.appreciatedBy)) msg.appreciatedBy = [];
+      const alreadyRated = item.appreciatedBy.includes(userKey);
 
-      const idx = msg.appreciatedBy.indexOf(userKey);
-      let delta = 0;
-      if (idx === -1) {
-        msg.appreciatedBy.push(userKey);
-        msg.appreciations = Number(msg.appreciations || 0) + 1;
-        delta = 1;
-        showToast('Mensaje calificado (+1 Alma para el autor).');
-      } else {
-        msg.appreciatedBy.splice(idx, 1);
-        msg.appreciations = Math.max(0, Number(msg.appreciations || 0) - 1);
-        delta = -1;
-        showToast('Calificación retirada (-1 Alma del autor).');
-      }
-
-      if (delta !== 0 && msg.authorName) {
-        adjustUserSouls(msg.authorName, delta);
-      }
-
-      safeSave(STORAGE_KEYS.FLOOR, floorMessages);
-      renderFloorMessages();
-    }
-
-    function deleteFloorMessage(msgId) {
-      const target = floorMessages.find((m) => m.id === msgId);
-      if (!target) return;
-      if (!canDeletePostByAuthor(target.authorName)) {
-        showToast('Solo el autor o un Administrador puede eliminar este mensaje.');
+      if (alreadyRated) {
+        item.appreciatedBy = item.appreciatedBy.filter((u) => u !== userKey);
+        item.appreciations = Math.max(0, Number(item.appreciations || 1) - 1);
+        adjustUserSouls(item.authorName, -1);
+        safeSave(STORAGE_KEYS.FLOOR, floorMessages);
+        renderFloorMessages();
+        showToast('Calificación retirada (-1 Alma al autor).');
         return;
       }
-      floorMessages = floorMessages.filter((m) => m.id !== msgId);
+
+      item.appreciatedBy.push(userKey);
+      item.appreciations = Number(item.appreciations || 0) + 1;
+      adjustUserSouls(item.authorName, 1);
+      safeSave(STORAGE_KEYS.FLOOR, floorMessages);
+      renderFloorMessages();
+      showToast(`Mensaje calificado (+1 Alma otorgada a ${item.authorName}).`);
+    }
+
+    function deleteFloorMessage(id) {
+      const item = floorMessages.find((m) => m.id === id);
+      if (!item || !canDeletePostByAuthor(item.authorName)) return;
+      floorMessages = floorMessages.filter((m) => m.id !== id);
       safeSave(STORAGE_KEYS.FLOOR, floorMessages);
       renderFloorMessages();
       refreshHeaderAndProfilePreview();
       showToast('Mensaje en el suelo eliminado.');
     }
 
-    function toggleSpoilerReveal(key) {
-      if (revealedSpoilers.has(key)) {
-        revealedSpoilers.delete(key);
-      } else {
-        revealedSpoilers.add(key);
-      }
-      renderFloorMessages();
-      renderBonfirePosts();
-    }
-
-    function isSpoilerVisible(key) {
-      const forceFog = document.getElementById('hideAllSpoilersToggle')?.checked;
-      if (forceFog) return false;
-      return revealedSpoilers.has(key);
-    }
-
     function renderFloorMessages() {
       const listEl = document.getElementById('floorMessagesList');
-      const countBadge = document.getElementById('floorCountBadge');
+      const countEl = document.getElementById('floorCountBadge');
       if (!listEl) return;
 
-      if (countBadge) {
-        countBadge.textContent = `${floorMessages.length} ${floorMessages.length === 1 ? 'nota' : 'notas'}`;
-      }
-
-      if (!floorMessages.length) {
-        listEl.innerHTML = `
-          <div class="forged-card p-5 text-center text-xs text-ceniza-400">
-            Aún no hay mensajes grabados en el suelo. Sé el primero en dejar una señal.
-          </div>
-        `;
-        return;
-      }
-
       const userKey = getCurrentUserKey();
+      if (countEl) countEl.textContent = `${floorMessages.length} notas`;
 
       listEl.innerHTML = floorMessages
-        .map((msg) => {
-          const appreciated = Array.isArray(msg.appreciatedBy) && msg.appreciatedBy.includes(userKey);
-          const spoilerKey = `floor-${msg.id}`;
-          const visible = !msg.spoiler || isSpoilerVisible(spoilerKey);
-          const authorSouls = getUserSouls(msg.authorName);
-          const canDelete = canDeletePostByAuthor(msg.authorName);
-          const encodedAuthor = encodeDataAttr(msg.authorName);
-
-          const bodyHtml = msg.spoiler
-            ? `
-              <div class="spoiler-fog-wrap mt-2.5">
-                <p class="${visible ? 'px-3.5 py-3 text-xs leading-relaxed text-ceniza-100 sm:text-sm' : 'spoiler-fog-text px-3.5 py-3 text-xs leading-relaxed text-ceniza-100 sm:text-sm'}">
-                  ${escapeHtml(msg.text)}
-                </p>
-                ${
-                  !visible
-                    ? `
-                  <button
-                    type="button"
-                    onclick="toggleSpoilerReveal('${escapeHtml(spoilerKey)}')"
-                    class="spoiler-fog-veil w-full"
-                  >
-                    <span class="rounded-full border border-brasa-400/50 bg-brasa-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brasa-400">
-                      Niebla de Spoiler · ${escapeHtml(msg.game)} · ${escapeHtml(msg.zone)}
-                    </span>
-                    <span class="text-xs font-semibold text-ceniza-100">
-                      Haz clic para disipar la niebla y leer el mensaje
-                    </span>
-                  </button>
-                `
-                    : `
-                  <div class="border-t border-oro-400/15 bg-ceniza-950/70 px-3 py-1.5 text-right">
-                    <button
-                      type="button"
-                      onclick="toggleSpoilerReveal('${escapeHtml(spoilerKey)}')"
-                      class="text-[11px] font-medium text-brasa-400 hover:underline"
-                    >
-                      Volver a cubrir con niebla
-                    </button>
-                  </div>
-                `
-                }
-              </div>
-            `
-            : `<p class="mt-2.5 text-xs leading-relaxed text-ceniza-100 sm:text-sm">${escapeHtml(msg.text)}</p>`;
+        .map((m) => {
+          const isSpoiler = m.spoiler && !revealedSpoilers.has(m.id);
+          const isRated = Array.isArray(m.appreciatedBy) && m.appreciatedBy.includes(userKey);
+          const deleteBtn = canDeletePostByAuthor(m.authorName)
+            ? renderDeleteButtonHtml(`deleteFloorMessage('${escapeHtml(m.id)}')`, 'Eliminar mensaje')
+            : '';
 
           return `
             <article class="forged-card p-4">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <span class="rounded-md border border-oro-400/30 bg-oro-400/10 px-2 py-0.5 font-semibold text-oro-300">
-                  ${escapeHtml(msg.tag)}
+                <span class="rounded-full border border-brasa-400/40 bg-brasa-500/15 px-2.5 py-0.5 font-semibold text-brasa-400">
+                  «${escapeHtml(m.tag)}»
                 </span>
-                <span class="text-ceniza-400">
-                  ${escapeHtml(msg.game)} · <strong class="text-ceniza-200">${escapeHtml(msg.zone)}</strong>
-                </span>
+                <div class="flex items-center gap-2">
+                  <span class="text-oro-300 font-medium">${escapeHtml(m.game)} · ${escapeHtml(m.zone)}</span>
+                  ${deleteBtn}
+                </div>
               </div>
 
-              ${bodyHtml}
+              ${
+                isSpoiler
+                  ? `<div class="spoiler-fog-wrap mt-2.5 p-3">
+                       <p class="spoiler-fog-text text-xs leading-relaxed text-ceniza-100">${escapeHtml(m.text)}</p>
+                       <button type="button" onclick="revealSpoiler('${escapeHtml(m.id)}')" class="spoiler-fog-veil">
+                         <span class="rounded-full border border-brasa-400/50 bg-ceniza-950/90 px-3 py-1 text-[11px] font-semibold text-brasa-400">
+                           Niebla de Spoiler (${escapeHtml(m.zone)}) · Clic para disipar
+                         </span>
+                       </button>
+                     </div>`
+                  : `<p class="mt-2.5 text-xs leading-relaxed text-ceniza-200 sm:text-sm">“${escapeHtml(m.text)}”</p>`
+              }
 
-              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/10 pt-2.5 text-xs">
+              <div class="mt-3 flex items-center justify-between border-t border-oro-400/10 pt-2.5 text-[11px] text-ceniza-400">
+                ${renderAuthorTriggerHtml(m.authorName, m.authorAvatar)}
                 <button
                   type="button"
-                  onclick="openUserProfileModalByEncoded('${encodedAuthor}')"
-                  class="flex items-center gap-2 text-left transition hover:text-oro-300"
-                  title="Visitar perfil de ${escapeHtml(msg.authorName)}"
+                  onclick="toggleAppreciateFloorMessage('${escapeHtml(m.id)}')"
+                  title="${isRated ? 'Ya calificaste este mensaje (1 por usuario)' : 'Calificar mensaje (+1 Alma al autor)'}"
+                  class="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition ${
+                    isRated
+                      ? 'border-sky-400/50 bg-sky-500/20 text-sky-200'
+                      : 'border-oro-400/25 bg-ceniza-950/80 text-oro-300 hover:border-oro-400/60'
+                  }"
                 >
-                  <img src="${escapeHtml(msg.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(msg.authorName)}" onerror="handleAvatarError(this)" class="h-6 w-6 rounded-md border border-oro-400/30 object-cover" />
-                  <span class="font-medium text-ceniza-200 hover:text-oro-300">${escapeHtml(msg.authorName)}</span>
-                  <span class="inline-flex items-center gap-0.5 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">${spriteIcon('sec-almas', 'h-3 w-3', '#7dd3fc')}<span>${authorSouls}</span></span>
-                  <span class="text-[11px] text-ceniza-400">· ${escapeHtml(msg.createdAt)}</span>
+                  <span>${isRated ? '✓ Calificado' : 'Calificar'}</span>
+                  <span class="font-bold text-brasa-400">${m.appreciations}</span>
                 </button>
-
-                <div class="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onclick="toggleFloorAppreciation('${escapeHtml(msg.id)}')"
-                    class="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
-                      appreciated
-                        ? 'border-brasa-400 bg-brasa-500/25 text-brasa-400'
-                        : 'border-oro-400/25 bg-ceniza-900 text-ceniza-300 hover:border-oro-400/50 hover:text-oro-300'
-                    }"
-                  >
-                    <span>✦ Calificado (${Number(msg.appreciations || 0)})</span>
-                  </button>
-                  ${canDelete ? renderDeleteButtonHtml(`deleteFloorMessage('${escapeHtml(msg.id)}')`, 'Eliminar mensaje en el suelo') : ''}
-                </div>
               </div>
             </article>
           `;
@@ -4965,268 +5028,201 @@
       const content = document.getElementById('postContent').value.trim();
       if (!zone || !title || !content) return;
 
-      const post = {
+      const cov = getCovenantById(userProfile.covenantId);
+      bonfirePosts.unshift({
         id: 'bp-' + Date.now(),
         game,
         zone,
         spoilerLevel,
         title,
         content,
-        authorName: userProfile.name || 'No-Muerto',
+        authorName: userProfile.name,
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
-        authorCovenant: getCovenantById(userProfile.covenantId).name,
-        likes: 0,
+        authorCovenant: cov.name,
+        likes: 1,
         likedBy: [],
-        createdAt: 'Ahora mismo',
+        createdAt: 'Justo ahora',
         comments: []
-      };
+      });
 
-      bonfirePosts.unshift(post);
       safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
       syncCurrentUserPublicProfile();
-
-      document.getElementById('postZone').value = '';
-      document.getElementById('postTitle').value = '';
-      document.getElementById('postContent').value = '';
-      document.getElementById('postSpoilerLevel').value = 'none';
-
+      document.getElementById('bonfirePostForm').reset();
       renderBonfirePosts();
       refreshHeaderAndProfilePreview();
-      pushNotification('Hallazgo Publicado', `Compartiste "${title}" en ${zone} (${game}).`);
-      showToast('Hallazgo publicado junto a la hoguera.');
+      showToast('Hallazgo compartido junto a la hoguera.');
     }
 
-    function togglePostLike(postId) {
+    function revealSpoiler(itemId) {
+      revealedSpoilers.add(itemId);
+      renderFloorMessages();
+      renderBonfirePosts();
+    }
+
+    function likeBonfirePost(postId) {
       const post = bonfirePosts.find((p) => p.id === postId);
       if (!post) return;
-      const userKey = getCurrentUserKey();
       if (!Array.isArray(post.likedBy)) post.likedBy = [];
 
-      const idx = post.likedBy.indexOf(userKey);
-      let delta = 0;
-      if (idx === -1) {
-        post.likedBy.push(userKey);
-        post.likes = Number(post.likes || 0) + 1;
-        delta = 1;
-        showToast('Brasa entregada (+1 Alma para el autor).');
-      } else {
-        post.likedBy.splice(idx, 1);
-        post.likes = Math.max(0, Number(post.likes || 0) - 1);
-        delta = -1;
-        showToast('Brasa retirada (-1 Alma del autor).');
+      const userKey = getCurrentUserKey();
+      const alreadyGiven = post.likedBy.includes(userKey);
+
+      if (alreadyGiven) {
+        post.likedBy = post.likedBy.filter((u) => u !== userKey);
+        post.likes = Math.max(0, Number(post.likes || 1) - 1);
+        adjustUserSouls(post.authorName, -1);
+        safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
+        renderBonfirePosts();
+        showToast('Brasa retirada (-1 Alma al autor).');
+        return;
       }
 
-      if (delta !== 0 && post.authorName) {
-        adjustUserSouls(post.authorName, delta);
-      }
-
+      post.likedBy.push(userKey);
+      post.likes = Number(post.likes || 0) + 1;
+      adjustUserSouls(post.authorName, 1);
       safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
       renderBonfirePosts();
+      showToast(`Brasa entregada (+1 Alma otorgada a ${post.authorName}).`);
     }
 
     function deleteBonfirePost(postId) {
-      const target = bonfirePosts.find((p) => p.id === postId);
-      if (!target) return;
-      if (!canDeletePostByAuthor(target.authorName)) {
-        showToast('Solo el autor o un Administrador puede eliminar esta crónica.');
-        return;
-      }
+      const post = bonfirePosts.find((p) => p.id === postId);
+      if (!post || !canDeletePostByAuthor(post.authorName)) return;
       bonfirePosts = bonfirePosts.filter((p) => p.id !== postId);
       safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
       renderBonfirePosts();
       refreshHeaderAndProfilePreview();
-      showToast('Crónica eliminada de la hoguera.');
+      showToast('Publicación de La Hoguera eliminada.');
     }
 
-    function addPostComment(event, postId) {
+    function addBonfireComment(event, postId) {
       event.preventDefault();
       if (enforceFlaggedUsernameCheck()) return;
       if (guardIfMuted()) return;
 
       const input = document.getElementById(`comment-input-${postId}`);
-      const text = input ? input.value.trim() : '';
+      if (!input) return;
+      const text = input.value.trim();
       if (!text) return;
 
       const post = bonfirePosts.find((p) => p.id === postId);
       if (!post) return;
 
-      post.comments = post.comments || [];
       post.comments.push({
         id: 'c-' + Date.now(),
-        authorName: userProfile.name || 'No-Muerto',
+        authorName: userProfile.name,
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
         text
       });
 
       safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
       syncCurrentUserPublicProfile();
-      if (input) input.value = '';
       renderBonfirePosts();
-      pushNotification('Respuesta en Hoguera', `Comentaste en "${post.title}".`);
-      showToast('Respuesta añadida a la conversación.');
-    }
-
-    function getSpoilerLabel(level) {
-      if (level === 'zone') return 'Spoiler de zona';
-      if (level === 'boss_story') return 'Spoiler de jefe / historia';
-      return '';
     }
 
     function renderBonfirePosts() {
       const listEl = document.getElementById('bonfirePostsList');
       const countEl = document.getElementById('bonfirePostsCount');
       const gameFilter = document.getElementById('filterPostGame')?.value || 'ALL';
+      const keepAllSpoilersVeiled = document.getElementById('hideAllSpoilersToggle')?.checked || false;
       if (!listEl) return;
 
-      const filtered = bonfirePosts.filter((p) => gameFilter === 'ALL' || p.game === gameFilter);
-      if (countEl) {
-        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'crónica' : 'crónicas'}`;
-      }
-
-      if (!filtered.length) {
-        listEl.innerHTML = `
-          <div class="forged-card p-6 text-center text-sm text-ceniza-400">
-            No hay publicaciones para este filtro todavía.
-          </div>
-        `;
-        return;
-      }
-
       const userKey = getCurrentUserKey();
+      const filtered = bonfirePosts.filter((p) => gameFilter === 'ALL' || p.game === gameFilter);
+      if (countEl) countEl.textContent = `${filtered.length} crónicas`;
 
       listEl.innerHTML = filtered
-        .map((post) => {
-          const hasSpoiler = post.spoilerLevel && post.spoilerLevel !== 'none';
-          const spoilerKey = `post-${post.id}`;
-          const visible = !hasSpoiler || isSpoilerVisible(spoilerKey);
-          const spoilerLabel = getSpoilerLabel(post.spoilerLevel);
-          const liked = Array.isArray(post.likedBy) && post.likedBy.includes(userKey);
-          const authorSouls = getUserSouls(post.authorName);
-          const canDelete = canDeletePostByAuthor(post.authorName);
-          const encodedAuthor = encodeDataAttr(post.authorName);
-
-          const commentsHtml = (post.comments || [])
-            .map((c) => {
-              const encCommentAuthor = encodeDataAttr(c.authorName);
-              return `
-                <div class="flex items-start gap-2.5 rounded-xl border border-oro-400/10 bg-ceniza-950/70 px-3 py-2 text-xs">
-                  <button type="button" onclick="openUserProfileModalByEncoded('${encCommentAuthor}')" class="shrink-0" title="Visitar perfil de ${escapeHtml(c.authorName)}">
-                    <img src="${escapeHtml(c.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(c.authorName)}" onerror="handleAvatarError(this)" class="mt-0.5 h-6 w-6 rounded-md object-cover" />
-                  </button>
-                  <div class="min-w-0 flex-1">
-                    <button type="button" onclick="openUserProfileModalByEncoded('${encCommentAuthor}')" class="font-semibold text-oro-300 hover:underline">${escapeHtml(c.authorName)}</button>
-                    <p class="mt-0.5 leading-relaxed text-ceniza-200">${escapeHtml(c.text)}</p>
-                  </div>
-                </div>
-              `;
-            })
-            .join('');
-
-          const contentBlock = hasSpoiler
-            ? `
-              <div class="spoiler-fog-wrap mt-3">
-                <p class="${visible ? 'px-4 py-3.5 text-sm leading-relaxed text-ceniza-100 whitespace-pre-line' : 'spoiler-fog-text px-4 py-3.5 text-sm leading-relaxed text-ceniza-100 whitespace-pre-line'}">
-                  ${escapeHtml(post.content)}
-                </p>
-                ${
-                  !visible
-                    ? `
-                  <button
-                    type="button"
-                    onclick="toggleSpoilerReveal('${escapeHtml(spoilerKey)}')"
-                    class="spoiler-fog-veil w-full"
-                  >
-                    <span class="rounded-full border border-brasa-400/50 bg-brasa-500/20 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brasa-400">
-                      ${escapeHtml(spoilerLabel)} · ${escapeHtml(post.game)} · ${escapeHtml(post.zone)}
-                    </span>
-                    <span class="text-xs font-semibold text-ceniza-100 sm:text-sm">
-                      Niebla protectora activa · Haz clic para revelar el contenido
-                    </span>
-                  </button>
-                `
-                    : `
-                  <div class="border-t border-oro-400/15 bg-ceniza-950/70 px-3.5 py-1.5 text-right">
-                    <button
-                      type="button"
-                      onclick="toggleSpoilerReveal('${escapeHtml(spoilerKey)}')"
-                      class="text-xs font-medium text-brasa-400 hover:underline"
-                    >
-                      Ocultar tras la niebla de spoiler
-                    </button>
-                  </div>
-                `
-                }
-              </div>
-            `
-            : `<p class="mt-3 text-sm leading-relaxed text-ceniza-100 whitespace-pre-line">${escapeHtml(post.content)}</p>`;
+        .map((p) => {
+          const hasSpoiler = p.spoilerLevel !== 'none';
+          const veiled = hasSpoiler && (keepAllSpoilersVeiled || !revealedSpoilers.has(p.id));
+          const spoilerLabel =
+            p.spoilerLevel === 'boss_story' ? 'Spoiler de Jefe / Historia' : 'Spoiler de Zona';
+          const hasGivenEmber = Array.isArray(p.likedBy) && p.likedBy.includes(userKey);
+          const deleteBtn = canDeletePostByAuthor(p.authorName)
+            ? renderDeleteButtonHtml(`deleteBonfirePost('${escapeHtml(p.id)}')`, 'Eliminar crónica')
+            : '';
 
           return `
-            <article class="forged-card p-5">
-              <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <button type="button" onclick="openUserProfileModalByEncoded('${encodedAuthor}')" class="shrink-0" title="Visitar perfil de ${escapeHtml(post.authorName)}">
-                    <img src="${escapeHtml(post.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(post.authorName)}" onerror="handleAvatarError(this)" class="h-10 w-10 rounded-xl border border-oro-400/35 object-cover transition hover:border-brasa-400" />
-                  </button>
-                  <div>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <button type="button" onclick="openUserProfileModalByEncoded('${encodedAuthor}')" class="text-sm font-semibold text-ceniza-100 hover:text-oro-300 hover:underline">${escapeHtml(post.authorName)}</button>
-                      <span class="inline-flex items-center gap-0.5 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">${spriteIcon('sec-almas', 'h-3 w-3', '#7dd3fc')}<span>${authorSouls}</span></span>
-                    </div>
-                    <div class="text-xs text-oro-400">${escapeHtml(post.authorCovenant || 'Pacto')} · <span class="text-ceniza-400">${escapeHtml(post.createdAt)}</span></div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="rounded-lg border border-oro-400/25 bg-ceniza-950 px-2.5 py-1 text-xs font-medium text-oro-300">
-                    ${escapeHtml(post.game)}
+            <article class="forged-card p-5 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="rounded-lg border border-oro-400/30 bg-oro-400/10 px-2.5 py-0.5 font-semibold text-oro-300">
+                    ${escapeHtml(p.game)}
                   </span>
-                  <span class="rounded-lg border border-ceniza-700 bg-ceniza-900 px-2.5 py-1 text-xs text-ceniza-200">
-                    ${escapeHtml(post.zone)}
+                  <span class="rounded-lg border border-ceniza-700 bg-ceniza-950 px-2.5 py-0.5 text-ceniza-300">
+                    Zona: ${escapeHtml(p.zone)}
                   </span>
                   ${
                     hasSpoiler
-                      ? `<span class="rounded-lg border border-brasa-400/40 bg-brasa-500/15 px-2.5 py-1 text-xs font-semibold text-brasa-400">${escapeHtml(spoilerLabel)}</span>`
-                      : `<span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">Sin spoilers</span>`
+                      ? `<span class="rounded-lg border border-brasa-400/40 bg-brasa-500/15 px-2.5 py-0.5 font-medium text-brasa-400">${spoilerLabel}</span>`
+                      : ''
                   }
                 </div>
-              </div>
-
-              <h3 class="font-cinzel mt-4 text-lg font-bold text-ceniza-100">${escapeHtml(post.title)}</h3>
-              ${contentBlock}
-
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/15 pt-3">
                 <div class="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onclick="togglePostLike('${escapeHtml(post.id)}')"
-                    class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                      liked
-                        ? 'border-brasa-400 bg-brasa-500/25 text-brasa-400'
-                        : 'border-oro-400/25 bg-ceniza-900 text-ceniza-200 hover:border-brasa-400/50 hover:text-brasa-400'
-                    }"
-                  >
-                    <svg class="sprite-icon h-3.5 w-3.5" aria-hidden="true"><use href="#sec-hoguera"></use></svg>
-                    <span>Brasa (${Number(post.likes || 0)})</span>
-                  </button>
-                  ${canDelete ? renderDeleteButtonHtml(`deleteBonfirePost('${escapeHtml(post.id)}')`, 'Eliminar crónica') : ''}
+                  <span class="text-xs text-ceniza-400">${escapeHtml(p.createdAt)}</span>
+                  ${deleteBtn}
                 </div>
-                <span class="text-xs text-ceniza-400">${(post.comments || []).length} respuestas</span>
               </div>
 
-              <div class="mt-3 space-y-2">
-                ${commentsHtml}
-                <form onsubmit="addPostComment(event, '${escapeHtml(post.id)}')" class="flex gap-2 pt-1">
+              <h3 class="font-cinzel text-lg font-bold text-ceniza-100">${escapeHtml(p.title)}</h3>
+
+              ${
+                veiled
+                  ? `<div class="spoiler-fog-wrap p-4">
+                       <p class="spoiler-fog-text text-sm leading-relaxed text-ceniza-200">${escapeHtml(p.content)}</p>
+                       <button type="button" onclick="revealSpoiler('${escapeHtml(p.id)}')" class="spoiler-fog-veil">
+                         <span class="font-cinzel text-xs font-bold uppercase tracking-wider text-oro-300">
+                           Niebla de Spoiler Activa · ${escapeHtml(p.game)} (${escapeHtml(p.zone)})
+                         </span>
+                         <span class="rounded-full border border-brasa-400/50 bg-brasa-500/20 px-3.5 py-1 text-xs font-semibold text-brasa-400">
+                           Atravesar la niebla (Mostrar contenido)
+                         </span>
+                       </button>
+                     </div>`
+                  : `<p class="text-sm leading-relaxed text-ceniza-200/95">${escapeHtml(p.content)}</p>`
+              }
+
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-oro-400/15 pt-3">
+                <div class="flex items-center gap-2 text-xs">
+                  ${renderAuthorTriggerHtml(p.authorName, p.authorAvatar)}
+                  <span class="text-ceniza-400 hidden sm:inline">· ${escapeHtml((p.authorCovenant || '').split('(')[0].trim())}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="likeBonfirePost('${escapeHtml(p.id)}')"
+                  title="1 Brasa = 1 Alma para el autor"
+                  class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                    hasGivenEmber
+                      ? 'border-sky-400/50 bg-sky-500/20 text-sky-200'
+                      : 'border-brasa-400/35 bg-brasa-500/15 text-brasa-400 hover:bg-brasa-500/25'
+                  }"
+                >
+                  ${spriteIcon('sec-hoguera', 'h-3.5 w-3.5')}
+                  <span>${hasGivenEmber ? 'Brasa entregada' : 'Brasa'} · ${p.likes}</span>
+                </button>
+              </div>
+
+              <div class="space-y-2 rounded-xl border border-oro-400/10 bg-ceniza-950/70 p-3">
+                ${(p.comments || [])
+                  .map(
+                    (c) => `
+                      <div class="flex items-start gap-2 text-xs">
+                        ${renderAuthorTriggerHtml(c.authorName, c.authorAvatar, 'shrink-0')}
+                        <p class="mt-0.5 text-ceniza-300">${escapeHtml(c.text)}</p>
+                      </div>
+                    `
+                  )
+                  .join('')}
+
+                <form onsubmit="addBonfireComment(event, '${escapeHtml(p.id)}')" class="flex gap-2 pt-1">
                   <input
-                    id="comment-input-${escapeHtml(post.id)}"
+                    id="comment-input-${escapeHtml(p.id)}"
                     type="text"
-                    required
-                    placeholder="Añadir una respuesta calmada..."
-                    class="flex-1 rounded-xl border border-oro-400/20 bg-ceniza-950 px-3 py-2 text-xs text-ceniza-100 placeholder-ceniza-400/60 focus:border-brasa-400 focus:outline-none"
+                    placeholder="Responder con calma junto a la hoguera..."
+                    class="flex-1 rounded-lg border border-oro-400/20 bg-ceniza-900 px-3 py-1.5 text-xs text-ceniza-100 placeholder-ceniza-400/60 focus:border-brasa-400 focus:outline-none"
                   />
-                  <button
-                    type="submit"
-                    class="rounded-xl border border-oro-400/30 bg-oro-400/15 px-3.5 py-2 text-xs font-semibold text-oro-300 transition hover:bg-oro-400/25"
-                  >
+                  <button type="submit" class="rounded-lg border border-oro-400/30 bg-oro-400/15 px-3 py-1.5 text-xs font-semibold text-oro-300 hover:bg-oro-400/25">
                     Responder
                   </button>
                 </form>
@@ -5238,12 +5234,12 @@
     }
 
     // =========================================================================
-    // 6B. TABLA DE ANUNCIOS OFICIALES (PUBLICACIÓN ADMIN + DAR BRASA)
+    // 6B. TABLA DE ANUNCIOS OFICIALES
     // =========================================================================
     function addAnnouncementPost(event) {
       event.preventDefault();
       if (!isAdminActive) {
-        showToast('Solo el Administrador puede publicar en la Tabla de Anuncios.');
+        showToast('Solo el Administrador puede publicar anuncios oficiales.');
         return;
       }
 
@@ -5252,7 +5248,7 @@
       const content = document.getElementById('annContent').value.trim();
       if (!title || !content) return;
 
-      const newAnn = {
+      announcementsList.unshift({
         id: 'ann-' + Date.now(),
         category,
         title,
@@ -5261,58 +5257,48 @@
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
         likes: 0,
         likedBy: [],
-        createdAt: 'Ahora mismo'
-      };
+        createdAt: 'Oficial · Hoy'
+      });
 
-      announcementsList.unshift(newAnn);
       safeSave(STORAGE_KEYS.ANNOUNCEMENTS, announcementsList);
-
-      document.getElementById('annTitle').value = '';
-      document.getElementById('annContent').value = '';
-      document.getElementById('announcementFormBox')?.classList.add('hidden');
-
+      document.getElementById('announcementForm').reset();
+      toggleFormBox('announcementFormBox');
       renderAnnouncementsList();
       pushNotification('Nuevo Anuncio Oficial', `${category}: ${title}`);
-      showToast('Anuncio publicado en la Tabla de Anuncios.');
+      showToast('Anuncio oficial publicado en la Tabla de Anuncios.');
     }
 
-    function toggleAnnouncementLike(annId) {
+    function toggleAnnouncementEmber(annId) {
       const ann = announcementsList.find((a) => a.id === annId);
       if (!ann) return;
-      const userKey = getCurrentUserKey();
       if (!Array.isArray(ann.likedBy)) ann.likedBy = [];
 
-      const idx = ann.likedBy.indexOf(userKey);
-      let delta = 0;
-      if (idx === -1) {
-        ann.likedBy.push(userKey);
-        ann.likes = Number(ann.likes || 0) + 1;
-        delta = 1;
-        showToast('Brasa entregada al anuncio (+1 Alma para el autor).');
-      } else {
-        ann.likedBy.splice(idx, 1);
-        ann.likes = Math.max(0, Number(ann.likes || 0) - 1);
-        delta = -1;
-        showToast('Brasa retirada del anuncio (-1 Alma del autor).');
+      const userKey = getCurrentUserKey();
+      const alreadyGiven = ann.likedBy.includes(userKey);
+
+      if (alreadyGiven) {
+        ann.likedBy = ann.likedBy.filter((u) => u !== userKey);
+        ann.likes = Math.max(0, Number(ann.likes || 1) - 1);
+        adjustUserSouls(ann.authorName, -1);
+        safeSave(STORAGE_KEYS.ANNOUNCEMENTS, announcementsList);
+        renderAnnouncementsList();
+        showToast('Brasa retirada del anuncio.');
+        return;
       }
 
-      if (delta !== 0 && ann.authorName) {
-        adjustUserSouls(ann.authorName, delta);
-      }
-
+      ann.likedBy.push(userKey);
+      ann.likes = Number(ann.likes || 0) + 1;
+      adjustUserSouls(ann.authorName, 1);
       safeSave(STORAGE_KEYS.ANNOUNCEMENTS, announcementsList);
       renderAnnouncementsList();
+      showToast('Brasa entregada al anuncio (+1 Alma).');
     }
 
     function deleteAnnouncementPost(annId) {
-      if (!isAdminActive) {
-        showToast('Solo el Administrador puede eliminar anuncios oficiales.');
-        return;
-      }
+      if (!isAdminActive) return;
       announcementsList = announcementsList.filter((a) => a.id !== annId);
       safeSave(STORAGE_KEYS.ANNOUNCEMENTS, announcementsList);
       renderAnnouncementsList();
-      refreshHeaderAndProfilePreview();
       showToast('Anuncio eliminado.');
     }
 
@@ -5320,63 +5306,54 @@
       const listEl = document.getElementById('announcementsList');
       if (!listEl) return;
 
-      if (!announcementsList.length) {
-        listEl.innerHTML = `
-          <div class="forged-card p-6 text-center text-sm text-ceniza-400">
-            No hay anuncios publicados todavía.
-          </div>
-        `;
-        return;
-      }
-
       const userKey = getCurrentUserKey();
 
       listEl.innerHTML = announcementsList
         .map((ann) => {
-          const liked = Array.isArray(ann.likedBy) && ann.likedBy.includes(userKey);
-          const authorSouls = getUserSouls(ann.authorName);
-          const encodedAuthor = encodeDataAttr(ann.authorName);
+          const hasGivenEmber = Array.isArray(ann.likedBy) && ann.likedBy.includes(userKey);
+          const deleteBtn = isAdminActive
+            ? renderDeleteButtonHtml(`deleteAnnouncementPost('${escapeHtml(ann.id)}')`, 'Eliminar anuncio')
+            : '';
 
           return `
-            <article class="forged-card p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <article class="forged-card p-5 space-y-3 border-brasa-400/35">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
-                  <span class="rounded-full border border-brasa-400/45 bg-brasa-500/15 px-3 py-0.5 text-xs font-bold text-brasa-400">
+                  <span class="rounded-full border border-brasa-400/50 bg-brasa-500/20 px-3 py-0.5 font-bold text-brasa-400">
                     ${escapeHtml(ann.category)}
                   </span>
-                  <span class="text-xs text-ceniza-400">${escapeHtml(ann.createdAt)}</span>
+                  <span class="rounded-full border border-oro-400/35 bg-oro-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-oro-300">
+                    Anuncio Oficial
+                  </span>
                 </div>
-                <button
-                  type="button"
-                  onclick="openUserProfileModalByEncoded('${encodedAuthor}')"
-                  class="flex items-center gap-1.5 text-xs text-oro-300 hover:underline"
-                  title="Visitar perfil de ${escapeHtml(ann.authorName)}"
-                >
-                  <span>Por <strong>${escapeHtml(ann.authorName)}</strong></span>
-                  <span class="inline-flex items-center gap-0.5 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">${spriteIcon('sec-almas', 'h-3 w-3', '#7dd3fc')}<span>${authorSouls}</span></span>
-                </button>
+                <div class="flex items-center gap-2">
+                  <span class="text-ceniza-400">${escapeHtml(ann.createdAt)}</span>
+                  ${deleteBtn}
+                </div>
               </div>
 
-              <h2 class="font-cinzel mt-3 text-xl font-bold text-ceniza-100">${escapeHtml(ann.title)}</h2>
-              <p class="mt-2.5 text-sm leading-relaxed text-ceniza-200 whitespace-pre-line">${escapeHtml(ann.content)}</p>
+              <h3 class="font-cinzel text-lg font-bold text-ceniza-100 sm:text-xl">${escapeHtml(ann.title)}</h3>
+              <p class="whitespace-pre-line text-sm leading-relaxed text-ceniza-200">${escapeHtml(ann.content)}</p>
 
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/15 pt-3">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-oro-400/15 pt-3 text-xs">
                 <div class="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onclick="toggleAnnouncementLike('${escapeHtml(ann.id)}')"
-                    class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
-                      liked
-                        ? 'border-brasa-400 bg-brasa-500/25 text-brasa-400'
-                        : 'border-oro-400/25 bg-ceniza-900 text-ceniza-200 hover:border-brasa-400/50 hover:text-brasa-400'
-                    }"
-                  >
-                    <svg class="sprite-icon h-3.5 w-3.5" aria-hidden="true"><use href="#sec-hoguera"></use></svg>
-                    <span>Brasa (${Number(ann.likes || 0)})</span>
-                  </button>
-                  ${isAdminActive ? renderDeleteButtonHtml(`deleteAnnouncementPost('${escapeHtml(ann.id)}')`, 'Eliminar anuncio') : ''}
+                  ${renderAuthorTriggerHtml(ann.authorName, ann.authorAvatar)}
+                  <span class="rounded border border-brasa-400/45 bg-brasa-500/15 px-1.5 py-0.2 text-[10px] font-bold text-brasa-400">ADMIN</span>
                 </div>
-                <span class="text-xs text-sky-300/80">1 Brasa = 1 Alma para el autor</span>
+
+                <button
+                  type="button"
+                  onclick="toggleAnnouncementEmber('${escapeHtml(ann.id)}')"
+                  title="Reaccionar con Brasa (1 Brasa = 1 Alma)"
+                  class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
+                    hasGivenEmber
+                      ? 'border-sky-400/50 bg-sky-500/20 text-sky-200'
+                      : 'border-brasa-400/40 bg-brasa-500/15 text-brasa-400 hover:bg-brasa-500/25'
+                  }"
+                >
+                  ${spriteIcon('sec-hoguera', 'h-3.5 w-3.5')}
+                  <span>${hasGivenEmber ? 'Brasa entregada' : 'Brasa'} · ${ann.likes}</span>
+                </button>
               </div>
             </article>
           `;
@@ -5385,305 +5362,412 @@
     }
 
     // =========================================================================
-    // 7. PACTOS (DS1, DS2, DS3) Y CHAT PRIVADO EXCLUSIVO POR PACTO
+    // 7. PACTOS (DS1, DS2, DS3) Y CHAT PRIVADO EXCLUSIVO + SUPABASE REALTIME
     // =========================================================================
-    function setCovenantGameFilter(game) {
-      covenantGameFilter = game;
-      renderCovenantsGrid();
-    }
+    let sbClient = null;
+    let sbChannel = null;
 
-    function selectCovenantChat(covId) {
-      if (COVENANTS.some((c) => c.id === covId)) {
-        selectedChatCovenantId = covId;
-        syncCovenantUI();
+    function initSupabaseRealtime() {
+      const url = window.SUPABASE_URL;
+      const key = window.SUPABASE_ANON_KEY;
+      if (!window.supabase || !url || !key) return;
+
+      try {
+        sbClient = window.supabase.createClient(url, key);
+        loadSupabaseCovenantHistory();
+        subscribeSupabaseCovenantMessages();
+      } catch (err) {
+        console.warn('No se pudo inicializar Supabase Realtime, operando en modo local:', err);
       }
     }
 
-    function pledgeCovenant(covId) {
-      const cov = getCovenantById(covId);
-      userProfile.covenantId = cov.id;
-      selectedChatCovenantId = cov.id;
-      safeSave(STORAGE_KEYS.PROFILE, userProfile);
-      syncCurrentUserPublicProfile();
-      refreshHeaderAndProfilePreview();
-      syncCovenantUI();
-      pushNotification('Juramento Renovado', `Juraste lealtad a ${cov.name} (${cov.game}).`);
-      showToast(`Has jurado lealtad a ${cov.name}. ¡Chat privado del pacto desbloqueado!`);
+    async function loadSupabaseCovenantHistory() {
+      if (!sbClient) return;
+      try {
+        const { data, error } = await sbClient
+          .from('CovenantMessages')
+          .select('*')
+          .order('created_at', { ascending: true })
+          .limit(300);
+
+        if (error || !Array.isArray(data)) return;
+
+        const grouped = {};
+        data.forEach((row) => {
+          const covId = row.covenant_id;
+          if (!covId) return;
+          if (!grouped[covId]) grouped[covId] = [];
+          grouped[covId].push({
+            id: row.id || ('sb-' + Math.random().toString(36).slice(2)),
+            covenantId: covId,
+            authorName: row.author_name || 'No-Muerto',
+            authorAvatar: row.author_avatar || DEFAULT_AVATAR_SVG,
+            isSystemHerald: Boolean(row.is_system_herald),
+            text: row.message_text || '',
+            createdAt: row.created_at
+              ? new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+              : 'Reciente'
+          });
+        });
+
+        Object.keys(grouped).forEach((covId) => {
+          const cov = getCovenantById(covId);
+          covenantChats[covId] = [
+            {
+              id: `init-${covId}-1`,
+              covenantId: covId,
+              authorName: `Heraldo de ${cov.name.split('(')[0].trim()}`,
+              authorAvatar: DEFAULT_AVATAR_SVG,
+              isSystemHerald: true,
+              text: cov.greeting,
+              createdAt: 'Juramento activo'
+            },
+            ...grouped[covId]
+          ];
+        });
+
+        safeSave(STORAGE_KEYS.COVENANT_CHATS, covenantChats);
+        if (currentTab === 'pactos') {
+          renderCovenantChatRoom();
+          renderCovenantsGrid();
+        }
+      } catch (err) {
+        console.warn('Error cargando historial de Supabase:', err);
+      }
     }
 
-    function sendCovenantChatMessage(event) {
-      event.preventDefault();
-      if (enforceFlaggedUsernameCheck()) return;
-      if (guardIfMuted()) return;
+    function subscribeSupabaseCovenantMessages() {
+      if (!sbClient) return;
+      try {
+        sbChannel = sbClient
+          .channel('santuario-covenant-messages')
+          .on(
+            'postgres_changes',
+            { event: 'INSERT', schema: 'public', table: 'CovenantMessages' },
+            (payload) => {
+              const row = payload.new;
+              if (!row || !row.covenant_id) return;
+              const covId = row.covenant_id;
+              if (!Array.isArray(covenantChats[covId])) covenantChats[covId] = [];
 
-      const cov = getCovenantById(selectedChatCovenantId);
-      if (userProfile.covenantId !== cov.id) {
-        showToast('Solo los miembros que han jurado este pacto pueden escribir en su chat privado.');
-        return;
+              const exists = covenantChats[covId].some((m) => String(m.id) === String(row.id));
+              if (exists) return;
+
+              covenantChats[covId].push({
+                id: row.id,
+                covenantId: covId,
+                authorName: row.author_name || 'No-Muerto',
+                authorAvatar: row.author_avatar || DEFAULT_AVATAR_SVG,
+                isSystemHerald: false,
+                text: row.message_text || '',
+                createdAt: new Date(row.created_at || Date.now()).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit'
+                })
+              });
+
+              safeSave(STORAGE_KEYS.COVENANT_CHATS, covenantChats);
+              if (currentTab === 'pactos') {
+                renderCovenantChatRoom();
+                renderCovenantsGrid();
+              }
+            }
+          )
+          .subscribe();
+      } catch (err) {
+        console.warn('No se pudo suscribir a Realtime:', err);
       }
-
-      const input = document.getElementById('covenantChatInput');
-      const text = input ? input.value.trim() : '';
-      if (!text) return;
-
-      covenantChats[cov.id] = covenantChats[cov.id] || [];
-      covenantChats[cov.id].push({
-        id: 'chat-' + Date.now(),
-        covenantId: cov.id,
-        authorName: userProfile.name || 'No-Muerto',
-        authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
-        isSystemHerald: false,
-        text,
-        createdAt: 'Ahora mismo'
-      });
-
-      safeSave(STORAGE_KEYS.COVENANT_CHATS, covenantChats);
-      syncCurrentUserPublicProfile();
-      if (input) input.value = '';
-      renderCovenantChatRoom();
-      renderCovenantsGrid();
-      refreshHeaderAndProfilePreview();
     }
 
-    function deleteCovenantChatMessage(msgId) {
-      const cov = getCovenantById(selectedChatCovenantId);
-      const list = covenantChats[cov.id] || [];
-      const target = list.find((m) => m.id === msgId);
-      if (!target) return;
-      if (!canDeletePostByAuthor(target.authorName)) {
-        showToast('Solo el autor o un Administrador puede eliminar este mensaje del chat.');
-        return;
-      }
-      covenantChats[cov.id] = list.filter((m) => m.id !== msgId);
-      safeSave(STORAGE_KEYS.COVENANT_CHATS, covenantChats);
-      renderCovenantChatRoom();
+    function setCovenantGameFilter(filterValue) {
+      covenantGameFilter = filterValue;
       renderCovenantsGrid();
-      refreshHeaderAndProfilePreview();
-      showToast('Mensaje eliminado del chat del pacto.');
     }
 
     function syncCovenantUI() {
       const activeCov = getCovenantById(userProfile.covenantId);
-      const bannerName = document.getElementById('activeCovenantBannerName');
-      const bannerGame = document.getElementById('activeCovenantBannerGame');
-      if (bannerName) {
-        bannerName.innerHTML = `${spriteIcon(activeCov.spriteId, 'h-4 w-4', activeCov.color)}<span>${escapeHtml(activeCov.name)}</span>`;
+      const nameEl = document.getElementById('activeCovenantBannerName');
+      const gameEl = document.getElementById('activeCovenantBannerGame');
+      if (nameEl) {
+        nameEl.innerHTML = `${spriteIcon(activeCov.spriteId, 'h-4 w-4', activeCov.color)} <span>${escapeHtml(activeCov.name)}</span>`;
       }
-      if (bannerGame) bannerGame.textContent = activeCov.game;
-
+      if (gameEl) gameEl.textContent = `${activeCov.game} · ${activeCov.role}`;
       renderCovenantChatRoom();
       renderCovenantsGrid();
+    }
+
+    function joinCovenant(covenantId) {
+      const target = getCovenantById(covenantId);
+      userProfile.covenantId = target.id;
+      safeSave(STORAGE_KEYS.PROFILE, userProfile);
+      syncCurrentUserPublicProfile();
+      selectedChatCovenantId = target.id;
+      refreshHeaderAndProfilePreview();
+      syncCovenantUI();
+      pushNotification('Nuevo Juramento', `Has jurado lealtad al pacto ${target.name}.`);
+      showToast(`Has jurado lealtad a ${target.name}. Chat privado desbloqueado.`);
+    }
+
+    function selectCovenantChat(covenantId) {
+      selectedChatCovenantId = covenantId;
+      renderCovenantChatRoom();
+      renderCovenantsGrid();
+    }
+
+    async function sendCovenantChatMessage(event, covenantId) {
+      event.preventDefault();
+      if (enforceFlaggedUsernameCheck()) return;
+      if (guardIfMuted()) return;
+
+      if (userProfile.covenantId !== covenantId) {
+        showToast('Debes pertenecer a este pacto para escribir en su chat privado.');
+        return;
+      }
+
+      const input = document.getElementById('covenantChatInput');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgId = 'cm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      if (!Array.isArray(covenantChats[covenantId])) {
+        covenantChats[covenantId] = [];
+      }
+
+      const localMsg = {
+        id: msgId,
+        covenantId,
+        authorName: userProfile.name,
+        authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
+        isSystemHerald: false,
+        text,
+        createdAt: nowTime
+      };
+
+      covenantChats[covenantId].push(localMsg);
+      safeSave(STORAGE_KEYS.COVENANT_CHATS, covenantChats);
+      syncCurrentUserPublicProfile();
+
+      input.value = '';
+      renderCovenantChatRoom();
+      renderCovenantsGrid();
+      refreshHeaderAndProfilePreview();
+
+      if (sbClient) {
+        try {
+          await sbClient.from('CovenantMessages').insert([
+            {
+              id: msgId,
+              covenant_id: covenantId,
+              author_name: localMsg.authorName,
+              author_avatar: localMsg.authorAvatar,
+              message_text: localMsg.text,
+              is_system_herald: false
+            }
+          ]);
+        } catch (err) {
+          console.warn('Mensaje guardado localmente (Supabase no disponible):', err);
+        }
+      }
     }
 
     function renderCovenantChatRoom() {
       const cov = getCovenantById(selectedChatCovenantId);
       const isMember = userProfile.covenantId === cov.id;
-      const messages = covenantChats[cov.id] || [];
 
       const badgeEl = document.getElementById('chatCovenantBadge');
       const titleEl = document.getElementById('chatCovenantTitle');
-      const pillEl = document.getElementById('chatAccessPill');
       const subEl = document.getElementById('chatCovenantSubtitle');
+      const pillEl = document.getElementById('chatAccessPill');
       const bodyEl = document.getElementById('covenantChatBody');
-
-      if (badgeEl) {
-        badgeEl.innerHTML = spriteIcon(cov.spriteId, 'h-5 w-5', cov.color);
-        badgeEl.style.borderColor = cov.color;
-      }
-      if (titleEl) {
-        titleEl.textContent = `Chat Privado · ${cov.name}`;
-      }
-      if (subEl) {
-        subEl.textContent = `${cov.game} · Rol: ${cov.role} · ${messages.length} mensajes en la sala`;
-      }
-
-      if (pillEl) {
-        if (isMember) {
-          pillEl.textContent = 'Miembro Juramentado · Acceso Concedido';
-          pillEl.className = 'rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300';
-        } else {
-          pillEl.textContent = 'Chat Privado · Requiere Jurar este Pacto';
-          pillEl.className = 'rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300';
-        }
-      }
 
       if (!bodyEl) return;
 
+      if (badgeEl) {
+        badgeEl.innerHTML = spriteIcon(cov.spriteId, 'h-5 w-5', cov.color);
+      }
+      if (titleEl) titleEl.textContent = `Chat Privado · ${cov.name}`;
+      if (subEl) subEl.textContent = `${cov.game} · Rol: ${cov.role}`;
+
+      if (pillEl) {
+        if (isMember) {
+          pillEl.textContent = 'Acceso Concedido · Miembro del Pacto';
+          pillEl.className = 'rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300';
+        } else {
+          pillEl.textContent = 'Sala Restringida · Solo Miembros';
+          pillEl.className = 'rounded-full border border-red-500/40 bg-red-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-red-300';
+        }
+      }
+
       if (!isMember) {
         bodyEl.innerHTML = `
-          <div class="flex flex-col items-center justify-between gap-4 rounded-2xl border border-oro-400/20 bg-ceniza-950/85 p-6 text-center sm:flex-row sm:text-left">
-            <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
-                ${spriteIcon(cov.spriteId, 'h-4 w-4', cov.color)}
-                <span>Sala Privada Reservada a los Miembros del Pacto</span>
-              </div>
-              <h3 class="font-cinzel text-lg font-bold text-ceniza-100">
-                No has jurado lealtad a ${escapeHtml(cov.name)}
-              </h3>
-              <p class="max-w-2xl text-xs leading-relaxed text-ceniza-400 sm:text-sm">
-                Para leer y enviar mensajes en el chat privado de este pacto, debes jurar este pacto como tu pacto activo.
-              </p>
+          <div class="flex flex-col items-center justify-center rounded-2xl border border-oro-400/20 bg-ceniza-950/85 px-6 py-10 text-center">
+            <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-oro-400/35 bg-oro-400/10">
+              ${spriteIcon(cov.spriteId, 'h-6 w-6', cov.color)}
             </div>
+            <h3 class="font-cinzel text-lg font-bold text-ceniza-100">
+              Chat privado exclusivo para miembros de ${escapeHtml(cov.name)}
+            </h3>
+            <p class="mt-2 max-w-xl text-xs leading-relaxed text-ceniza-400 sm:text-sm">
+              Este canal pertenece únicamente a quienes han jurado lealtad a este pacto en ${escapeHtml(cov.game)}.
+              Para leer o enviar mensajes aquí, debes abandonar tu juramento actual y unirte a este pacto.
+            </p>
             <button
               type="button"
-              onclick="pledgeCovenant('${escapeHtml(cov.id)}')"
-              class="shrink-0 rounded-xl border border-brasa-400/60 bg-brasa-500/25 px-5 py-2.5 text-xs font-bold text-brasa-400 transition hover:bg-brasa-500/35 sm:text-sm"
+              onclick="joinCovenant('${escapeHtml(cov.id)}')"
+              class="mt-5 rounded-xl border border-brasa-400/60 bg-brasa-500/20 px-5 py-2.5 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/30 sm:text-sm"
             >
-              Juramentar este Pacto
+              Jurar lealtad a este pacto y entrar al chat
             </button>
           </div>
         `;
         return;
       }
 
-      const msgsHtml = messages
-        .map((m) => {
-          const canDelete = !m.isSystemHerald && canDeletePostByAuthor(m.authorName);
-          const authorSouls = m.isSystemHerald ? null : getUserSouls(m.authorName);
-          const encodedAuthor = encodeDataAttr(m.authorName);
+      const messages = covenantChats[cov.id] || [];
+      bodyEl.innerHTML = `
+        <div id="covenantMessagesScroll" class="max-h-80 space-y-3 overflow-y-auto rounded-xl border border-oro-400/15 bg-ceniza-950/85 p-4">
+          ${messages
+            .map((m) => {
+              const isSelf = !m.isSystemHerald && m.authorName === userProfile.name;
+              const authorHeader = m.isSystemHerald
+                ? `<div class="mb-1 flex items-center gap-2 text-[11px]">
+                     <img src="${escapeHtml(m.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(m.authorName)}" onerror="handleAvatarError(this)" class="h-5 w-5 rounded-full border border-oro-400/40 object-cover" />
+                     <span class="font-semibold text-oro-300">${escapeHtml(m.authorName)}</span>
+                     <span class="text-ceniza-400">· ${escapeHtml(m.createdAt || '')}</span>
+                   </div>`
+                : `<div class="mb-1 flex items-center gap-2 text-[11px]">
+                     ${renderAuthorTriggerHtml(m.authorName, m.authorAvatar)}
+                     <span class="text-ceniza-400">· ${escapeHtml(m.createdAt || '')}</span>
+                   </div>`;
 
-          return `
-            <div class="flex items-start gap-3 rounded-xl border border-oro-400/15 bg-ceniza-950/80 p-3.5">
-              ${
-                m.isSystemHerald
-                  ? `<img src="${escapeHtml(m.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(m.authorName)}" onerror="handleAvatarError(this)" class="h-9 w-9 shrink-0 rounded-lg border border-oro-400/30 object-cover" />`
-                  : `<button type="button" onclick="openUserProfileModalByEncoded('${encodedAuthor}')" class="shrink-0" title="Visitar perfil de ${escapeHtml(m.authorName)}">
-                      <img src="${escapeHtml(m.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(m.authorName)}" onerror="handleAvatarError(this)" class="h-9 w-9 shrink-0 rounded-lg border border-oro-400/30 object-cover transition hover:border-brasa-400" />
-                    </button>`
-              }
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    ${
-                      m.isSystemHerald
-                        ? `<span class="text-xs font-bold text-oro-300">${escapeHtml(m.authorName)}</span>`
-                        : `<button type="button" onclick="openUserProfileModalByEncoded('${encodedAuthor}')" class="text-xs font-bold text-oro-300 hover:underline">${escapeHtml(m.authorName)}</button>`
-                    }
-                    ${
-                      m.isSystemHerald
-                        ? `<span class="rounded bg-oro-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-oro-300">HERALDO</span>`
-                        : `<span class="inline-flex items-center gap-0.5 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">${spriteIcon('sec-almas', 'h-3 w-3', '#7dd3fc')}<span>${authorSouls}</span></span>`
-                    }
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] text-ceniza-400">${escapeHtml(m.createdAt)}</span>
-                    ${canDelete ? `<button type="button" onclick="deleteCovenantChatMessage('${escapeHtml(m.id)}')" title="Eliminar mensaje" class="rounded px-1.5 py-0.5 text-[11px] font-semibold text-red-300 hover:bg-red-500/15">✕</button>` : ''}
+              return `
+                <div class="flex ${isSelf ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-lg rounded-2xl border px-3.5 py-2.5 ${
+                    m.isSystemHerald
+                      ? 'border-oro-400/30 bg-oro-400/10 text-oro-300'
+                      : isSelf
+                      ? 'border-brasa-400/40 bg-brasa-500/15 text-ceniza-100'
+                      : 'border-ceniza-700 bg-ceniza-900 text-ceniza-200'
+                  }">
+                    ${authorHeader}
+                    <p class="text-xs leading-relaxed sm:text-sm">${escapeHtml(m.text)}</p>
                   </div>
                 </div>
-                <p class="mt-1 text-xs leading-relaxed text-ceniza-100 sm:text-sm">${escapeHtml(m.text)}</p>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      bodyEl.innerHTML = `
-        <div class="max-h-80 space-y-2.5 overflow-y-auto pr-1">
-          ${msgsHtml}
+              `;
+            })
+            .join('')}
         </div>
-        <form onsubmit="sendCovenantChatMessage(event)" class="mt-4 flex flex-col gap-2.5 border-t border-oro-400/15 pt-4 sm:flex-row">
+
+        <form onsubmit="sendCovenantChatMessage(event, '${escapeHtml(cov.id)}')" class="mt-3.5 flex flex-col gap-2 sm:flex-row">
           <input
             id="covenantChatInput"
             type="text"
+            maxlength="320"
             required
-            maxlength="280"
-            placeholder="Escribe en el chat privado de ${escapeHtml(cov.name)}..."
-            class="flex-1 rounded-xl border border-oro-400/25 bg-ceniza-950 px-3.5 py-2.5 text-xs text-ceniza-100 placeholder-ceniza-400/60 focus:border-brasa-400 focus:outline-none sm:text-sm"
+            placeholder="Escribe en el chat privado de ${escapeHtml(cov.name.split('(')[0].trim())}..."
+            class="flex-1 rounded-xl border border-oro-400/30 bg-ceniza-950 px-4 py-2.5 text-xs text-ceniza-100 placeholder-ceniza-400/60 focus:border-brasa-400 focus:outline-none sm:text-sm"
           />
           <button
             type="submit"
-            class="rounded-xl border border-brasa-400/55 bg-brasa-500/25 px-5 py-2.5 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/35 sm:text-sm"
+            class="rounded-xl border border-brasa-400/60 bg-brasa-500/25 px-5 py-2.5 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/35 sm:text-sm"
           >
             Enviar al Pacto
           </button>
         </form>
       `;
+
+      const scrollBox = document.getElementById('covenantMessagesScroll');
+      if (scrollBox) {
+        scrollBox.scrollTop = scrollBox.scrollHeight;
+      }
     }
 
     function renderCovenantsGrid() {
       const gridEl = document.getElementById('covenantsGrid');
+      const searchVal = (document.getElementById('covenantSearchInput')?.value || '').trim().toLowerCase();
       if (!gridEl) return;
 
       document.querySelectorAll('.cov-filter-btn').forEach((btn) => {
-        const isSel = btn.getAttribute('data-cov-filter') === covenantGameFilter;
-        btn.className = isSel
-          ? 'cov-filter-btn rounded-lg border border-brasa-400/60 bg-brasa-500/25 px-3 py-1.5 text-xs font-semibold text-brasa-400 transition'
-          : 'cov-filter-btn rounded-lg border border-oro-400/15 bg-ceniza-950 px-3 py-1.5 text-xs font-medium text-ceniza-300 transition hover:border-oro-400/40 hover:text-oro-300';
+        const active = btn.dataset.covFilter === covenantGameFilter;
+        btn.className = active
+          ? 'cov-filter-btn rounded-lg border border-brasa-400/50 bg-brasa-500/20 px-3 py-1.5 text-xs font-semibold text-brasa-400'
+          : 'cov-filter-btn rounded-lg border border-oro-400/20 bg-ceniza-950 px-3 py-1.5 text-xs font-semibold text-ceniza-300 hover:border-oro-400/40';
       });
 
-      const query = (document.getElementById('covenantSearchInput')?.value || '').trim().toLowerCase();
-
-      const filtered = COVENANTS.filter((c) => {
-        const matchesGame = covenantGameFilter === 'ALL' || c.game === covenantGameFilter;
-        const matchesQuery =
-          !query ||
-          c.name.toLowerCase().includes(query) ||
-          c.role.toLowerCase().includes(query) ||
-          c.description.toLowerCase().includes(query);
-        return matchesGame && matchesQuery;
+      const filtered = COVENANTS.filter((cov) => {
+        const matchGame = covenantGameFilter === 'ALL' || cov.game === covenantGameFilter;
+        const matchQuery =
+          !searchVal ||
+          cov.name.toLowerCase().includes(searchVal) ||
+          cov.role.toLowerCase().includes(searchVal) ||
+          cov.description.toLowerCase().includes(searchVal);
+        return matchGame && matchQuery;
       });
 
       gridEl.innerHTML = filtered
         .map((cov) => {
-          const isPledged = userProfile.covenantId === cov.id;
-          const isChatSelected = selectedChatCovenantId === cov.id;
+          const isJoined = userProfile.covenantId === cov.id;
+          const isViewingChat = selectedChatCovenantId === cov.id;
           const msgCount = (covenantChats[cov.id] || []).length;
 
           return `
-            <article class="forged-card flex flex-col justify-between p-5 ${isPledged ? 'ring-1 ring-brasa-400/60' : ''}">
+            <article class="forged-card flex flex-col justify-between p-5 ${
+              isJoined ? 'border-brasa-400/60 ring-1 ring-brasa-400/30' : ''
+            }">
               <div>
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span
-                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border bg-ceniza-950"
-                      style="border-color:${escapeHtml(cov.color)}55;"
-                    >
-                      ${spriteIcon(cov.spriteId, 'h-6 w-6', cov.color)}
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-oro-400/25 bg-ceniza-950">
+                      ${spriteIcon(cov.spriteId, 'h-5 w-5', cov.color)}
                     </span>
                     <div>
-                      <span class="text-[11px] font-semibold uppercase tracking-wider text-oro-400">${escapeHtml(cov.game)}</span>
-                      <h3 class="font-cinzel text-base font-bold leading-snug text-ceniza-100">${escapeHtml(cov.name)}</h3>
+                      <span class="block text-[11px] font-semibold uppercase tracking-wider text-oro-400">
+                        ${escapeHtml(cov.game)}
+                      </span>
+                      <h3 class="font-cinzel text-sm font-bold text-ceniza-100 sm:text-base">
+                        ${escapeHtml(cov.name)}
+                      </h3>
                     </div>
                   </div>
                 </div>
 
-                <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                  <span class="rounded-md border border-oro-400/20 bg-ceniza-950 px-2.5 py-0.5 text-[11px] font-medium text-oro-300">
-                    Rol: ${escapeHtml(cov.role)}
-                  </span>
-                  ${
-                    isPledged
-                      ? `<span class="rounded-md border border-brasa-400/50 bg-brasa-500/20 px-2.5 py-0.5 text-[11px] font-bold text-brasa-400">✓ Pacto Jurado</span>`
-                      : ''
-                  }
+                <div class="mt-2.5 inline-block rounded-md border border-oro-400/20 bg-ceniza-950 px-2.5 py-0.5 text-[11px] text-oro-300">
+                  Rol: ${escapeHtml(cov.role)}
                 </div>
 
-                <p class="mt-3 text-xs leading-relaxed text-ceniza-300 sm:text-sm">${escapeHtml(cov.description)}</p>
+                <p class="mt-2.5 text-xs leading-relaxed text-ceniza-300">
+                  ${escapeHtml(cov.description)}
+                </p>
               </div>
 
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/15 pt-3.5">
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/15 pt-3">
+                ${
+                  isJoined
+                    ? `<span class="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300">
+                         ✓ Pacto Actual
+                       </span>`
+                    : `<button
+                         type="button"
+                         onclick="joinCovenant('${escapeHtml(cov.id)}')"
+                         class="rounded-lg border border-oro-400/40 bg-oro-400/15 px-3 py-1.5 text-xs font-semibold text-oro-300 transition hover:bg-oro-400/25"
+                       >
+                         Unirse al Pacto
+                       </button>`
+                }
+
                 <button
                   type="button"
                   onclick="selectCovenantChat('${escapeHtml(cov.id)}')"
-                  class="rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                    isChatSelected
-                      ? 'border-oro-400 bg-oro-400/20 text-oro-300'
-                      : 'border-oro-400/20 bg-ceniza-950 text-ceniza-300 hover:border-oro-400/45 hover:text-oro-300'
+                  class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                    isViewingChat
+                      ? 'border-brasa-400 bg-brasa-500/25 text-brasa-400'
+                      : 'border-ceniza-700 bg-ceniza-950 text-ceniza-300 hover:border-oro-400/40 hover:text-ceniza-100'
                   }"
                 >
-                  Chat (${msgCount})
-                </button>
-
-                <button
-                  type="button"
-                  onclick="pledgeCovenant('${escapeHtml(cov.id)}')"
-                  class="rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
-                    isPledged
-                      ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                      : 'border-brasa-400/50 bg-brasa-500/20 text-brasa-400 hover:bg-brasa-500/30'
-                  }"
-                >
-                  ${isPledged ? 'Juramento Activo' : 'Jurar Pacto'}
+                  ${isJoined ? `Abrir Chat (${msgCount})` : 'Ver Sala Privada'}
                 </button>
               </div>
             </article>
@@ -5693,7 +5777,7 @@
     }
 
     // =========================================================================
-    // 8. ARCHIVO DE LORE ([HECHO] VS [TEORÍA])
+    // 8. ARCHIVO DE LORE ([HECHO] vs [TEORÍA])
     // =========================================================================
     function addLoreEntry(event) {
       event.preventDefault();
@@ -5716,93 +5800,76 @@
         source,
         title,
         body,
-        authorName: userProfile.name || 'No-Muerto',
+        authorName: userProfile.name,
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
-        createdAt: 'Ahora mismo'
+        createdAt: 'Justo ahora'
       });
 
       safeSave(STORAGE_KEYS.LORE, loreEntries);
       syncCurrentUserPublicProfile();
-      document.getElementById('loreSubject').value = '';
-      document.getElementById('loreSource').value = '';
-      document.getElementById('loreTitle').value = '';
-      document.getElementById('loreBody').value = '';
-      document.getElementById('loreFormBox').classList.add('hidden');
-
+      document.getElementById('loreForm').reset();
+      toggleFormBox('loreFormBox');
       renderLoreList();
       refreshHeaderAndProfilePreview();
-      pushNotification('Archivo de Lore', `Registraste [${kind}]: ${title}`);
-      showToast('Entrada registrada en el Archivo de Lore.');
+      showToast('Entrada añadida al Archivo de Lore.');
     }
 
-    function deleteLoreEntry(loreId) {
-      const target = loreEntries.find((l) => l.id === loreId);
-      if (!target) return;
-      if (!canDeletePostByAuthor(target.authorName)) {
-        showToast('Solo el autor o un Administrador puede eliminar esta entrada de lore.');
-        return;
-      }
-      loreEntries = loreEntries.filter((l) => l.id !== loreId);
+    function deleteLoreEntry(id) {
+      const item = loreEntries.find((l) => l.id === id);
+      if (!item || !canDeletePostByAuthor(item.authorName)) return;
+      loreEntries = loreEntries.filter((l) => l.id !== id);
       safeSave(STORAGE_KEYS.LORE, loreEntries);
       renderLoreList();
       refreshHeaderAndProfilePreview();
-      showToast('Entrada de lore eliminada.');
+      showToast('Entrada de Lore eliminada.');
     }
 
     function renderLoreList() {
       const listEl = document.getElementById('loreList');
+      const gameF = document.getElementById('filterLoreGame')?.value || 'ALL';
+      const kindF = document.getElementById('filterLoreKind')?.value || 'ALL';
       if (!listEl) return;
 
-      const gameFilter = document.getElementById('filterLoreGame')?.value || 'ALL';
-      const kindFilter = document.getElementById('filterLoreKind')?.value || 'ALL';
-
-      const filtered = loreEntries.filter((item) => {
-        const okGame = gameFilter === 'ALL' || item.game === gameFilter;
-        const okKind = kindFilter === 'ALL' || item.kind === kindFilter;
-        return okGame && okKind;
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="forged-card p-6 text-center text-sm text-ceniza-400">No hay entradas con este filtro.</div>`;
-        return;
-      }
+      const filtered = loreEntries.filter(
+        (item) => (gameF === 'ALL' || item.game === gameF) && (kindF === 'ALL' || item.kind === kindF)
+      );
 
       listEl.innerHTML = filtered
         .map((item) => {
           const isFact = item.kind === 'HECHO';
-          const badgeHtml = isFact
-            ? `<span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-300">[HECHO]</span>`
-            : `<span class="rounded-md border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-300">[TEORÍA]</span>`;
-          const canDelete = canDeletePostByAuthor(item.authorName);
-          const encodedAuthor = encodeDataAttr(item.authorName);
+          const deleteBtn = canDeletePostByAuthor(item.authorName)
+            ? renderDeleteButtonHtml(`deleteLoreEntry('${escapeHtml(item.id)}')`, 'Eliminar entrada de lore')
+            : '';
 
           return `
-            <article class="forged-card flex flex-col justify-between p-5">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    ${badgeHtml}
-                    <span class="text-xs font-medium text-oro-300">${escapeHtml(item.game)}</span>
-                  </div>
-                  <span class="text-xs text-ceniza-400">${escapeHtml(item.createdAt)}</span>
+            <article class="forged-card p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full border px-2.5 py-0.5 font-bold ${
+                    isFact
+                      ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                      : 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                  }">
+                    [${escapeHtml(item.kind)}]
+                  </span>
+                  <span class="text-oro-300 font-semibold">${escapeHtml(item.game)}</span>
                 </div>
-
-                <h3 class="font-cinzel mt-3 text-lg font-bold text-ceniza-100">${escapeHtml(item.title)}</h3>
-
-                <div class="mt-2 flex flex-wrap gap-2 text-xs text-ceniza-300">
-                  <span class="rounded-md bg-ceniza-950 px-2.5 py-1">Sujeto/Zona: <strong class="text-ceniza-100">${escapeHtml(item.subject)}</strong></span>
-                  <span class="rounded-md bg-ceniza-950 px-2.5 py-1">Fuente: <strong class="text-oro-300">${escapeHtml(item.source)}</strong></span>
+                <div class="flex items-center gap-2">
+                  <span class="text-ceniza-400">${escapeHtml(item.createdAt)}</span>
+                  ${deleteBtn}
                 </div>
-
-                <p class="mt-3 text-sm leading-relaxed text-ceniza-200 whitespace-pre-line">${escapeHtml(item.body)}</p>
               </div>
 
-              <div class="mt-4 flex items-center justify-between gap-2 border-t border-oro-400/15 pt-3 text-xs text-ceniza-400">
-                <button type="button" onclick="openUserProfileModalByEncoded('${encodedAuthor}')" class="flex items-center gap-2 text-left hover:text-oro-300">
-                  <img src="${escapeHtml(item.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(item.authorName)}" onerror="handleAvatarError(this)" class="h-6 w-6 rounded-md object-cover" />
-                  <span class="hover:underline">Registrado por <strong class="text-ceniza-200">${escapeHtml(item.authorName)}</strong></span>
-                </button>
-                ${canDelete ? renderDeleteButtonHtml(`deleteLoreEntry('${escapeHtml(item.id)}')`, 'Eliminar entrada de lore') : ''}
+              <h3 class="font-cinzel text-lg font-bold text-ceniza-100">${escapeHtml(item.title)}</h3>
+              <p class="text-xs leading-relaxed text-ceniza-200/95 sm:text-sm">${escapeHtml(item.body)}</p>
+
+              <div class="rounded-xl border border-oro-400/15 bg-ceniza-950/75 px-3 py-2 text-xs text-ceniza-300">
+                <span class="text-oro-400 font-semibold">Tema:</span> ${escapeHtml(item.subject)} ·
+                <span class="text-oro-400 font-semibold">Fuente:</span> ${escapeHtml(item.source)}
+              </div>
+
+              <div class="flex items-center gap-2 border-t border-oro-400/10 pt-2.5 text-xs text-ceniza-400">
+                ${renderAuthorTriggerHtml(item.authorName, item.authorAvatar)}
               </div>
             </article>
           `;
@@ -5821,21 +5888,19 @@
       const name = document.getElementById('buildName').value.trim();
       const game = document.getElementById('buildGame').value;
       const challenge = document.getElementById('buildChallenge').value;
-      const sl = Number(document.getElementById('buildSL').value) || 120;
+      const sl = Number(document.getElementById('buildSL').value || 120);
       const weapon = document.getElementById('buildWeapon').value.trim();
       const spells = document.getElementById('buildSpells').value.trim();
       const notes = document.getElementById('buildNotes').value.trim();
 
       const stats = {
-        vig: Number(document.getElementById('statVig').value) || 10,
-        end: Number(document.getElementById('statEnd').value) || 10,
-        str: Number(document.getElementById('statStr').value) || 10,
-        dex: Number(document.getElementById('statDex').value) || 10,
-        int: Number(document.getElementById('statInt').value) || 10,
-        fai: Number(document.getElementById('statFai').value) || 10
+        vig: Number(document.getElementById('statVig').value || 10),
+        end: Number(document.getElementById('statEnd').value || 10),
+        str: Number(document.getElementById('statStr').value || 10),
+        dex: Number(document.getElementById('statDex').value || 10),
+        int: Number(document.getElementById('statInt').value || 10),
+        fai: Number(document.getElementById('statFai').value || 10),
       };
-
-      if (!name || !weapon || !spells || !notes) return;
 
       buildsList.unshift({
         id: 'b-' + Date.now(),
@@ -5847,23 +5912,28 @@
         spells,
         stats,
         notes,
-        authorName: userProfile.name || 'No-Muerto',
+        authorName: userProfile.name,
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
         variants: []
       });
 
       safeSave(STORAGE_KEYS.BUILDS, buildsList);
       syncCurrentUserPublicProfile();
-      document.getElementById('buildName').value = '';
-      document.getElementById('buildWeapon').value = '';
-      document.getElementById('buildSpells').value = '';
-      document.getElementById('buildNotes').value = '';
-      document.getElementById('buildFormBox').classList.add('hidden');
-
+      document.getElementById('buildForm').reset();
+      toggleFormBox('buildFormBox');
       renderBuildsList();
       refreshHeaderAndProfilePreview();
-      pushNotification('Nueva Build', `Publicaste "${name}" (${game} · SL ${sl}).`);
-      showToast('Ficha de build publicada.');
+      showToast('Ficha de build y desafío publicada.');
+    }
+
+    function deleteBuildItem(id) {
+      const item = buildsList.find((b) => b.id === id);
+      if (!item || !canDeletePostByAuthor(item.authorName)) return;
+      buildsList = buildsList.filter((b) => b.id !== id);
+      safeSave(STORAGE_KEYS.BUILDS, buildsList);
+      renderBuildsList();
+      refreshHeaderAndProfilePreview();
+      showToast('Build eliminada.');
     }
 
     function addBuildVariant(event, buildId) {
@@ -5872,104 +5942,88 @@
       if (guardIfMuted()) return;
 
       const input = document.getElementById(`variant-input-${buildId}`);
-      const text = input ? input.value.trim() : '';
-      if (!text) return;
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
 
       const build = buildsList.find((b) => b.id === buildId);
       if (!build) return;
-
-      build.variants = build.variants || [];
-      build.variants.push(`${userProfile.name || 'No-Muerto'}: ${text}`);
-      safeSave(STORAGE_KEYS.BUILDS, buildsList);
-      syncCurrentUserPublicProfile();
-      if (input) input.value = '';
-      renderBuildsList();
-      showToast('Variante o comentario añadido a la build.');
-    }
-
-    function deleteBuildItem(buildId) {
-      const target = buildsList.find((b) => b.id === buildId);
-      if (!target) return;
-      if (!canDeletePostByAuthor(target.authorName)) {
-        showToast('Solo el autor o un Administrador puede eliminar esta build.');
-        return;
-      }
-      buildsList = buildsList.filter((b) => b.id !== buildId);
+      build.variants.push(`${userProfile.name}: ${val}`);
       safeSave(STORAGE_KEYS.BUILDS, buildsList);
       renderBuildsList();
-      refreshHeaderAndProfilePreview();
-      showToast('Ficha de build eliminada.');
+      showToast('Variante sugerida añadida.');
     }
 
     function renderBuildsList() {
       const listEl = document.getElementById('buildsList');
+      const challengeF = document.getElementById('filterBuildChallenge')?.value || 'ALL';
       if (!listEl) return;
 
-      const filterVal = document.getElementById('filterBuildChallenge')?.value || 'ALL';
-      const filtered = buildsList.filter((b) => filterVal === 'ALL' || b.challenge === filterVal);
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="forged-card p-6 text-center text-sm text-ceniza-400">No hay builds para este desafío.</div>`;
-        return;
-      }
+      const filtered = buildsList.filter((b) => challengeF === 'ALL' || b.challenge === challengeF);
 
       listEl.innerHTML = filtered
         .map((b) => {
-          const st = b.stats || { vig: 10, end: 10, str: 10, dex: 10, int: 10, fai: 10 };
-          const variantsHtml = (b.variants || [])
-            .map((v) => `<li class="rounded-lg border border-oro-400/10 bg-ceniza-950/70 px-3 py-1.5 text-xs text-ceniza-200">${escapeHtml(v)}</li>`)
-            .join('');
-          const canDelete = canDeletePostByAuthor(b.authorName);
-          const encodedAuthor = encodeDataAttr(b.authorName);
+          const deleteBtn = canDeletePostByAuthor(b.authorName)
+            ? renderDeleteButtonHtml(`deleteBuildItem('${escapeHtml(b.id)}')`, 'Eliminar build')
+            : '';
 
           return `
-            <article class="forged-card p-5">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="rounded-md border border-brasa-400/45 bg-brasa-500/15 px-2.5 py-0.5 text-xs font-bold text-brasa-400">
-                      ${escapeHtml(b.challenge)}
-                    </span>
-                    <span class="text-xs font-semibold text-oro-300">${escapeHtml(b.game)} · SL ${escapeHtml(b.sl)}</span>
-                  </div>
-                  <h3 class="font-cinzel mt-2 text-xl font-bold text-ceniza-100">${escapeHtml(b.name)}</h3>
+            <article class="forged-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-lg border border-oro-400/30 bg-oro-400/10 px-2.5 py-0.5 font-semibold text-oro-300">
+                    ${escapeHtml(b.game)}
+                  </span>
+                  <span class="rounded-lg border border-brasa-400/40 bg-brasa-500/15 px-2.5 py-0.5 font-semibold text-brasa-400">
+                    Desafío: ${escapeHtml(b.challenge)}
+                  </span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="openUserProfileModalByEncoded('${encodedAuthor}')" class="text-xs text-ceniza-400 hover:text-oro-300 hover:underline">por ${escapeHtml(b.authorName)}</button>
-                  ${canDelete ? renderDeleteButtonHtml(`deleteBuildItem('${escapeHtml(b.id)}')`, 'Eliminar build') : ''}
+                  <span class="font-cinzel text-sm font-bold text-oro-300">SL ${escapeHtml(b.sl)}</span>
+                  ${deleteBtn}
                 </div>
               </div>
 
-              <div class="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-oro-400/15 bg-ceniza-950/80 p-3 text-center sm:grid-cols-6">
-                <div><div class="text-[10px] text-ceniza-400">VIG</div><div class="text-sm font-bold text-oro-300">${st.vig}</div></div>
-                <div><div class="text-[10px] text-ceniza-400">AGU</div><div class="text-sm font-bold text-oro-300">${st.end}</div></div>
-                <div><div class="text-[10px] text-ceniza-400">FUE</div><div class="text-sm font-bold text-brasa-400">${st.str}</div></div>
-                <div><div class="text-[10px] text-ceniza-400">DES</div><div class="text-sm font-bold text-brasa-400">${st.dex}</div></div>
-                <div><div class="text-[10px] text-ceniza-400">INT</div><div class="text-sm font-bold text-oro-300">${st.int}</div></div>
-                <div><div class="text-[10px] text-ceniza-400">FE</div><div class="text-sm font-bold text-oro-300">${st.fai}</div></div>
+              <h3 class="font-cinzel text-lg font-bold text-ceniza-100">${escapeHtml(b.name)}</h3>
+
+              <div class="grid grid-cols-3 gap-2 rounded-xl border border-oro-400/15 bg-ceniza-950/80 p-3 text-center text-xs sm:grid-cols-6">
+                <div><span class="block text-[10px] text-ceniza-400">VIG</span><strong class="text-ceniza-100">${b.stats.vig}</strong></div>
+                <div><span class="block text-[10px] text-ceniza-400">AGU</span><strong class="text-ceniza-100">${b.stats.end}</strong></div>
+                <div><span class="block text-[10px] text-ceniza-400">FUE</span><strong class="text-ceniza-100">${b.stats.str}</strong></div>
+                <div><span class="block text-[10px] text-ceniza-400">DES</span><strong class="text-ceniza-100">${b.stats.dex}</strong></div>
+                <div><span class="block text-[10px] text-ceniza-400">INT</span><strong class="text-ceniza-100">${b.stats.int}</strong></div>
+                <div><span class="block text-[10px] text-ceniza-400">FE</span><strong class="text-ceniza-100">${b.stats.fai}</strong></div>
               </div>
 
-              <div class="mt-3 space-y-1.5 text-xs text-ceniza-200">
-                <div><strong class="text-oro-300">Equipo:</strong> ${escapeHtml(b.weapon)}</div>
-                <div><strong class="text-oro-300">Hechizos / Anillos:</strong> ${escapeHtml(b.spells)}</div>
-                <p class="pt-1 leading-relaxed text-ceniza-300">${escapeHtml(b.notes)}</p>
+              <div class="space-y-1 text-xs text-ceniza-300">
+                <div><strong class="text-oro-300">Armas:</strong> ${escapeHtml(b.weapon)}</div>
+                <div><strong class="text-oro-300">Hechizos / Equipo:</strong> ${escapeHtml(b.spells)}</div>
               </div>
 
-              <div class="mt-4 border-t border-oro-400/15 pt-3">
-                <div class="mb-2 text-xs font-semibold text-oro-300">Variantes y comentarios (${(b.variants || []).length})</div>
-                <ul class="space-y-1.5">${variantsHtml}</ul>
-                <form onsubmit="addBuildVariant(event, '${escapeHtml(b.id)}')" class="mt-2.5 flex gap-2">
+              <p class="text-xs leading-relaxed text-ceniza-200/90 sm:text-sm">${escapeHtml(b.notes)}</p>
+
+              <div class="space-y-2 rounded-xl border border-oro-400/10 bg-ceniza-950/70 p-3">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-oro-400">Variantes y comentarios</div>
+                ${
+                  b.variants && b.variants.length
+                    ? b.variants.map((v) => `<p class="text-xs text-ceniza-300">• ${escapeHtml(v)}</p>`).join('')
+                    : `<p class="text-xs text-ceniza-400">Sin variantes sugeridas todavía.</p>`
+                }
+                <form onsubmit="addBuildVariant(event, '${escapeHtml(b.id)}')" class="flex gap-2 pt-1">
                   <input
                     id="variant-input-${escapeHtml(b.id)}"
                     type="text"
-                    required
-                    placeholder="Sugerir variante o comentario..."
-                    class="flex-1 rounded-xl border border-oro-400/20 bg-ceniza-950 px-3 py-1.5 text-xs text-ceniza-100 placeholder-ceniza-400/60 focus:border-brasa-400 focus:outline-none"
+                    placeholder="Proponer variante o consejo..."
+                    class="flex-1 rounded-lg border border-oro-400/20 bg-ceniza-900 px-3 py-1.5 text-xs text-ceniza-100"
                   />
-                  <button type="submit" class="rounded-xl border border-oro-400/30 bg-oro-400/15 px-3 py-1.5 text-xs font-semibold text-oro-300 hover:bg-oro-400/25">
+                  <button type="submit" class="rounded-lg border border-oro-400/30 bg-oro-400/15 px-3 py-1.5 text-xs font-semibold text-oro-300">
                     Añadir
                   </button>
                 </form>
+              </div>
+
+              <div class="flex items-center gap-2 border-t border-oro-400/10 pt-2.5 text-xs text-ceniza-400">
+                ${renderAuthorTriggerHtml(b.authorName, b.authorAvatar)}
               </div>
             </article>
           `;
@@ -5999,40 +6053,34 @@
         target,
         meta,
         notes,
-        authorName: userProfile.name || 'No-Muerto',
+        authorName: userProfile.name,
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
-        createdAt: 'Ahora mismo'
+        createdAt: 'Justo ahora'
       });
 
       safeSave(STORAGE_KEYS.COOP, coopList);
       syncCurrentUserPublicProfile();
-      document.getElementById('coopTarget').value = '';
-      document.getElementById('coopMeta').value = '';
-      document.getElementById('coopNotes').value = '';
-      document.getElementById('coopFormBox').classList.add('hidden');
-
+      document.getElementById('coopForm').reset();
+      toggleFormBox('coopFormBox');
       renderCoopList();
-      pushNotification('Señal de Co-op / Duelo', `Colocaste una señal para ${target} (${game}).`);
-      showToast('Señal colocada en el tablón de Co-op y Duelos.');
+      refreshHeaderAndProfilePreview();
+      showToast('Señal colocada en el tablón de co-op y duelos.');
     }
 
-    function respondCoopSignal(targetName, targetPlace) {
-      if (guardIfMuted()) return;
-      pushNotification('Señal Respondida', `Respondiste a la señal de ${targetName} en ${targetPlace}.`);
-      showToast(`Señal respondida a ${targetName} para ${targetPlace}. ¡Coordina en el pacto o perfil!`);
-    }
-
-    function deleteCoopItem(coopId) {
-      const target = coopList.find((c) => c.id === coopId);
-      if (!target) return;
-      if (!canDeletePostByAuthor(target.authorName)) {
-        showToast('Solo el autor o un Administrador puede retirar esta señal.');
-        return;
-      }
-      coopList = coopList.filter((c) => c.id !== coopId);
+    function deleteCoopRequest(id) {
+      const item = coopList.find((c) => c.id === id);
+      if (!item || !canDeletePostByAuthor(item.authorName)) return;
+      coopList = coopList.filter((c) => c.id !== id);
       safeSave(STORAGE_KEYS.COOP, coopList);
       renderCoopList();
-      showToast('Señal retirada del tablón.');
+      refreshHeaderAndProfilePreview();
+      showToast('Convocatoria eliminada.');
+    }
+
+    function respondCoopSignal(target) {
+      if (enforceFlaggedUsernameCheck()) return;
+      if (guardIfMuted()) return;
+      showToast(`Has respondido a la señal de "${target}" como ${userProfile.name}.`);
     }
 
     function renderCoopList() {
@@ -6041,47 +6089,39 @@
 
       listEl.innerHTML = coopList
         .map((c) => {
-          const isDuel = c.mode === 'Duelo Amistoso';
-          const canDelete = canDeletePostByAuthor(c.authorName);
-          const encodedAuthor = encodeDataAttr(c.authorName);
-          const encodedTarget = encodeDataAttr(c.target);
+          const deleteBtn = canDeletePostByAuthor(c.authorName)
+            ? renderDeleteButtonHtml(`deleteCoopRequest('${escapeHtml(c.id)}')`, 'Eliminar señal')
+            : '';
 
           return `
-            <article class="forged-card flex flex-col justify-between p-5">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="rounded-md border px-2.5 py-0.5 text-xs font-bold ${
-                    isDuel
-                      ? 'border-brasa-400/45 bg-brasa-500/15 text-brasa-400'
-                      : 'border-oro-400/40 bg-oro-400/15 text-oro-300'
-                  }">
-                    ${escapeHtml(c.mode)}
-                  </span>
-                  <span class="text-xs text-ceniza-400">${escapeHtml(c.game)} · ${escapeHtml(c.createdAt)}</span>
+            <article class="forged-card p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="rounded-full border border-brasa-400/40 bg-brasa-500/15 px-2.5 py-0.5 font-semibold text-brasa-400">
+                  ${escapeHtml(c.mode)}
+                </span>
+                <div class="flex items-center gap-2">
+                  <span class="text-oro-300 font-semibold">${escapeHtml(c.game)} · ${escapeHtml(c.createdAt)}</span>
+                  ${deleteBtn}
                 </div>
-
-                <h3 class="font-cinzel mt-3 text-lg font-bold text-ceniza-100">${escapeHtml(c.target)}</h3>
-                <div class="mt-1.5 inline-block rounded-lg border border-oro-400/20 bg-ceniza-950 px-3 py-1 text-xs font-medium text-oro-300">
-                  ${escapeHtml(c.meta)}
-                </div>
-                <p class="mt-3 text-xs leading-relaxed text-ceniza-300 sm:text-sm">${escapeHtml(c.notes)}</p>
               </div>
 
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/15 pt-3">
-                <button type="button" onclick="openUserProfileModalByEncoded('${encodedAuthor}')" class="flex items-center gap-2 text-xs text-ceniza-300 hover:text-oro-300">
-                  <img src="${escapeHtml(c.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(c.authorName)}" onerror="handleAvatarError(this)" class="h-6 w-6 rounded-md object-cover" />
-                  <span class="hover:underline">${escapeHtml(c.authorName)}</span>
-                </button>
-                <div class="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onclick="respondCoopSignal(decodeDataAttr('${encodedAuthor}'), decodeDataAttr('${encodedTarget}'))"
-                    class="rounded-xl border border-brasa-400/45 bg-brasa-500/20 px-3.5 py-1.5 text-xs font-semibold text-brasa-400 transition hover:bg-brasa-500/30"
-                  >
-                    Responder señal
-                  </button>
-                  ${canDelete ? renderDeleteButtonHtml(`deleteCoopItem('${escapeHtml(c.id)}')`, 'Retirar señal') : ''}
+              <h3 class="font-cinzel text-lg font-bold text-ceniza-100">${escapeHtml(c.target)}</h3>
+              <div class="rounded-lg border border-oro-400/20 bg-ceniza-950 px-3 py-1.5 text-xs font-medium text-oro-300">
+                ${escapeHtml(c.meta)}
+              </div>
+              <p class="text-xs leading-relaxed text-ceniza-300 sm:text-sm">${escapeHtml(c.notes)}</p>
+
+              <div class="flex items-center justify-between border-t border-oro-400/10 pt-3 text-xs">
+                <div class="flex items-center gap-2 text-ceniza-400">
+                  ${renderAuthorTriggerHtml(c.authorName, c.authorAvatar)}
                 </div>
+                <button
+                  type="button"
+                  onclick="respondCoopSignal('${escapeHtml(c.target)}')"
+                  class="rounded-lg border border-oro-400/40 bg-oro-400/15 px-3 py-1.5 font-semibold text-oro-300 transition hover:bg-oro-400/25"
+                >
+                  Responder Señal
+                </button>
               </div>
             </article>
           `;
@@ -6090,17 +6130,17 @@
     }
 
     // =========================================================================
-    // 11. GALERÍA DE ARTE Y FASHION SOULS (IMÁGENES, VIDEOS Y DAR BRASA)
+    // 11. GALERÍA DE ARTE, FASHION SOULS, IMÁGENES Y VIDEOS
     // =========================================================================
-    let pendingGalleryMediaDataUrl = '';
+    let pendingGalleryMediaData = '';
     let pendingGalleryMediaType = 'none';
 
-    function detectMediaTypeFromUrl(url) {
+    function inferMediaTypeFromUrl(url) {
       const clean = String(url || '').trim().toLowerCase();
       if (!clean) return 'none';
-      if (clean.startsWith('data:video/') || /\.(mp4|webm|ogg|mov)(\?.*)?$/.test(clean)) {
-        return 'video';
-      }
+      if (clean.startsWith('data:video/')) return 'video';
+      if (clean.startsWith('data:image/')) return 'image';
+      if (/\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(clean)) return 'video';
       return 'image';
     }
 
@@ -6108,37 +6148,30 @@
       const file = event.target.files && event.target.files[0];
       const statusEl = document.getElementById('galleryFileStatus');
       if (!file) {
-        pendingGalleryMediaDataUrl = '';
+        pendingGalleryMediaData = '';
         pendingGalleryMediaType = 'none';
         if (statusEl) statusEl.textContent = 'Soporta imágenes y videos (MP4, WebM, JPG, PNG, GIF).';
         return;
       }
 
-      const isVideo = file.type.startsWith('video/');
-      const isImage = file.type.startsWith('image/');
-      if (!isVideo && !isImage) {
-        showToast('Selecciona un archivo de imagen o video válido.');
-        event.target.value = '';
-        return;
-      }
-
-      const maxBytes = isVideo ? 8 * 1024 * 1024 : 2.5 * 1024 * 1024;
+      const maxBytes = 6 * 1024 * 1024;
       if (file.size > maxBytes) {
-        showToast(isVideo ? 'El video supera los 8 MB para guardar localmente; usa una URL si es más pesado.' : 'La imagen supera los 2.5 MB; usa una URL si es más pesada.');
+        showToast('El archivo supera 6 MB. Usa una URL directa para videos muy pesados.');
         event.target.value = '';
+        pendingGalleryMediaData = '';
+        pendingGalleryMediaType = 'none';
         return;
       }
 
+      const isVideo = file.type.startsWith('video/');
       const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          pendingGalleryMediaDataUrl = reader.result;
-          pendingGalleryMediaType = isVideo ? 'video' : 'image';
-          const urlInput = document.getElementById('galleryImageUrl');
-          if (urlInput) urlInput.value = '';
-          if (statusEl) {
-            statusEl.textContent = `${isVideo ? 'Video' : 'Imagen'} listo: ${file.name}`;
-          }
+      reader.onload = function (e) {
+        pendingGalleryMediaData = e.target.result;
+        pendingGalleryMediaType = isVideo ? 'video' : 'image';
+        const urlInput = document.getElementById('galleryImageUrl');
+        if (urlInput) urlInput.value = '';
+        if (statusEl) {
+          statusEl.textContent = `${isVideo ? 'Video listo' : 'Imagen lista'}: ${file.name}`;
         }
       };
       reader.readAsDataURL(file);
@@ -6146,35 +6179,24 @@
 
     function handleGalleryUrlInput(val) {
       const trimmed = (val || '').trim();
-      const statusEl = document.getElementById('galleryFileStatus');
       if (trimmed) {
-        pendingGalleryMediaDataUrl = '';
-        pendingGalleryMediaType = detectMediaTypeFromUrl(trimmed);
+        pendingGalleryMediaData = '';
+        pendingGalleryMediaType = inferMediaTypeFromUrl(trimmed);
         const fileInput = document.getElementById('galleryMediaFile');
         if (fileInput) fileInput.value = '';
-        if (statusEl) {
-          statusEl.textContent = pendingGalleryMediaType === 'video' ? 'Enlace de video detectado.' : 'Enlace de imagen detectado.';
-        }
-      } else if (!pendingGalleryMediaDataUrl) {
+      } else if (!pendingGalleryMediaData) {
         pendingGalleryMediaType = 'none';
-        if (statusEl) statusEl.textContent = 'Soporta imágenes y videos (MP4, WebM, JPG, PNG, GIF).';
       }
     }
 
     function resetGalleryForm() {
-      pendingGalleryMediaDataUrl = '';
+      pendingGalleryMediaData = '';
       pendingGalleryMediaType = 'none';
-      const titleEl = document.getElementById('galleryTitle');
-      const urlEl = document.getElementById('galleryImageUrl');
-      const fileEl = document.getElementById('galleryMediaFile');
-      const descEl = document.getElementById('galleryDesc');
+      const form = document.getElementById('galleryForm');
+      if (form) form.reset();
       const statusEl = document.getElementById('galleryFileStatus');
-      if (titleEl) titleEl.value = '';
-      if (urlEl) urlEl.value = '';
-      if (fileEl) fileEl.value = '';
-      if (descEl) descEl.value = '';
       if (statusEl) statusEl.textContent = 'Soporta imágenes y videos (MP4, WebM, JPG, PNG, GIF).';
-      document.getElementById('galleryFormBox')?.classList.add('hidden');
+      toggleFormBox('galleryFormBox');
     }
 
     function addGalleryItem(event) {
@@ -6185,14 +6207,16 @@
       const category = document.getElementById('galleryCategory').value;
       const game = document.getElementById('galleryGame').value;
       const title = document.getElementById('galleryTitle').value.trim();
-      const typedUrl = document.getElementById('galleryImageUrl').value.trim();
+      const urlInputVal = document.getElementById('galleryImageUrl').value.trim();
       const theme = document.getElementById('galleryTheme').value;
       const desc = document.getElementById('galleryDesc').value.trim();
       if (!title || !desc) return;
 
-      const finalMediaUrl = pendingGalleryMediaDataUrl || typedUrl;
-      const finalMediaType = finalMediaUrl
-        ? (pendingGalleryMediaDataUrl ? pendingGalleryMediaType : detectMediaTypeFromUrl(finalMediaUrl))
+      const finalMediaUrl = pendingGalleryMediaData || urlInputVal;
+      const finalMediaType = pendingGalleryMediaData
+        ? pendingGalleryMediaType
+        : urlInputVal
+        ? inferMediaTypeFromUrl(urlInputVal)
         : 'none';
 
       galleryList.unshift({
@@ -6200,195 +6224,115 @@
         category,
         game,
         title,
+        theme,
         imageUrl: finalMediaUrl,
         mediaType: finalMediaType,
-        theme,
         desc,
-        authorName: userProfile.name || 'No-Muerto',
+        authorName: userProfile.name,
         authorAvatar: userProfile.avatar || DEFAULT_AVATAR_SVG,
-        likes: 0,
+        likes: 1,
         likedBy: []
       });
 
       safeSave(STORAGE_KEYS.GALLERY, galleryList);
       syncCurrentUserPublicProfile();
       resetGalleryForm();
-
       renderGalleryGrid();
       refreshHeaderAndProfilePreview();
-      pushNotification('Nueva Pieza en Galería', `Expusiste "${title}" (${category}).`);
-      showToast('Pieza expuesta en la galería.');
+      showToast('Pieza añadida a la galería.');
     }
 
-    function toggleGalleryLike(itemId) {
-      const item = galleryList.find((g) => g.id === itemId);
+    function deleteGalleryItem(id) {
+      const item = galleryList.find((g) => g.id === id);
+      if (!item || !canDeletePostByAuthor(item.authorName)) return;
+      galleryList = galleryList.filter((g) => g.id !== id);
+      safeSave(STORAGE_KEYS.GALLERY, galleryList);
+      renderGalleryGrid();
+      refreshHeaderAndProfilePreview();
+      showToast('Pieza eliminada de la galería.');
+    }
+
+    function toggleGalleryEmber(galId) {
+      const item = galleryList.find((g) => g.id === galId);
       if (!item) return;
-      const userKey = getCurrentUserKey();
       if (!Array.isArray(item.likedBy)) item.likedBy = [];
 
-      const idx = item.likedBy.indexOf(userKey);
-      let delta = 0;
-      if (idx === -1) {
-        item.likedBy.push(userKey);
-        item.likes = Number(item.likes || 0) + 1;
-        delta = 1;
-        showToast('Brasa entregada a la obra (+1 Alma para el autor).');
-      } else {
-        item.likedBy.splice(idx, 1);
-        item.likes = Math.max(0, Number(item.likes || 0) - 1);
-        delta = -1;
-        showToast('Brasa retirada de la obra (-1 Alma del autor).');
-      }
+      const userKey = getCurrentUserKey();
+      const alreadyGiven = item.likedBy.includes(userKey);
 
-      if (delta !== 0 && item.authorName) {
-        adjustUserSouls(item.authorName, delta);
-      }
-
-      safeSave(STORAGE_KEYS.GALLERY, galleryList);
-      renderGalleryGrid();
-    }
-
-    function deleteGalleryItem(itemId) {
-      const target = galleryList.find((g) => g.id === itemId);
-      if (!target) return;
-      if (!canDeletePostByAuthor(target.authorName)) {
-        showToast('Solo el autor o un Administrador puede retirar esta pieza de la galería.');
+      if (alreadyGiven) {
+        item.likedBy = item.likedBy.filter((u) => u !== userKey);
+        item.likes = Math.max(0, Number(item.likes || 1) - 1);
+        adjustUserSouls(item.authorName, -1);
+        safeSave(STORAGE_KEYS.GALLERY, galleryList);
+        renderGalleryGrid();
+        showToast('Brasa retirada (-1 Alma al autor).');
         return;
       }
-      galleryList = galleryList.filter((g) => g.id !== itemId);
+
+      item.likedBy.push(userKey);
+      item.likes = Number(item.likes || 0) + 1;
+      adjustUserSouls(item.authorName, 1);
       safeSave(STORAGE_KEYS.GALLERY, galleryList);
       renderGalleryGrid();
-      refreshHeaderAndProfilePreview();
-      showToast('Pieza retirada de la galería.');
+      showToast(`Brasa entregada (+1 Alma otorgada a ${item.authorName}).`);
     }
 
-    function renderArtBannerHtml(item, heightClass = 'h-48') {
-      const mediaUrl = (item.imageUrl || '').trim();
-      const mediaType = mediaUrl ? (item.mediaType || detectMediaTypeFromUrl(mediaUrl)) : 'none';
+    function buildGalleryVisual(item, heightClass = 'h-48') {
+      const mType = item.mediaType || (item.imageUrl ? inferMediaTypeFromUrl(item.imageUrl) : 'none');
 
-      if (mediaUrl && mediaType === 'video') {
+      if (item.imageUrl && mType === 'video') {
         return `
-          <div class="relative ${heightClass} w-full overflow-hidden rounded-xl border border-oro-400/20 bg-black">
+          <div class="relative ${heightClass} w-full overflow-hidden bg-black">
             <video
-              src="${escapeHtml(mediaUrl)}"
+              src="${escapeHtml(item.imageUrl)}"
               controls
-              playsinline
               preload="metadata"
-              onclick="event.stopPropagation()"
+              playsinline
               class="h-full w-full object-cover"
             ></video>
+            <span class="pointer-events-none absolute left-2.5 top-2.5 rounded-md border border-oro-400/40 bg-black/75 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-oro-300">
+              Video
+            </span>
           </div>
         `;
       }
 
-      if (mediaUrl) {
-        return `
-          <div class="relative ${heightClass} w-full overflow-hidden rounded-xl border border-oro-400/20 bg-ceniza-950">
-            <img
-              src="${escapeHtml(mediaUrl)}"
-              alt="${escapeHtml(item.title)}"
-              onerror="this.parentElement.outerHTML = renderFallbackPlateHtml(${JSON.stringify(item.theme || 'ember')}, ${JSON.stringify(item.category || '')}, ${JSON.stringify(item.title || '')}, ${JSON.stringify(heightClass)});"
-              class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-            />
-          </div>
-        `;
+      if (item.imageUrl) {
+        return `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" class="${heightClass} w-full object-cover" onerror="this.style.display='none'" />`;
       }
 
-      return renderFallbackPlateHtml(item.theme || 'ember', item.category || '', item.title || '', heightClass);
-    }
-
-    function renderFallbackPlateHtml(theme, category, title, heightClass = 'h-48') {
-      let grad = 'from-brasa-600/35 via-ceniza-900 to-ceniza-950';
-      let accent = 'text-brasa-400';
-      if (theme === 'gold') {
-        grad = 'from-oro-600/35 via-ceniza-900 to-ceniza-950';
-        accent = 'text-oro-300';
-      } else if (theme === 'abyss') {
-        grad = 'from-indigo-950/70 via-ceniza-900 to-ceniza-950';
-        accent = 'text-indigo-300';
-      }
+      const gradients = {
+        ember: 'from-brasa-600/40 via-ceniza-900 to-ceniza-950',
+        gold: 'from-oro-600/35 via-ceniza-900 to-ceniza-950',
+        abyss: 'from-indigo-950/80 via-ceniza-900 to-ceniza-950'
+      };
+      const grad = gradients[item.theme] || gradients.ember;
 
       return `
-        <div class="relative flex ${heightClass} w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-oro-400/20 bg-gradient-to-br ${grad} p-4 text-center">
-          <div class="mb-2 ${accent}">${spriteIcon('sec-galeria', 'h-8 w-8')}</div>
-          <span class="text-[10px] font-bold uppercase tracking-widest ${accent}">${escapeHtml(category)}</span>
-          <span class="font-cinzel mt-1 line-clamp-2 text-sm font-bold text-ceniza-100">${escapeHtml(title)}</span>
+        <div class="relative flex ${heightClass} w-full flex-col items-center justify-center bg-gradient-to-br ${grad} p-4 text-center">
+          <div class="mb-2 text-oro-300">
+            ${spriteIcon('sec-galeria', 'h-8 w-8')}
+          </div>
+          <span class="font-cinzel text-xs font-bold uppercase tracking-widest text-oro-300">
+            ${escapeHtml(item.category)}
+          </span>
+          <span class="mt-1 text-[11px] text-ceniza-400">${escapeHtml(item.game)}</span>
         </div>
       `;
     }
 
-    function renderGalleryGrid() {
-      const gridEl = document.getElementById('galleryGrid');
-      if (!gridEl) return;
-
-      const userKey = getCurrentUserKey();
-
-      gridEl.innerHTML = galleryList
-        .map((item) => {
-          const canDelete = canDeletePostByAuthor(item.authorName);
-          const encodedAuthor = encodeDataAttr(item.authorName);
-          const authorSouls = getUserSouls(item.authorName);
-          const liked = Array.isArray(item.likedBy) && item.likedBy.includes(userKey);
-
-          return `
-            <article class="forged-card group flex flex-col justify-between p-4">
-              <div>
-                <div class="cursor-pointer" onclick="openGalleryModal('${escapeHtml(item.id)}')">
-                  ${renderArtBannerHtml(item, 'h-48')}
-                  <div class="mt-3 flex items-center justify-between gap-2 text-[11px]">
-                    <span class="font-semibold text-brasa-400">${escapeHtml(item.category)}</span>
-                    <span class="text-ceniza-400">${escapeHtml(item.game)}</span>
-                  </div>
-                  <h3 class="font-cinzel mt-1 text-base font-bold text-ceniza-100 group-hover:text-oro-300">${escapeHtml(item.title)}</h3>
-                  <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ceniza-300">${escapeHtml(item.desc)}</p>
-                </div>
-              </div>
-
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-oro-400/15 pt-3 text-xs text-ceniza-400">
-                <button type="button" onclick="openUserProfileModalByEncoded('${encodedAuthor}')" class="flex items-center gap-2 text-left hover:text-oro-300">
-                  <img src="${escapeHtml(item.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(item.authorName)}" onerror="handleAvatarError(this)" class="h-6 w-6 rounded-md object-cover" />
-                  <span class="hover:underline">${escapeHtml(item.authorName)}</span>
-                  <span class="inline-flex items-center gap-0.5 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">${spriteIcon('sec-almas', 'h-3 w-3', '#7dd3fc')}<span>${authorSouls}</span></span>
-                </button>
-                <div class="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onclick="toggleGalleryLike('${escapeHtml(item.id)}')"
-                    class="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
-                      liked
-                        ? 'border-brasa-400 bg-brasa-500/25 text-brasa-400'
-                        : 'border-oro-400/25 bg-ceniza-900 text-ceniza-200 hover:border-brasa-400/50 hover:text-brasa-400'
-                    }"
-                  >
-                    <svg class="sprite-icon h-3.5 w-3.5" aria-hidden="true"><use href="#sec-hoguera"></use></svg>
-                    <span>Brasa (${Number(item.likes || 0)})</span>
-                  </button>
-                  ${canDelete ? renderDeleteButtonHtml(`deleteGalleryItem('${escapeHtml(item.id)}')`, 'Retirar pieza') : ''}
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-    }
-
-    function openGalleryModal(itemId) {
-      const item = galleryList.find((g) => g.id === itemId);
+    function openGalleryModal(id) {
+      const item = galleryList.find((g) => g.id === id);
       if (!item) return;
-
-      const modal = document.getElementById('galleryModal');
       document.getElementById('modalGalleryBadge').textContent = `${item.category} · ${item.game}`;
-      document.getElementById('modalGalleryVisual').innerHTML = renderArtBannerHtml(item, 'h-72');
+      document.getElementById('modalGalleryVisual').innerHTML = buildGalleryVisual(item, 'h-72');
       document.getElementById('modalGalleryTitle').textContent = item.title;
       document.getElementById('modalGalleryDesc').textContent = item.desc;
-      const encodedAuthor = encodeDataAttr(item.authorName);
       document.getElementById('modalGalleryAuthor').innerHTML = `
-        <button type="button" onclick="hideGalleryModal(); openUserProfileModalByEncoded('${encodedAuthor}');" class="flex items-center gap-2 text-left hover:text-oro-300">
-          <img src="${escapeHtml(item.authorAvatar || DEFAULT_AVATAR_SVG)}" alt="${escapeHtml(item.authorName)}" onerror="handleAvatarError(this)" class="h-7 w-7 rounded-lg object-cover" />
-          <span>Expuesto por <strong class="text-ceniza-200 hover:underline">${escapeHtml(item.authorName)}</strong> · ${Number(item.likes || 0)} Brasas</span>
-        </button>
+        ${renderAuthorTriggerHtml(item.authorName, item.authorAvatar)}
       `;
-
+      const modal = document.getElementById('galleryModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -6396,6 +6340,7 @@
     function hideGalleryModal() {
       const modal = document.getElementById('galleryModal');
       if (modal) {
+        modal.querySelectorAll('video').forEach((v) => v.pause());
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
@@ -6407,362 +6352,95 @@
       }
     }
 
+    function renderGalleryGrid() {
+      const gridEl = document.getElementById('galleryGrid');
+      if (!gridEl) return;
+
+      const userKey = getCurrentUserKey();
+
+      gridEl.innerHTML = galleryList
+        .map((item) => {
+          const hasGivenEmber = Array.isArray(item.likedBy) && item.likedBy.includes(userKey);
+          const deleteBtn = canDeletePostByAuthor(item.authorName)
+            ? renderDeleteButtonHtml(`deleteGalleryItem('${escapeHtml(item.id)}')`, 'Eliminar pieza')
+            : '';
+
+          return `
+            <article class="forged-card overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="cursor-pointer" onclick="openGalleryModal('${escapeHtml(item.id)}')">
+                  ${buildGalleryVisual(item, 'h-48')}
+                </div>
+                <div class="p-4 space-y-2">
+                  <div class="flex items-center justify-between gap-2 text-[11px] text-oro-400 font-semibold">
+                    <span>${escapeHtml(item.category)} · ${escapeHtml(item.game)}</span>
+                    ${deleteBtn}
+                  </div>
+                  <h3 class="font-cinzel text-base font-bold text-ceniza-100">${escapeHtml(item.title)}</h3>
+                  <p class="text-xs leading-relaxed text-ceniza-300 line-clamp-2">${escapeHtml(item.desc)}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between border-t border-oro-400/10 px-4 py-3 text-xs text-ceniza-400">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${renderAuthorTriggerHtml(item.authorName, item.authorAvatar, 'truncate')}
+                </div>
+                <div class="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="toggleGalleryEmber('${escapeHtml(item.id)}')"
+                    title="1 Brasa = 1 Alma para el autor"
+                    class="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+                      hasGivenEmber
+                        ? 'border-sky-400/50 bg-sky-500/20 text-sky-200'
+                        : 'border-brasa-400/35 bg-brasa-500/15 text-brasa-400 hover:bg-brasa-500/25'
+                    }"
+                  >
+                    ${spriteIcon('sec-hoguera', 'h-3 w-3')}
+                    <span>${item.likes || 0}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="openGalleryModal('${escapeHtml(item.id)}')"
+                    class="rounded-lg border border-oro-400/30 bg-oro-400/15 px-2.5 py-1 font-semibold text-oro-300 hover:bg-oro-400/25"
+                  >
+                    Inspeccionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
     // =========================================================================
-    // 12. ARRANQUE DE LA APLICACIÓN
+    // 12. INICIALIZACIÓN GLOBAL AL CARGAR LA PÁGINA
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      syncCurrentUserPublicProfile();
-      populateCovenantSelects();
       applyLanguage(currentLanguage);
-      renderNotificationBadge();
-      renderNotificationsModalList();
+      populateCovenantSelect();
+      syncCurrentUserPublicProfile();
       refreshHeaderAndProfilePreview();
-      switchTab('hoguera');
+      syncCovenantUI();
       renderFloorMessages();
       renderBonfirePosts();
       renderAnnouncementsList();
-      syncCovenantUI();
       renderLoreList();
       renderBuildsList();
       renderCoopList();
       renderGalleryGrid();
       renderFriendsSection();
+      switchTab('hoguera');
+      initSupabaseRealtime();
       initRealtimeCommandEngine();
 
-      if (!enforceFlaggedUsernameCheck()) {
+      if (!hasAcceptedPrivacyPolicies()) {
+        openPrivacyPolicyModal(true);
+      } else if (!enforceFlaggedUsernameCheck()) {
         openOnboardingModalIfNeeded();
       }
     });
-  </script>
-
-  <!-- ======================================================================= -->
-  <!-- SINCRONIZACIÓN EN TIEMPO REAL CON SUPABASE (SANTUARIO DE CENIZA)         -->
-  <!-- ======================================================================= -->
-  <script>
-    (function initSupabaseRealtimeSync() {
-      const url = window.SUPABASE_URL;
-      const key = window.SUPABASE_ANON_KEY;
-      if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
-        console.warn('[Santuario] Supabase SDK o credenciales no disponibles; usando almacenamiento local.');
-        return;
-      }
-
-      const sb = window.supabase.createClient(url, key, {
-        realtime: { params: { eventsPerSecond: 10 } }
-      });
-      window.sbClient = sb;
-
-      let isApplyingRemote = false;
-
-      function upsertById(list, item, toFront = true) {
-        if (!item || !item.id) return list;
-        const idx = list.findIndex((x) => String(x.id) === String(item.id));
-        if (idx >= 0) {
-          const next = list.slice();
-          next[idx] = { ...next[idx], ...item };
-          return next;
-        }
-        return toFront ? [item, ...list] : [...list, item];
-      }
-
-      function removeById(list, id) {
-        return list.filter((x) => String(x.id) !== String(id));
-      }
-
-      async function pushFullStateToSupabase() {
-        if (isApplyingRemote) return;
-        try {
-          const payload = {
-            floorMessages,
-            bonfirePosts,
-            announcementsList,
-            loreEntries,
-            buildsList,
-            coopList,
-            galleryList,
-            covenantChats,
-            soulsBalances,
-            promoCodes,
-            modUsers,
-            mutedUsers,
-            flaggedNames,
-            friendshipsData,
-            publicProfilesCache,
-            usedUsernames
-          };
-          const { error } = await sb
-            .from('SantuarioState')
-            .upsert(
-              {
-                id: 'global_santuario',
-                payload,
-                updated_at: new Date().toISOString()
-              },
-              { onConflict: 'id' }
-            );
-          if (error) {
-            console.warn('[Santuario] Upsert SantuarioState:', error.message);
-          }
-        } catch (err) {
-          console.warn('[Santuario] Error sincronizando estado:', err);
-        }
-      }
-
-      function applyRemoteStatePayload(payload) {
-        if (!payload || typeof payload !== 'object') return;
-        isApplyingRemote = true;
-        try {
-          if (Array.isArray(payload.floorMessages)) {
-            floorMessages = payload.floorMessages;
-            safeSave(STORAGE_KEYS.FLOOR, floorMessages);
-          }
-          if (Array.isArray(payload.bonfirePosts)) {
-            bonfirePosts = payload.bonfirePosts;
-            safeSave(STORAGE_KEYS.POSTS, bonfirePosts);
-          }
-          if (Array.isArray(payload.announcementsList)) {
-            announcementsList = payload.announcementsList;
-            safeSave(STORAGE_KEYS.ANNOUNCEMENTS, announcementsList);
-          }
-          if (Array.isArray(payload.loreEntries)) {
-            loreEntries = payload.loreEntries;
-            safeSave(STORAGE_KEYS.LORE, loreEntries);
-          }
-          if (Array.isArray(payload.buildsList)) {
-            buildsList = payload.buildsList;
-            safeSave(STORAGE_KEYS.BUILDS, buildsList);
-          }
-          if (Array.isArray(payload.coopList)) {
-            coopList = payload.coopList;
-            safeSave(STORAGE_KEYS.COOP, coopList);
-          }
-          if (Array.isArray(payload.galleryList)) {
-            galleryList = payload.galleryList;
-            safeSave(STORAGE_KEYS.GALLERY, galleryList);
-          }
-          if (payload.covenantChats && typeof payload.covenantChats === 'object') {
-            covenantChats = { ...getDefaultCovenantChats(), ...payload.covenantChats };
-            safeSave(STORAGE_KEYS.COVENANT_CHATS, covenantChats);
-          }
-          if (payload.soulsBalances && typeof payload.soulsBalances === 'object') {
-            soulsBalances = payload.soulsBalances;
-            safeSave(STORAGE_KEYS.SOULS_BALANCES, soulsBalances);
-          }
-          if (payload.promoCodes && typeof payload.promoCodes === 'object') {
-            promoCodes = payload.promoCodes;
-            cleanupExpiredPromoCodes();
-            safeSave(STORAGE_KEYS.PROMO_CODES, promoCodes);
-          }
-          if (Array.isArray(payload.modUsers)) {
-            modUsers = payload.modUsers;
-            safeSave(STORAGE_KEYS.MOD_USERS, modUsers);
-          }
-          if (payload.mutedUsers && typeof payload.mutedUsers === 'object') {
-            mutedUsers = payload.mutedUsers;
-            safeSave(STORAGE_KEYS.MUTED_USERS, mutedUsers);
-          }
-          if (Array.isArray(payload.flaggedNames)) {
-            flaggedNames = payload.flaggedNames;
-            safeSave(STORAGE_KEYS.FLAGGED_NAMES, flaggedNames);
-          }
-          if (payload.friendshipsData && typeof payload.friendshipsData === 'object') {
-            friendshipsData = payload.friendshipsData;
-            safeSave(STORAGE_KEYS.FRIENDSHIPS, friendshipsData);
-          }
-          if (payload.publicProfilesCache && typeof payload.publicProfilesCache === 'object') {
-            publicProfilesCache = payload.publicProfilesCache;
-            safeSave(STORAGE_KEYS.PUBLIC_PROFILES, publicProfilesCache);
-          }
-          if (Array.isArray(payload.usedUsernames)) {
-            usedUsernames = Array.from(new Set([...usedUsernames, ...payload.usedUsernames]));
-            safeSave(STORAGE_KEYS.USED_USERNAMES, usedUsernames);
-          }
-
-          enforceFlaggedUsernameCheck();
-          refreshHeaderAndProfilePreview();
-          refreshSettingsModalState();
-          renderFloorMessages();
-          renderBonfirePosts();
-          renderAnnouncementsList();
-          renderCovenantChatRoom();
-          renderCovenantsGrid();
-          renderLoreList();
-          renderBuildsList();
-          renderCoopList();
-          renderGalleryGrid();
-          renderFriendsSection();
-          if (activeVisitedUsername) renderVisitedUserProfile(activeVisitedUsername);
-        } finally {
-          isApplyingRemote = false;
-        }
-      }
-
-      const origSafeSave = window.safeSave;
-      window.safeSave = function wrappedSafeSave(k, v) {
-        origSafeSave(k, v);
-        if (!isApplyingRemote && k !== STORAGE_KEYS.ADMIN_MODE && k !== STORAGE_KEYS.NOTIFICATIONS && k !== STORAGE_KEYS.LANGUAGE) {
-          clearTimeout(window.__sbPushTimer);
-          window.__sbPushTimer = setTimeout(pushFullStateToSupabase, 180);
-        }
-      };
-
-      function mapRowToFloor(row) {
-        return {
-          id: row.id,
-          tag: row.tag || 'Mensaje',
-          game: row.game || 'Dark Souls I',
-          zone: row.zone || '',
-          text: row.text || '',
-          spoiler: Boolean(row.spoiler),
-          authorName: row.author_name || 'No-Muerto',
-          authorAvatar: row.author_avatar || DEFAULT_AVATAR_SVG,
-          authorCovenant: row.author_covenant || 'Pacto',
-          appreciations: Number(row.appreciations || 0),
-          appreciatedBy: Array.isArray(row.appreciated_by) ? row.appreciated_by : [],
-          createdAt: row.created_label || 'Tiempo real'
-        };
-      }
-
-      function mapRowToPost(row) {
-        return {
-          id: row.id,
-          game: row.game || 'Dark Souls I',
-          zone: row.zone || '',
-          spoilerLevel: row.spoiler_level || 'none',
-          title: row.title || '',
-          content: row.content || '',
-          authorName: row.author_name || 'No-Muerto',
-          authorAvatar: row.author_avatar || DEFAULT_AVATAR_SVG,
-          authorCovenant: row.author_covenant || 'Pacto',
-          likes: Number(row.likes || 0),
-          likedBy: Array.isArray(row.liked_by) ? row.liked_by : [],
-          createdAt: row.created_label || 'Tiempo real',
-          comments: Array.isArray(row.comments) ? row.comments : []
-        };
-      }
-
-      function mapRowToChat(row) {
-        return {
-          id: row.id,
-          covenantId: row.covenant_id,
-          authorName: row.author_name || 'No-Muerto',
-          authorAvatar: row.author_avatar || DEFAULT_AVATAR_SVG,
-          isSystemHerald: Boolean(row.is_system_herald),
-          text: row.text || '',
-          createdAt: row.created_label || 'Tiempo real'
-        };
-      }
-
-      async function loadInitialFromSupabase() {
-        try {
-          const { data: stateRow } = await sb
-            .from('SantuarioState')
-            .select('payload')
-            .eq('id', 'global_santuario')
-            .maybeSingle();
-
-          if (stateRow && stateRow.payload) {
-            applyRemoteStatePayload(stateRow.payload);
-          }
-
-          const { data: floorRows } = await sb.from('FloorMessages').select('*').limit(100);
-          if (Array.isArray(floorRows) && floorRows.length) {
-            isApplyingRemote = true;
-            floorRows.forEach((r) => {
-              floorMessages = upsertById(floorMessages, mapRowToFloor(r), true);
-            });
-            origSafeSave(STORAGE_KEYS.FLOOR, floorMessages);
-            renderFloorMessages();
-            isApplyingRemote = false;
-          }
-
-          const { data: postRows } = await sb.from('BonfirePosts').select('*').limit(100);
-          if (Array.isArray(postRows) && postRows.length) {
-            isApplyingRemote = true;
-            postRows.forEach((r) => {
-              bonfirePosts = upsertById(bonfirePosts, mapRowToPost(r), true);
-            });
-            origSafeSave(STORAGE_KEYS.POSTS, bonfirePosts);
-            renderBonfirePosts();
-            isApplyingRemote = false;
-          }
-
-          const { data: chatRows } = await sb.from('CovenantMessages').select('*').limit(300);
-          if (Array.isArray(chatRows) && chatRows.length) {
-            isApplyingRemote = true;
-            chatRows.forEach((r) => {
-              if (!r.covenant_id) return;
-              covenantChats[r.covenant_id] = upsertById(covenantChats[r.covenant_id] || [], mapRowToChat(r), false);
-            });
-            origSafeSave(STORAGE_KEYS.COVENANT_CHATS, covenantChats);
-            renderCovenantChatRoom();
-            renderCovenantsGrid();
-            isApplyingRemote = false;
-          }
-        } catch (err) {
-          console.warn('[Santuario] Carga inicial Supabase:', err);
-        }
-      }
-
-      sb.channel('santuario-realtime-channel')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'SantuarioState' }, (payload) => {
-          const row = payload.new || payload.old;
-          if (row && row.id === 'global_santuario' && payload.new && payload.new.payload) {
-            applyRemoteStatePayload(payload.new.payload);
-          }
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'FloorMessages' }, (payload) => {
-          isApplyingRemote = true;
-          try {
-            if (payload.eventType === 'DELETE' && payload.old) {
-              floorMessages = removeById(floorMessages, payload.old.id);
-            } else if (payload.new) {
-              floorMessages = upsertById(floorMessages, mapRowToFloor(payload.new), payload.eventType === 'INSERT');
-            }
-            origSafeSave(STORAGE_KEYS.FLOOR, floorMessages);
-            renderFloorMessages();
-          } finally {
-            isApplyingRemote = false;
-          }
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'BonfirePosts' }, (payload) => {
-          isApplyingRemote = true;
-          try {
-            if (payload.eventType === 'DELETE' && payload.old) {
-              bonfirePosts = removeById(bonfirePosts, payload.old.id);
-            } else if (payload.new) {
-              bonfirePosts = upsertById(bonfirePosts, mapRowToPost(payload.new), payload.eventType === 'INSERT');
-            }
-            origSafeSave(STORAGE_KEYS.POSTS, bonfirePosts);
-            renderBonfirePosts();
-          } finally {
-            isApplyingRemote = false;
-          }
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'CovenantMessages' }, (payload) => {
-          isApplyingRemote = true;
-          try {
-            const row = payload.new || payload.old;
-            if (!row || !row.covenant_id) return;
-            covenantChats[row.covenant_id] = covenantChats[row.covenant_id] || [];
-            if (payload.eventType === 'DELETE') {
-              covenantChats[row.covenant_id] = removeById(covenantChats[row.covenant_id], row.id);
-            } else if (payload.new) {
-              covenantChats[row.covenant_id] = upsertById(covenantChats[row.covenant_id], mapRowToChat(payload.new), false);
-            }
-            origSafeSave(STORAGE_KEYS.COVENANT_CHATS, covenantChats);
-            renderCovenantChatRoom();
-            renderCovenantsGrid();
-          } finally {
-            isApplyingRemote = false;
-          }
-        })
-        .subscribe((status) => {
-          if (status === 'SUBSCRIBED') {
-            loadInitialFromSupabase();
-          }
-        });
-    })();
   </script>
 </body>
 </html>
